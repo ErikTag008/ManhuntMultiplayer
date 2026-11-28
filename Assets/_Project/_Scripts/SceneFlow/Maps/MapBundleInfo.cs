@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 {
@@ -9,9 +10,26 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         public string Id;
         public string DisplayName;
         public int SdkVersion;
-        // a file name in the same folder as the sidecar, never a path
-        public string BundleFileName;
-        // optional, like BundleFileName a plain file name next to the sidecar; also the Workshop item's preview image
+        // one bundle per platform; every machine keeps them all, so the map's hash is the same on each platform
+        public List<MapPlatformBundle> Bundles = new();
+        // optional, like a bundle file name a plain file name next to the sidecar; also the Workshop item's preview image
         public string PreviewFileName;
+
+        public bool TryGetBundle(string platform, out MapPlatformBundle bundle)
+        {
+            if (Bundles != null)
+            {
+                foreach (var candidate in Bundles)
+                {
+                    if (candidate == null || candidate.Platform != platform) continue;
+
+                    bundle = candidate;
+                    return true;
+                }
+            }
+
+            bundle = null;
+            return false;
+        }
     }
 }

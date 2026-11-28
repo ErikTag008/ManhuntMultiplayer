@@ -153,7 +153,7 @@ namespace Project.Assets._Project._Scripts.Editor
 
             string libraryFolder = librarySettings.FolderPath;
             CopyFile(libraryFolder, contentFolder, librarySettings.GetInfoFileName(bundleInfo.Id));
-            CopyFile(libraryFolder, contentFolder, bundleInfo.BundleFileName);
+            foreach (var bundle in bundleInfo.Bundles) CopyFile(libraryFolder, contentFolder, bundle.BundleFileName);
             if (!string.IsNullOrEmpty(bundleInfo.PreviewFileName)) CopyFile(libraryFolder, contentFolder, bundleInfo.PreviewFileName);
             return contentFolder;
         }

@@ -7,9 +7,11 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
     {
         public string Id { get; }
         public string DisplayName { get; }
+        // this player's platform's bundle
         public string BundlePath { get; }
-        // SHA-256 of the bundle file as lowercase hex; two machines only play together on the exact same file
+        // SHA-256 over every platform's bundle hash as lowercase hex; two machines only play together on the exact same files
         public string ContentHash { get; }
+        // of the bundle at BundlePath
         public long SizeInBytes { get; }
         // null when the map has no usable preview image
         public string PreviewPath { get; }

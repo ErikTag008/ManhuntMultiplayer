@@ -14,7 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.SceneFlow::Project.Assets._Project._Scripts.SceneFlow.Maps.MapLibrarySettings
   <FolderName>k__BackingField: Maps
   <BundleExtension>k__BackingField: .mapbundle
+  <BundleTargets>k__BackingField:
+  - <Name>k__BackingField: Windows
+    <BuildTargetName>k__BackingField: StandaloneWindows64
+    <RuntimePlatforms>k__BackingField: 0200000007000000i
+  - <Name>k__BackingField: Linux
+    <BuildTargetName>k__BackingField: StandaloneLinux64
+    <RuntimePlatforms>k__BackingField: 0d00000010000000i
   <InfoExtension>k__BackingField: .mapinfo.json
+  <PreviewSuffix>k__BackingField: .preview
+  <PreviewExtensions>k__BackingField:
+  - .png
+  - .jpg
+  - .jpeg
+  <MaxPreviewSizeInKilobytes>k__BackingField: 1024
   <MaxBundleSizeInMegabytes>k__BackingField: 200
   <MaxMapSizeInMeters>k__BackingField: 400
   <MinRunnerSpawns>k__BackingField: 8

@@ -10,15 +10,21 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 {
     // The bundle maps in this machine's library folder and in its installed Workshop items' folders, found through their JSON sidecars.
     // Broken, incomplete or wrong-version maps are skipped with a warning. Hashes are cached per file until its size or write time changes.
+    // Each map loads the bundle for this player's platform, but its hash covers every platform's bundle, so all platforms agree on it.
     public class LocalMapLibrary
     {
         private const string HexByteFormat = "x2";
         private const int HexCharsPerByte = 2;
+        private const char HashPartSeparator = ':';
+        private const char HashLineSeparator = '\n';
 
         private readonly MapLibrarySettings _settings;
         private readonly IWorkshopMapService _workshopMapService;
         private readonly List<LocalMapEntry> _maps = new();
         private readonly Dictionary<string, CachedHash> _hashCache = new();
+        private readonly List<MapPlatformBundle> _sortedBundles = new();
+        // null when MapLibrarySettings has no bundle target for this player, which then lists no bundle maps
+        private readonly string _platform;
 
         public IReadOnlyList<LocalMapEntry> Maps => _maps;
 
@@ -26,6 +32,9 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         {
             _settings = settings;
             _workshopMapService = workshopMapService;
+            if (settings.TryGetBundleTarget(Application.platform, out var target)) _platform = target.Name;
+            else EUtils.Logger.LogWarning($"[LocalMapLibrary] No map bundle target covers {Application.platform}, so no bundle maps are listed.");
+
             Rescan();
         }
 
@@ -33,6 +42,8 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         public void Rescan()
         {
             _maps.Clear();
+            if (_platform == null) return;
+
             ScanFolder(_settings.FolderPath, MapListing.NotWorkshop, 0);
             foreach (var workshopMap in _workshopMapService.InstalledMaps)
             {
@@ -53,7 +64,7 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             return false;
         }
 
-        // only the exact same bundle file counts
+        // only the exact same bundle files, every platform's, count
         public bool TryFind(string mapId, string contentHash, out LocalMapEntry entry)
         {
             foreach (var map in _maps)
@@ -96,10 +107,7 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         {
             using var stream = File.OpenRead(filePath);
             using var sha256 = SHA256.Create();
-            byte[] hash = sha256.ComputeHash(stream);
-            var builder = new StringBuilder(hash.Length * HexCharsPerByte);
-            foreach (byte value in hash) builder.Append(value.ToString(HexByteFormat));
-            return builder.ToString();
+            return ToHex(sha256.ComputeHash(stream));
         }
 
         private void ScanFolder(string folderPath, ulong workshopItemId, long workshopUpdatedUnixSeconds)
@@ -142,10 +150,18 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             if (info.SdkVersion != MapSdk.Version) return $"it was made with map SDK {info.SdkVersion}; this game uses {MapSdk.Version}.";
             if (!MapValidator.IsValidId(info.Id)) return $"the id \"{info.Id}\" isn't valid.";
             if (string.IsNullOrWhiteSpace(info.DisplayName)) return "it has no display name.";
-            // a bundle must sit next to its sidecar, so a sidecar can't point anywhere else on the machine
-            if (string.IsNullOrWhiteSpace(info.BundleFileName) || Path.GetFileName(info.BundleFileName) != info.BundleFileName)
+            if (info.Bundles == null || info.Bundles.Count == 0) return "it lists no bundles; export it again.";
+
+            var platforms = new HashSet<string>();
+            foreach (var bundle in info.Bundles)
             {
-                return $"the bundle file name \"{info.BundleFileName}\" isn't a plain file name.";
+                if (bundle == null || string.IsNullOrWhiteSpace(bundle.Platform)) return "a bundle has no platform.";
+                if (!platforms.Add(bundle.Platform)) return $"it lists two bundles for {bundle.Platform}.";
+                // a bundle must sit next to its sidecar, so a sidecar can't point anywhere else on the machine
+                if (string.IsNullOrWhiteSpace(bundle.BundleFileName) || Path.GetFileName(bundle.BundleFileName) != bundle.BundleFileName)
+                {
+                    return $"the bundle file name \"{bundle.BundleFileName}\" isn't a plain file name.";
+                }
             }
 
             return null;
@@ -167,17 +183,25 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 
             if (!TryParseInfo(json, out var info, out reason)) return false;
 
-            string bundlePath = Path.Combine(folderPath, info.BundleFileName);
-            var bundleFile = new FileInfo(bundlePath);
-            if (!bundleFile.Exists)
+            if (!info.TryGetBundle(_platform, out var platformBundle))
             {
-                reason = $"its bundle {info.BundleFileName} is missing.";
+                reason = $"it has no bundle for {_platform}.";
+                return false;
+            }
+
+            foreach (var bundle in info.Bundles)
+            {
+                if (File.Exists(Path.Combine(folderPath, bundle.BundleFileName))) continue;
+
+                reason = $"its bundle {bundle.BundleFileName} is missing.";
                 return false;
             }
 
             try
             {
-                string contentHash = GetContentHash(bundleFile);
+                string bundlePath = Path.Combine(folderPath, platformBundle.BundleFileName);
+                var bundleFile = new FileInfo(bundlePath);
+                string contentHash = GetMapHash(folderPath, info);
                 string previewPath = GetPreviewPath(folderPath, info);
                 entry = new LocalMapEntry(info.Id, info.DisplayName, bundlePath, contentHash, bundleFile.Length, previewPath, workshopItemId, workshopUpdatedUnixSeconds);
                 return true;
@@ -213,6 +237,31 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             if (previewFile.Length > _settings.MaxPreviewSizeInBytes) return $"{fileName} is larger than {_settings.MaxPreviewSizeInKilobytes} KB.";
 
             return null;
+        }
+
+        // a hash of every platform's bundle hash in platform order, so the listing order in the sidecar doesn't matter
+        private string GetMapHash(string folderPath, MapBundleInfo info)
+        {
+            _sortedBundles.Clear();
+            _sortedBundles.AddRange(info.Bundles);
+            _sortedBundles.Sort((a, b) => string.CompareOrdinal(a.Platform, b.Platform));
+
+            var lines = new StringBuilder();
+            foreach (var bundle in _sortedBundles)
+            {
+                string fileHash = GetContentHash(new FileInfo(Path.Combine(folderPath, bundle.BundleFileName)));
+                lines.Append(bundle.Platform).Append(HashPartSeparator).Append(fileHash).Append(HashLineSeparator);
+            }
+
+            using var sha256 = SHA256.Create();
+            return ToHex(sha256.ComputeHash(Encoding.UTF8.GetBytes(lines.ToString())));
+        }
+
+        private static string ToHex(byte[] hash)
+        {
+            var builder = new StringBuilder(hash.Length * HexCharsPerByte);
+            foreach (byte value in hash) builder.Append(value.ToString(HexByteFormat));
+            return builder.ToString();
         }
 
         private string GetContentHash(FileInfo bundleFile)

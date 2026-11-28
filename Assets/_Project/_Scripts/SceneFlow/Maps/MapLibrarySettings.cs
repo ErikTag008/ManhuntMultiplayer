@@ -14,6 +14,12 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         // under Application.persistentDataPath; an absolute path is used as it is
         [field: SerializeField] public string FolderName { get; private set; } = "Maps";
         [field: SerializeField] public string BundleExtension { get; private set; } = ".mapbundle";
+        // every export builds one bundle per target, and each player loads the one for its platform
+        [field: SerializeField] public List<MapBundleTarget> BundleTargets { get; private set; } = new()
+        {
+            new("Windows", "StandaloneWindows64", RuntimePlatform.WindowsPlayer, RuntimePlatform.WindowsEditor),
+            new("Linux", "StandaloneLinux64", RuntimePlatform.LinuxPlayer, RuntimePlatform.LinuxEditor)
+        };
         [field: SerializeField] public string InfoExtension { get; private set; } = ".mapinfo.json";
         [field: SerializeField] public string PreviewSuffix { get; private set; } = ".preview";
         // image files LoadImage can read
@@ -34,10 +40,25 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         public long MaxBundleSizeInBytes => MaxBundleSizeInMegabytes * BytesPerMegabyte;
         public long MaxPreviewSizeInBytes => MaxPreviewSizeInKilobytes * BytesPerKilobyte;
 
-        public string GetBundleFileName(string mapId) => mapId + BundleExtension;
+        public string GetBundleFileName(string mapId, string platform) => $"{mapId}.{platform.ToLowerInvariant()}{BundleExtension}";
         public string GetInfoFileName(string mapId) => mapId + InfoExtension;
         // extension includes the dot, as Path.GetExtension returns it
         public string GetPreviewFileName(string mapId, string extension) => mapId + PreviewSuffix + extension.ToLowerInvariant();
+
+        // the target whose bundles this player loads
+        public bool TryGetBundleTarget(RuntimePlatform runtimePlatform, out MapBundleTarget target)
+        {
+            foreach (var candidate in BundleTargets)
+            {
+                if (!candidate.RuntimePlatforms.Contains(runtimePlatform)) continue;
+
+                target = candidate;
+                return true;
+            }
+
+            target = null;
+            return false;
+        }
 
         public bool IsPreviewExtension(string extension)
         {

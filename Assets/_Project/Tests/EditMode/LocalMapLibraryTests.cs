@@ -14,13 +14,16 @@ namespace Project.Assets._Project.Tests.EditMode
 {
     public class LocalMapLibraryTests
     {
-        // SHA-256 of the ASCII bytes "abc"
-        private const string AbcHash = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        private const string BundleText = "abc";
+        private const int HashHexLength = 64;
         private const ulong WorkshopItemId = 3141592653;
         private const long WorkshopUpdated = 1764000000;
 
         private MapLibrarySettings _settings;
         private string _folderPath;
+        // the bundle target this Editor loads, and one it doesn't
+        private string _platform;
+        private string _otherPlatform;
 
         [SetUp]
         public void SetUp()
@@ -28,6 +31,9 @@ namespace Project.Assets._Project.Tests.EditMode
             _folderPath = Path.Combine(Path.GetTempPath(), $"{nameof(LocalMapLibraryTests)}_{Guid.NewGuid():N}");
             Directory.CreateDirectory(_folderPath);
             _settings = CreateSettings(_folderPath);
+            Assert.IsTrue(_settings.TryGetBundleTarget(Application.platform, out var target), $"No bundle target covers {Application.platform}.");
+            _platform = target.Name;
+            _otherPlatform = _settings.BundleTargets.Find(candidate => candidate.Name != _platform).Name;
         }
 
         [TearDown]
@@ -49,22 +55,23 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void TryParseInfo_Valid()
         {
-            Assert.IsTrue(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version, "yard.mapbundle"), out var info, out string reason), reason);
+            Assert.IsTrue(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version, Bundle(_platform, "yard.windows.mapbundle")), out var info, out string reason), reason);
             Assert.AreEqual("yard", info.Id);
-            Assert.AreEqual("yard.mapbundle", info.BundleFileName);
+            Assert.IsTrue(info.TryGetBundle(_platform, out var bundle));
+            Assert.AreEqual("yard.windows.mapbundle", bundle.BundleFileName);
         }
 
         [Test]
         public void TryParseInfo_WrongVersion_Rejected() =>
-            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version + 1, "yard.mapbundle"), out _, out _));
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version + 1, Bundle(_platform, "yard.mapbundle")), out _, out _));
 
         [Test]
         public void TryParseInfo_BundleOutsideTheFolder_Rejected() =>
-            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version, "../yard.mapbundle"), out _, out _));
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version, Bundle(_platform, "../yard.mapbundle")), out _, out _));
 
         [Test]
         public void TryParseInfo_NoId_Rejected() =>
-            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson(string.Empty, "Yard", MapSdk.Version, "yard.mapbundle"), out _, out _));
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson(string.Empty, "Yard", MapSdk.Version, Bundle(_platform, "yard.mapbundle")), out _, out _));
 
         [Test]
         public void TryParseInfo_BrokenOrEmpty_Rejected()
@@ -73,22 +80,83 @@ namespace Project.Assets._Project.Tests.EditMode
             Assert.IsFalse(LocalMapLibrary.TryParseInfo(string.Empty, out _, out _));
         }
 
+        // a sidecar from before per-platform bundles has only a single BundleFileName
         [Test]
-        public void Rescan_FindsMapAndHashesItsBundle()
+        public void TryParseInfo_NoBundles_Rejected() =>
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(
+                $"{{\"Id\":\"yard\",\"DisplayName\":\"Yard\",\"SdkVersion\":{MapSdk.Version},\"BundleFileName\":\"yard.mapbundle\"}}", out _, out _));
+
+        [Test]
+        public void TryParseInfo_TwoBundlesForOnePlatform_Rejected() =>
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(
+                ToJson("yard", "Yard", MapSdk.Version, Bundle(_platform, "a.mapbundle"), Bundle(_platform, "b.mapbundle")), out _, out _));
+
+        [Test]
+        public void TryParseInfo_BundleWithoutPlatform_Rejected() =>
+            Assert.IsFalse(LocalMapLibrary.TryParseInfo(ToJson("yard", "Yard", MapSdk.Version, Bundle(string.Empty, "yard.mapbundle")), out _, out _));
+
+        [Test]
+        public void Rescan_FindsMapAndLoadsThisPlatformsBundle()
         {
-            WriteMap("yard", "yard.mapbundle");
+            WriteMap("yard");
+            File.WriteAllText(Path.Combine(_folderPath, _settings.GetBundleFileName("yard", _otherPlatform)), "a longer other bundle");
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.AreEqual(1, library.Maps.Count);
-            Assert.AreEqual(AbcHash, library.Maps[0].ContentHash);
-            Assert.IsTrue(library.TryFind("yard", AbcHash, out var entry));
-            Assert.AreEqual(Encoding.ASCII.GetByteCount("abc"), entry.SizeInBytes);
+            var entry = library.Maps[0];
+            Assert.AreEqual(HashHexLength, entry.ContentHash.Length);
+            Assert.IsTrue(library.TryFind("yard", entry.ContentHash, out _));
+            Assert.AreEqual(Path.Combine(_folderPath, _settings.GetBundleFileName("yard", _platform)), entry.BundlePath);
+            Assert.AreEqual(Encoding.ASCII.GetByteCount(BundleText), entry.SizeInBytes);
+        }
+
+        // two maps with the same bundle files, listed in opposite order, hash the same
+        [Test]
+        public void Rescan_HashIgnoresListingOrder()
+        {
+            WriteMapInFolder(_folderPath, "yard", null, _platform, _otherPlatform);
+            WriteMapInFolder(_folderPath, "dock", null, _otherPlatform, _platform);
+
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
+
+            Assert.AreEqual(2, library.Maps.Count);
+            Assert.AreEqual(library.Maps[0].ContentHash, library.Maps[1].ContentHash);
+        }
+
+        [Test]
+        public void Rescan_OtherPlatformsBundleChanged_HashChanges()
+        {
+            WriteMap("yard");
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
+            string oldHash = library.Maps[0].ContentHash;
+
+            File.WriteAllText(Path.Combine(_folderPath, _settings.GetBundleFileName("yard", _otherPlatform)), "changed");
+            library.Rescan();
+
+            Assert.AreNotEqual(oldHash, library.Maps[0].ContentHash);
+        }
+
+        [Test]
+        public void Rescan_NoBundleForThisPlatform_Skipped()
+        {
+            WriteMapInFolder(_folderPath, "yard", null, _otherPlatform);
+
+            Assert.AreEqual(0, new LocalMapLibrary(_settings, new DisabledWorkshopMapService()).Maps.Count);
+        }
+
+        [Test]
+        public void Rescan_OtherPlatformsBundleMissing_Skipped()
+        {
+            WriteMap("yard");
+            File.Delete(Path.Combine(_folderPath, _settings.GetBundleFileName("yard", _otherPlatform)));
+
+            Assert.AreEqual(0, new LocalMapLibrary(_settings, new DisabledWorkshopMapService()).Maps.Count);
         }
 
         [Test]
         public void TryFind_DifferentHash_NotFoundButContained()
         {
-            WriteMap("yard", "yard.mapbundle");
+            WriteMap("yard");
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.IsFalse(library.TryFind("yard", "0000", out _));
@@ -98,10 +166,10 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_SkipsMissingBundleAndWrongVersion()
         {
-            File.WriteAllText(Path.Combine(_folderPath, _settings.GetInfoFileName("ghost")), ToJson("ghost", "Ghost", MapSdk.Version, "ghost.mapbundle"));
-            File.WriteAllText(Path.Combine(_folderPath, _settings.GetInfoFileName("old")), ToJson("old", "Old", MapSdk.Version + 1, "old.mapbundle"));
-            File.WriteAllText(Path.Combine(_folderPath, "old.mapbundle"), "abc");
-            WriteMap("yard", "yard.mapbundle");
+            File.WriteAllText(Path.Combine(_folderPath, _settings.GetInfoFileName("ghost")), ToJson("ghost", "Ghost", MapSdk.Version, Bundle(_platform, "ghost.mapbundle")));
+            File.WriteAllText(Path.Combine(_folderPath, _settings.GetInfoFileName("old")), ToJson("old", "Old", MapSdk.Version + 1, Bundle(_platform, "old.mapbundle")));
+            File.WriteAllText(Path.Combine(_folderPath, "old.mapbundle"), BundleText);
+            WriteMap("yard");
 
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
@@ -115,7 +183,7 @@ namespace Project.Assets._Project.Tests.EditMode
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
             Assert.AreEqual(0, library.Maps.Count);
 
-            WriteMap("yard", "yard.mapbundle");
+            WriteMap("yard");
             library.Rescan();
 
             Assert.AreEqual(1, library.Maps.Count);
@@ -132,7 +200,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_PreviewNextToTheMap_Found()
         {
-            WriteMap("yard", "yard.mapbundle", "yard.preview.png");
+            WriteMap("yard", "yard.preview.png");
             File.WriteAllText(Path.Combine(_folderPath, "yard.preview.png"), "png");
 
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
@@ -146,7 +214,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [TestCase("../yard.preview.png")]
         public void Rescan_NoOrUnusablePreview_MapStillListedWithoutOne(string previewFileName)
         {
-            WriteMap("yard", "yard.mapbundle", previewFileName);
+            WriteMap("yard", previewFileName);
             File.WriteAllText(Path.Combine(_folderPath, "yard.preview.gif"), "gif");
 
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
@@ -158,7 +226,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_PreviewTooLarge_MapStillListedWithoutOne()
         {
-            WriteMap("yard", "yard.mapbundle", "yard.preview.png");
+            WriteMap("yard", "yard.preview.png");
             File.WriteAllBytes(Path.Combine(_folderPath, "yard.preview.png"), new byte[_settings.MaxPreviewSizeInBytes + 1]);
 
             var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
@@ -170,7 +238,7 @@ namespace Project.Assets._Project.Tests.EditMode
         public void Rescan_WorkshopFolder_MapCarriesItsItem()
         {
             string itemFolder = CreateWorkshopFolder();
-            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            WriteMapInFolder(itemFolder, "dock");
             var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
 
             var library = new LocalMapLibrary(_settings, workshop);
@@ -179,15 +247,15 @@ namespace Project.Assets._Project.Tests.EditMode
             Assert.IsTrue(library.Maps[0].IsWorkshop);
             Assert.AreEqual(WorkshopItemId, library.Maps[0].WorkshopItemId);
             Assert.AreEqual(WorkshopUpdated, library.Maps[0].WorkshopUpdatedUnixSeconds);
-            Assert.AreEqual(Path.Combine(itemFolder, "dock.mapbundle"), library.Maps[0].BundlePath);
+            Assert.AreEqual(Path.Combine(itemFolder, _settings.GetBundleFileName("dock", _platform)), library.Maps[0].BundlePath);
         }
 
         [Test]
         public void Rescan_SameIdInLibraryAndWorkshop_LibraryCopyWins()
         {
-            WriteMap("dock", "dock.mapbundle");
+            WriteMap("dock");
             string itemFolder = CreateWorkshopFolder();
-            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            WriteMapInFolder(itemFolder, "dock");
             var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
 
             var library = new LocalMapLibrary(_settings, workshop);
@@ -199,7 +267,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_WorkshopFolderGone_Skipped()
         {
-            WriteMap("yard", "yard.mapbundle");
+            WriteMap("yard");
             string missingFolder = Path.Combine(_folderPath, "missing-item");
             var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, missingFolder, WorkshopUpdated));
 
@@ -212,15 +280,24 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_LibraryAndWorkshopMaps_SortedById()
         {
-            WriteMap("yard", "yard.mapbundle");
+            WriteMap("yard");
             string itemFolder = CreateWorkshopFolder();
-            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            WriteMapInFolder(itemFolder, "dock");
             var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
 
             var library = new LocalMapLibrary(_settings, workshop);
 
             Assert.AreEqual("dock", library.Maps[0].Id);
             Assert.AreEqual("yard", library.Maps[1].Id);
+        }
+
+        [Test]
+        public void TryGetBundleTarget_PlayersMapToTheirPlatform()
+        {
+            Assert.IsTrue(_settings.TryGetBundleTarget(RuntimePlatform.WindowsPlayer, out var windows));
+            Assert.IsTrue(_settings.TryGetBundleTarget(RuntimePlatform.LinuxPlayer, out var linux));
+            Assert.AreNotEqual(windows.Name, linux.Name);
+            Assert.IsFalse(_settings.TryGetBundleTarget(RuntimePlatform.IPhonePlayer, out _));
         }
 
         // inside the test folder, so TearDown removes it too
@@ -231,25 +308,36 @@ namespace Project.Assets._Project.Tests.EditMode
             return itemFolder;
         }
 
-        private void WriteMapInFolder(string folderPath, string id, string bundleFileName)
+        private void WriteMap(string id, string previewFileName = null) => WriteMapInFolder(_folderPath, id, previewFileName, _platform, _otherPlatform);
+
+        private void WriteMapInFolder(string folderPath, string id, string previewFileName = null) =>
+            WriteMapInFolder(folderPath, id, previewFileName, _platform, _otherPlatform);
+
+        // writes one bundle per platform, listed in the given order
+        private void WriteMapInFolder(string folderPath, string id, string previewFileName, params string[] platforms)
         {
-            File.WriteAllText(Path.Combine(folderPath, bundleFileName), "abc");
-            File.WriteAllText(Path.Combine(folderPath, _settings.GetInfoFileName(id)), ToJson(id, id, MapSdk.Version, bundleFileName));
+            var bundles = new MapPlatformBundle[platforms.Length];
+            for (int i = 0; i < platforms.Length; i++)
+            {
+                bundles[i] = Bundle(platforms[i], _settings.GetBundleFileName(id, platforms[i]));
+                File.WriteAllText(Path.Combine(folderPath, bundles[i].BundleFileName), BundleText);
+            }
+
+            File.WriteAllText(Path.Combine(folderPath, _settings.GetInfoFileName(id)), ToJson(id, id, MapSdk.Version, previewFileName, bundles));
         }
 
-        private void WriteMap(string id, string bundleFileName, string previewFileName = null)
-        {
-            File.WriteAllText(Path.Combine(_folderPath, bundleFileName), "abc");
-            File.WriteAllText(Path.Combine(_folderPath, _settings.GetInfoFileName(id)), ToJson(id, id, MapSdk.Version, bundleFileName, previewFileName));
-        }
+        private static MapPlatformBundle Bundle(string platform, string bundleFileName) => new() { Platform = platform, BundleFileName = bundleFileName };
 
-        private static string ToJson(string id, string displayName, int sdkVersion, string bundleFileName, string previewFileName = null) =>
+        private static string ToJson(string id, string displayName, int sdkVersion, params MapPlatformBundle[] bundles) =>
+            ToJson(id, displayName, sdkVersion, null, bundles);
+
+        private static string ToJson(string id, string displayName, int sdkVersion, string previewFileName, params MapPlatformBundle[] bundles) =>
             JsonUtility.ToJson(new MapBundleInfo
             {
                 Id = id,
                 DisplayName = displayName,
                 SdkVersion = sdkVersion,
-                BundleFileName = bundleFileName,
+                Bundles = new List<MapPlatformBundle>(bundles),
                 PreviewFileName = previewFileName
             });
 
