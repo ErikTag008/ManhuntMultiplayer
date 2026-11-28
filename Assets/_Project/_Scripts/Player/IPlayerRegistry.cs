@@ -36,5 +36,7 @@ namespace Project.Assets._Project._Scripts.Player
         void RecordChase(ulong clientId, float durationInSeconds);
         void ResetRoundStats();
         void ResetForLobby();
+        // a called-off round shouldn't count down again by itself
+        void ClearReady();
     }
 }

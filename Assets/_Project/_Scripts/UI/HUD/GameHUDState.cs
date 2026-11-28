@@ -108,13 +108,13 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         public float DropEffectRemainingInSeconds => _dropEffectRemainingInSeconds;
         // 1 when the effect starts, 0 when it runs out
         public float DropEffectProgress => _dropEffectProgress;
-        // viewport positions (0..1) of revealed runners on this catcher's screen
+        // revealed runners on this catcher's screen: viewport x/y (0..1), z = metres from the camera
         public IReadOnlyList<Vector3> RevealMarkerPositions => _revealMarkerPositions;
         public bool IsStationCountShown => _isStationCountShown;
         public int StationsCompleted => _stationsCompleted;
         public int StationsTotal => _stationsTotal;
         public bool IsStationHintShown => _isStationHintShown;
-        // viewport positions (0..1) of unfinished stations on this player's screen
+        // unfinished stations on this player's screen: viewport x/y (0..1), z = metres from the camera
         public IReadOnlyList<Vector3> StationMarkerPositions => _stationMarkerPositions;
         public bool IsLungeHintShown => _isLungeHintShown;
         public bool IsLungeChargeShown => _isLungeChargeShown;
@@ -137,7 +137,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         public bool IsRescueHintShown => _isRescueHintShown;
         // the knocked teammate a rescue would start on
         public string RescueHintName => _rescueHintName;
-        // viewport positions (0..1) of knocked teammates on this runner's screen
+        // knocked teammates on this runner's screen: viewport x/y (0..1), z = metres from the camera
         public IReadOnlyList<Vector3> KnockedMarkerPositions => _knockedMarkerPositions;
         // whole bleed-out seconds left per knocked marker, 0 when not known yet
         public IReadOnlyList<int> KnockedMarkerSeconds => _knockedMarkerSeconds;

@@ -67,7 +67,7 @@ namespace Project.Assets._Project._Scripts.Networking
                 if (value < 0) return false;
                 if (i == 0 && value >= FirstCodeCharacterLimit) return false;
 
-                lobbyId = (lobbyId << BitsPerCodeCharacter) | (ulong)value;
+                lobbyId = (lobbyId << BitsPerCodeCharacter) | (uint)value;
             }
 
             return true;

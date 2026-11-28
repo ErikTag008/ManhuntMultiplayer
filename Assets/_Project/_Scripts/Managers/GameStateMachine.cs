@@ -124,6 +124,8 @@ namespace Project.Assets._Project._Scripts.Managers
             _countdownEndTime.Value = NetworkManager.ServerTime.Time;
             // a call-off during the results stops their back-to-lobby countdown too
             _resultsEndTime.Value = NetworkManager.ServerTime.Time;
+            // everyone readies up again, so the lobby waits instead of starting the next round right away
+            _playerRegistry.ClearReady();
             StartGameLoop();
             return true;
         }

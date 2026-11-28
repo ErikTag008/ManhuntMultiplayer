@@ -188,7 +188,7 @@ namespace Project.Assets._Project._Scripts.Managers
         }
 
         // Teams are picked each round, so the lobby is neutral: default model, no weapon, everyone up.
-        // Each match gets a fresh map vote; the ability pick and ready are kept, so a ready lobby counts down again by itself.
+        // Each match gets a fresh map vote; the ability pick and ready are kept, so a ready lobby counts down again by itself (a call-off clears ready).
         public void ResetForLobby()
         {
             for (int i = 0; i < _sessions.Count; i++)
@@ -200,6 +200,11 @@ namespace Project.Assets._Project._Scripts.Managers
                     session.MapVote = PlayerSession.NoMapVote;
                 });
             }
+        }
+
+        public void ClearReady()
+        {
+            for (int i = 0; i < _sessions.Count; i++) SetReady(_sessions[i].ClientId, false);
         }
 
         private delegate void SessionChange(ref PlayerSession session);
