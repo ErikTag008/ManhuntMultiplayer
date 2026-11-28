@@ -4998,6 +4998,38 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 705365013976552725, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 847677672043098609, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -5031,6 +5063,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 861938489880670008, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 894213602403369394, guid: c34ef9ddf9dac1249ba05311c196679a, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
