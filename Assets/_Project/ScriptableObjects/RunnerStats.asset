@@ -50,6 +50,7 @@ MonoBehaviour:
     <WallJumpCooldownInSeconds>k__BackingField: 0.25
     <WallJumpControlLockInSeconds>k__BackingField: 0.25
     <SameWallNormalDot>k__BackingField: 0.8
+    <WallJumpMaxIntoWallInput>k__BackingField: 0.3
     <MantleMinHeight>k__BackingField: 0.8
     <MantleMaxHeight>k__BackingField: 2.2
     <MantleReach>k__BackingField: 0.6
@@ -59,6 +60,7 @@ MonoBehaviour:
     <MantleForwardDurationInSeconds>k__BackingField: 0.15
     <MantleExitSpeed>k__BackingField: 6
     <MantleEdgeProbeDepth>k__BackingField: 0.15
+    <MantleKickOffMinBackInput>k__BackingField: 0.5
     <SurfaceClearance>k__BackingField: 0.05
   <MaxPitch>k__BackingField: 85
   <MouseLookXSensitivity>k__BackingField: 0.05
@@ -97,3 +99,5 @@ MonoBehaviour:
   - _stat: 1
     _kind: 1
     _value: 0
+  <LastRunnerRevealIntervalInSeconds>k__BackingField: 20
+  <LastRunnerRevealDurationInSeconds>k__BackingField: 3

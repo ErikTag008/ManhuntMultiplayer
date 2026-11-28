@@ -3535,6 +3535,9 @@ MonoBehaviour:
   _catcherHideBannerText: 'You''re the Catcher: wait for the door'
   _huntBannerText: The hunt begins
   _sittingOutBannerText: 'Round in progress: you''re watching until the next one'
+  _lastRunnerBannerFormat: 'You''re the last runner: catchers see you every {0:0} s'
+  _huntingLastRunnerBannerFormat: 'One runner left: you see them every {0:0} s'
+  _lastRunnerRevealedBannerText: Catchers can see you
   _bannerShownDurationInSeconds: 3
   _phaseLabel: {fileID: 3890998979525108329}
   _hidePhaseLabel: Hide

@@ -21,6 +21,11 @@ namespace Project.Assets._Project._Scripts.Player
             new(ModifiableStat.JumpForce, StatModifierKind.Multiply, 0f)
         };
 
+        [field: Header("Last Runner")]
+        // once only one runner is still up, catchers see them for the duration right away and then every interval
+        [field: SerializeField, Min(0f)] public float LastRunnerRevealIntervalInSeconds { get; private set; } = 20f;
+        [field: SerializeField, Min(0f)] public float LastRunnerRevealDurationInSeconds { get; private set; } = 3f;
+
         // knockNumber counts from 1; false once the runner has used up every bleed-out this round
         public bool TryGetBleedOutDuration(int knockNumber, out float durationInSeconds)
         {

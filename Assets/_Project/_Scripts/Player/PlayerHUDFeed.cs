@@ -13,7 +13,7 @@ namespace Project.Assets._Project._Scripts.Player
     // Owner only: pushes the round's runner and catcher counts and this player's bleed-out, rescue progress, ability cooldown and drop effect
     // into the gameplay HUD, plus, for catchers, where revealed runners are on screen and the lunge charge, for runners the catchers
     // ghosts pinged, knocked teammates and the rescue in reach, for ghosts their ping and view, and for everyone the objective
-    // stations, the round phase, whether the crosshair is wanted, whether this player spectates and the drops they take
+    // stations, the round phase, the last-runner endgame, whether the crosshair is wanted, whether this player spectates and the drops they take
     [RequireComponent(typeof(PlayerLifeState), typeof(PlayerRescue), typeof(PlayerAbility))]
     [RequireComponent(typeof(PlayerTeam), typeof(PlayerDropEffects), typeof(PlayerCameraBinder))]
     [RequireComponent(typeof(PlayerCombat), typeof(PlayerGhost), typeof(PlayerSpectator))]
@@ -29,6 +29,7 @@ namespace Project.Assets._Project._Scripts.Player
         [Inject] private readonly HidePhase _hidePhase;
         [Inject] private readonly HuntPhase _huntPhase;
         [Inject] private readonly GhostPingDirectory _ghostPings;
+        [Inject] private readonly LastRunnerReveal _lastRunnerReveal;
         [SerializeField, Self] private PlayerLifeState _lifeState;
         [SerializeField, Self] private PlayerRescue _rescue;
         [SerializeField, Self] private PlayerAbility _ability;
@@ -91,6 +92,7 @@ namespace Project.Assets._Project._Scripts.Player
             RefreshLunge();
             RefreshGhost();
             RefreshRoundPhase();
+            RefreshLastRunner();
             RefreshCrosshair();
             RefreshSpectating();
             // no camera means no update event, so clear here
@@ -251,6 +253,22 @@ namespace Project.Assets._Project._Scripts.Player
             _hudState.SetRoundPhase(phase, _team.Team == Team.Catcher, isSittingOut);
         }
 
+        private void RefreshLastRunner()
+        {
+            if (!_lastRunnerReveal.HasLastRunner)
+            {
+                _hudState.SetLastRunner(LastRunnerView.None, false, 0f);
+                return;
+            }
+
+            bool isLocal = _lastRunnerReveal.LastRunnerId == OwnerClientId;
+            var view = LastRunnerView.None;
+            if (isLocal) view = LastRunnerView.Local;
+            else if (_team.Team == Team.Catcher) view = LastRunnerView.Hunted;
+            bool isRevealed = isLocal && _lastRunnerReveal.IsRevealed(OwnerClientId, Time.time);
+            _hudState.SetLastRunner(view, isRevealed, _lastRunnerReveal.RevealIntervalInSeconds);
+        }
+
         // wanted during the hide phase and the hunt, unless this player only watches through the spectator camera
         private void RefreshCrosshair()
         {
@@ -372,7 +390,7 @@ namespace Project.Assets._Project._Scripts.Player
                     if (player == null || player.OwnerClientId == OwnerClientId) continue;
 
                     bool isMarked = isCatcher
-                        ? IsRevealedToCatchers(player)
+                        ? IsRevealedToCatchers(player, now)
                         : player.Team == Team.Catcher && (isSensing || (seesPings && _ghostPings.IsPinged(player.OwnerClientId, now)));
                     if (!isMarked) continue;
 
@@ -383,8 +401,8 @@ namespace Project.Assets._Project._Scripts.Player
             _hudState.SetRevealMarkers(_revealMarkerPoints);
         }
 
-        private bool IsRevealedToCatchers(PlayerController player) =>
-            player.DropEffects.Has(DropStatus.Revealed);
+        private bool IsRevealedToCatchers(PlayerController player, float now) =>
+            player.DropEffects.Has(DropStatus.Revealed) || _lastRunnerReveal.IsRevealed(player.OwnerClientId, now);
 
         private bool IsSeeingGhostPings() =>
             _ghostPings.CatcherIds.Count > 0 && _team.Team == Team.Runner && (!_lifeState.IsEliminated || _ghost.IsGhost);
@@ -441,6 +459,7 @@ namespace Project.Assets._Project._Scripts.Player
             _stationMarkerPoints.Clear();
             _hudState.SetStationMarkers(_stationMarkerPoints);
             _hudState.SetRoundPhase(RoundPhase.None, false, false);
+            _hudState.SetLastRunner(LastRunnerView.None, false, 0f);
             _hudState.SetCrosshair(false);
             _hudState.SetRescueHint(false, null);
             _knockedMarkerPoints.Clear();

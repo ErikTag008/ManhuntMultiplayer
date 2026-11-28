@@ -47,6 +47,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private RoundPhase _roundPhase;
         private bool _isLocalCatcher;
         private bool _isLocalSittingOut;
+        private LastRunnerView _lastRunnerView;
+        private bool _isLocalLastRunnerRevealed;
+        private float _lastRunnerRevealIntervalInSeconds;
         private bool _isCrosshairWanted;
         private bool _isRescueHintShown;
         private string _rescueHintName;
@@ -70,6 +73,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         public event Action OnGhostChanged;
         public event Action OnNameTagsChanged;
         public event Action OnRoundPhaseChanged;
+        public event Action OnLastRunnerChanged;
         public event Action OnCrosshairChanged;
         public event Action OnRescueHintChanged;
         public event Action OnKnockedMarkersChanged;
@@ -132,6 +136,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         public bool IsLocalCatcher => _isLocalCatcher;
         // the local player joined mid-round and only watches it
         public bool IsLocalSittingOut => _isLocalSittingOut;
+        public LastRunnerView LastRunnerView => _lastRunnerView;
+        // the local player is the last runner and catchers see them right now
+        public bool IsLocalLastRunnerRevealed => _isLocalLastRunnerRevealed;
+        public float LastRunnerRevealIntervalInSeconds => _lastRunnerRevealIntervalInSeconds;
         // true while the local player aims at something in a round; menus and the setting decide on top of it
         public bool IsCrosshairWanted => _isCrosshairWanted;
         public bool IsRescueHintShown => _isRescueHintShown;
@@ -274,6 +282,17 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             OnRoundPhaseChanged?.Invoke();
         }
 
+        public void SetLastRunner(LastRunnerView view, bool isLocalRevealed, float revealIntervalInSeconds)
+        {
+            if (_lastRunnerView == view && _isLocalLastRunnerRevealed == isLocalRevealed
+                && _lastRunnerRevealIntervalInSeconds == revealIntervalInSeconds) return;
+
+            _lastRunnerView = view;
+            _isLocalLastRunnerRevealed = isLocalRevealed;
+            _lastRunnerRevealIntervalInSeconds = revealIntervalInSeconds;
+            OnLastRunnerChanged?.Invoke();
+        }
+
         public void SetCrosshair(bool isWanted)
         {
             if (_isCrosshairWanted == isWanted) return;
@@ -403,5 +422,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         None,
         Hide,
         Hunt
+    }
+
+    // how the local player relates to a last-runner endgame
+    public enum LastRunnerView
+    {
+        None,
+        // the local player is the last runner still up
+        Local,
+        // the local player hunts the last runner
+        Hunted
     }
 }
