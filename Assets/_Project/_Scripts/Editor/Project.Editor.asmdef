@@ -2,7 +2,9 @@
     "name": "Project.Editor",
     "rootNamespace": "Project",
     "references": [
-        "GUID:03c7fb5ad35c4cf7bce996ae651194a4"
+        "GUID:03c7fb5ad35c4cf7bce996ae651194a4",
+        "GUID:c39a0af5d0e9a544eb0474f4da0ec1b6",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
     ],
     "includePlatforms": [
         "Editor"

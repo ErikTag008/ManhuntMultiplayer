@@ -31,30 +31,41 @@ namespace Project.Assets._Project._Scripts.Editor
                 return;
             }
 
+            TryExport(map, settings, out _);
+        }
+
+        [MenuItem(ExportPath, true)]
+        private static bool CanExportSelected() => GetSelectedMapPrefab() != null;
+
+        // validates and builds the map into the library folder; shows its own dialog when it can't
+        public static bool TryExport(GameObject map, MapLibrarySettings settings, out MapBundleInfo info)
+        {
+            info = null;
             StampSdkVersion(map.GetComponent<MapRoot>());
             var errors = new List<string>();
             bool hasPreview = MapPreviewCapture.TryFindBundlePreview(map, settings, out string previewSourcePath);
-            if (hasPreview && new FileInfo(previewSourcePath).Length > settings.MaxPreviewSizeInBytes)
+            // Steam refuses a preview of exactly its limit too, after it has already created the item
+            if (hasPreview && new FileInfo(previewSourcePath).Length >= settings.MaxPreviewSizeInBytes)
             {
-                errors.Add($"Its preview {Path.GetFileName(previewSourcePath)} is larger than {settings.MaxPreviewSizeInKilobytes} KB.");
+                errors.Add($"Its preview {Path.GetFileName(previewSourcePath)} must be smaller than {settings.MaxPreviewSizeInKilobytes} KB.");
                 ShowErrors(map.name, errors);
-                return;
+                return false;
             }
 
             if (!MapValidator.Validate(map, settings, MapValidator.NoBundleSize, errors))
             {
                 ShowErrors(map.name, errors);
-                return;
+                return false;
             }
 
             var mapRoot = map.GetComponent<MapRoot>();
-            if (!TryBuildBundle(map, mapRoot.Id, out string builtBundlePath)) return;
+            if (!TryBuildBundle(map, mapRoot.Id, out string builtBundlePath)) return false;
 
             long bundleSizeInBytes = new FileInfo(builtBundlePath).Length;
             if (!MapValidator.Validate(map, settings, bundleSizeInBytes, errors))
             {
                 ShowErrors(map.name, errors);
-                return;
+                return false;
             }
 
             string libraryFolder = settings.FolderPath;
@@ -63,7 +74,7 @@ namespace Project.Assets._Project._Scripts.Editor
             File.Copy(builtBundlePath, Path.Combine(libraryFolder, bundleFileName), true);
             string previewFileName = CopyPreview(mapRoot.Id, hasPreview ? previewSourcePath : null, settings);
 
-            var info = new MapBundleInfo
+            info = new MapBundleInfo
             {
                 Id = mapRoot.Id,
                 DisplayName = mapRoot.DisplayName,
@@ -79,10 +90,9 @@ namespace Project.Assets._Project._Scripts.Editor
                 Debug.LogWarning($"[{nameof(MapBundleExporter)}] {map.name} has no {map.name}{MapPreviewCapture.PreviewNameSuffix} image next to it, " +
                     $"so the map vote shows it without a preview. Use {MapPreviewCapture.CapturePath} or save a PNG/JPG under that name.", map);
             }
-        }
 
-        [MenuItem(ExportPath, true)]
-        private static bool CanExportSelected() => GetSelectedMapPrefab() != null;
+            return true;
+        }
 
         [MenuItem(OpenLibraryPath)]
         private static void OpenLibraryFolder()
@@ -93,7 +103,7 @@ namespace Project.Assets._Project._Scripts.Editor
             EditorUtility.RevealInFinder(settings.FolderPath);
         }
 
-        private static GameObject GetSelectedMapPrefab()
+        public static GameObject GetSelectedMapPrefab()
         {
             var selected = Selection.activeGameObject;
             if (selected == null || !PrefabUtility.IsPartOfPrefabAsset(selected)) return null;
@@ -103,7 +113,7 @@ namespace Project.Assets._Project._Scripts.Editor
         }
 
         // editor code may search the AssetDatabase; the game gets the settings through Reflex
-        private static bool TryGetSettings(out MapLibrarySettings settings)
+        public static bool TryGetSettings(out MapLibrarySettings settings)
         {
             settings = null;
             string[] guids = AssetDatabase.FindAssets($"t:{nameof(MapLibrarySettings)}");
