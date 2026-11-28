@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90354dcb410fe4f87b9289a004cba9, type: 3}
+  m_Name: WorkshopSettings
+  m_EditorClassIdentifier: Project.Networking::Project.Assets._Project._Scripts.Networking.WorkshopSettings
+  <MapTag>k__BackingField: Map
+  <MaxSubscribedPages>k__BackingField: 20
+  <DownloadPollIntervalInMilliseconds>k__BackingField: 60
+  <DownloadTimeoutInSeconds>k__BackingField: 300

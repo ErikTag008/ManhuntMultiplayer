@@ -41,6 +41,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private readonly List<float> _hideDurationOptions = new();
         private readonly List<float> _roundDurationOptions = new();
         private readonly List<string> _labelBuffer = new();
+        // kept apart from _labelBuffer, so the picked map's name is known when the list changes
+        private readonly List<string> _mapLabels = new();
         private readonly List<List<Selectable>> _navigationRows = new();
         private TextInputRow _nameRow;
         private ChoiceRow _modeRow;
@@ -54,6 +56,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void Start()
         {
             _state.OnScreenChanged += HandleScreenChanged;
+            _mapCatalog.OnChanged += HandleMapCatalogChanged;
             _createButton.onClick.AddListener(Create);
             _backButton.onClick.AddListener(Back);
             HandleScreenChanged(_state.CurrentScreen, _state.CurrentScreen);
@@ -66,6 +69,17 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             if (isOpen) Open();
             else _panel.Hide();
+        }
+
+        // Workshop maps can arrive after the rows were built; the picked map stays picked while it's still listed
+        private void HandleMapCatalogChanged()
+        {
+            if (!_isBuilt) return;
+
+            string pickedMapName = _mapRow.Index < _mapLabels.Count ? _mapLabels[_mapRow.Index] : null;
+            FillMapLabels();
+            _mapRow.Setup(_mapLabel, _mapLabels);
+            _mapRow.SetIndexWithoutNotify(Mathf.Max(0, _mapLabels.IndexOf(pickedMapName)));
         }
 
         private void Open()
@@ -102,12 +116,19 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             foreach (var maxPlayers in _maxPlayerOptions) _labelBuffer.Add(string.Format(_maxPlayersFormat, maxPlayers));
             _maxPlayersRow = CreateChoiceRow(_maxPlayersLabel, LobbyConfigData.FindClosestIndex(_maxPlayerOptions, defaults.MaxPlayers));
 
-            _labelBuffer.Clear();
-            for (int i = 0; i < _mapCatalog.MapCount; i++) _labelBuffer.Add(_mapCatalog.GetMapDisplayName(i));
-            _mapRow = CreateChoiceRow(_mapLabel, defaults.MapIndex);
+            FillMapLabels();
+            _mapRow = Instantiate(_choiceRowPrefab, _container);
+            _mapRow.Setup(_mapLabel, _mapLabels);
+            _mapRow.SetIndexWithoutNotify(defaults.MapIndex);
 
             _roundLengthRow = CreateDurationRow(_roundLengthLabel, _roundDurationOptions, defaults.RoundDurationInSeconds);
             _hideTimeRow = CreateDurationRow(_hideTimeLabel, _hideDurationOptions, defaults.HideDurationInSeconds);
+        }
+
+        private void FillMapLabels()
+        {
+            _mapLabels.Clear();
+            for (int i = 0; i < _mapCatalog.MapCount; i++) _mapLabels.Add(_mapCatalog.GetMapDisplayName(i));
         }
 
         private ChoiceRow CreateChoiceRow(string label, int index)
@@ -169,6 +190,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void OnDestroy()
         {
             _state.OnScreenChanged -= HandleScreenChanged;
+            _mapCatalog.OnChanged -= HandleMapCatalogChanged;
             _createButton.onClick.RemoveListener(Create);
             _backButton.onClick.RemoveListener(Back);
         }

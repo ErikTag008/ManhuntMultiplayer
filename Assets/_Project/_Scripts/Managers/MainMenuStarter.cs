@@ -26,6 +26,7 @@ namespace Project.Assets._Project._Scripts.Managers
         [Inject] private readonly SessionEndHandler _sessionEndHandler;
         [Inject] private readonly SteamPlatform _steamPlatform;
         [Inject] private readonly SessionMapCatalog _mapCatalog;
+        [Inject] private readonly IWorkshopMapService _workshopMapService;
         [SerializeField, AssetsOnly] private NetworkObject _gameSystemsPrefab;
         [SerializeField] private string _hostingStatus = "Creating lobby...";
         // {0} is the address
@@ -33,6 +34,8 @@ namespace Project.Assets._Project._Scripts.Managers
 
         // an invite accepted while another host or join was running; followed if that attempt fails
         private ulong _queuedLobbyId;
+        // Workshop maps changed during a host or join attempt; the list catches up if that attempt fails
+        private bool _hasPendingMapRescan;
 
         // before the host menu builds its map list in Start, so maps exported since the last visit show up
         private void Awake() => _mapCatalog.RefreshLocalListings();
@@ -46,8 +49,10 @@ namespace Project.Assets._Project._Scripts.Managers
             _mainMenuState.OnHostRequested += HandleHostRequested;
             _mainMenuState.OnJoinRequested += HandleJoinRequested;
             _steamPlatform.OnLobbyJoinRequested += HandleLobbyJoinRequested;
+            _workshopMapService.OnInstalledMapsChanged += HandleInstalledMapsChanged;
             // the game was launched from a Steam invite
             if (_steamPlatform.TryTakePendingLobbyId(out var lobbyId)) HandleLobbyJoinRequested(lobbyId);
+            RefreshWorkshopMaps(this.GetCancellationTokenOnDestroy()).Forget();
         }
 
         private void HandleHostStart() => HandleHostRequested(_lobbyConfigData.CreateDefault());
@@ -85,6 +90,27 @@ namespace Project.Assets._Project._Scripts.Managers
             }
 
             HandleJoinRequested(SteamLobbyId.Format(lobbyId));
+        }
+
+        // Subscribed maps that are new or outdated are only on disk once Steam has downloaded them; each change rescans the list
+        private async UniTaskVoid RefreshWorkshopMaps(CancellationToken token)
+        {
+            if (!_workshopMapService.IsAvailable) return;
+
+            await _workshopMapService.RefreshSubscribed(token).SuppressCancellationThrow();
+        }
+
+        // hosting freezes the map indices, and a join takes the host's list instead
+        private void HandleInstalledMapsChanged()
+        {
+            if (_mainMenuState.IsBusy || _connectionService.IsConnected)
+            {
+                _hasPendingMapRescan = true;
+                return;
+            }
+
+            _hasPendingMapRescan = false;
+            _mapCatalog.RefreshLocalListings();
         }
 
         private async UniTaskVoid HostSession(LobbyConfig config, CancellationToken token)
@@ -131,6 +157,7 @@ namespace Project.Assets._Project._Scripts.Managers
         {
             _mainMenuState.ToggleBusy(false);
             _mainMenuState.SetStatus(_connectionService.LastFailureReason);
+            if (_hasPendingMapRescan) HandleInstalledMapsChanged();
             if (_queuedLobbyId == 0) return;
 
             ulong lobbyId = _queuedLobbyId;
@@ -152,6 +179,7 @@ namespace Project.Assets._Project._Scripts.Managers
             _mainMenuState.OnHostRequested -= HandleHostRequested;
             _mainMenuState.OnJoinRequested -= HandleJoinRequested;
             _steamPlatform.OnLobbyJoinRequested -= HandleLobbyJoinRequested;
+            _workshopMapService.OnInstalledMapsChanged -= HandleInstalledMapsChanged;
         }
     }
 }

@@ -24,7 +24,7 @@ namespace Project.Assets._Project.Tests.EditMode
             _folderPath = Path.Combine(Path.GetTempPath(), $"{nameof(SessionMapCatalogTests)}_{Guid.NewGuid():N}");
             var settings = LocalMapLibraryTests.CreateSettings(_folderPath);
             _created.Add(settings);
-            _emptyLibrary = new LocalMapLibrary(settings);
+            _emptyLibrary = new LocalMapLibrary(settings, new DisabledWorkshopMapService());
         }
 
         [TearDown]
@@ -124,6 +124,19 @@ namespace Project.Assets._Project.Tests.EditMode
             catalog.SelectMap(listing);
 
             Assert.IsTrue(listing.Equals(catalog.SelectedMap));
+        }
+
+        [Test]
+        public void MapListing_WorkshopFields_PartOfEquality()
+        {
+            var libraryCopy = MapListing.Bundle("dock", "Dock", "abcd");
+            var workshopCopy = MapListing.Bundle("dock", "Dock", "abcd", 42, 1764000000);
+            var newerWorkshopCopy = MapListing.Bundle("dock", "Dock", "abcd", 42, 1764000001);
+
+            Assert.IsFalse(libraryCopy.IsWorkshop);
+            Assert.IsTrue(workshopCopy.IsWorkshop);
+            Assert.IsFalse(libraryCopy.Equals(workshopCopy));
+            Assert.IsFalse(workshopCopy.Equals(newerWorkshopCopy));
         }
 
         [Test]

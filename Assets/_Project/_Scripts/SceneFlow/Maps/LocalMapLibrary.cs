@@ -1,3 +1,4 @@
+using Project.Assets._Project._Scripts.Networking;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,57 +8,35 @@ using UnityEngine;
 
 namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 {
-    // The bundle maps in this machine's library folder, found through their JSON sidecars. Broken, incomplete or
-    // wrong-version maps are skipped with a warning. Hashes are cached per file until its size or write time changes.
+    // The bundle maps in this machine's library folder and in its installed Workshop items' folders, found through their JSON sidecars.
+    // Broken, incomplete or wrong-version maps are skipped with a warning. Hashes are cached per file until its size or write time changes.
     public class LocalMapLibrary
     {
         private const string HexByteFormat = "x2";
         private const int HexCharsPerByte = 2;
 
         private readonly MapLibrarySettings _settings;
+        private readonly IWorkshopMapService _workshopMapService;
         private readonly List<LocalMapEntry> _maps = new();
         private readonly Dictionary<string, CachedHash> _hashCache = new();
 
         public IReadOnlyList<LocalMapEntry> Maps => _maps;
 
-        public LocalMapLibrary(MapLibrarySettings settings)
+        public LocalMapLibrary(MapLibrarySettings settings, IWorkshopMapService workshopMapService)
         {
             _settings = settings;
+            _workshopMapService = workshopMapService;
             Rescan();
         }
 
+        // The library folder goes first, so a creator's local copy wins over the Workshop item with the same id
         public void Rescan()
         {
             _maps.Clear();
-            string folderPath = _settings.FolderPath;
-            if (!Directory.Exists(folderPath)) return;
-
-            string[] infoPaths;
-            try
+            ScanFolder(_settings.FolderPath, MapListing.NotWorkshop, 0);
+            foreach (var workshopMap in _workshopMapService.InstalledMaps)
             {
-                infoPaths = Directory.GetFiles(folderPath, $"*{_settings.InfoExtension}");
-            }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            {
-                EUtils.Logger.LogWarning($"[LocalMapLibrary] Can't read the map folder {folderPath}: {e.Message}");
-                return;
-            }
-
-            foreach (var infoPath in infoPaths)
-            {
-                if (!TryLoadEntry(folderPath, infoPath, out var entry, out string reason))
-                {
-                    EUtils.Logger.LogWarning($"[LocalMapLibrary] Skipped {Path.GetFileName(infoPath)}: {reason}");
-                    continue;
-                }
-
-                if (Contains(entry.Id))
-                {
-                    EUtils.Logger.LogWarning($"[LocalMapLibrary] Skipped {Path.GetFileName(infoPath)}: another map already uses the id {entry.Id}.");
-                    continue;
-                }
-
-                _maps.Add(entry);
+                ScanFolder(workshopMap.FolderPath, workshopMap.ItemId, workshopMap.UpdatedUnixSeconds);
             }
 
             // the file system gives no order, and every machine should list the same maps the same way
@@ -123,6 +102,39 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             return builder.ToString();
         }
 
+        private void ScanFolder(string folderPath, ulong workshopItemId, long workshopUpdatedUnixSeconds)
+        {
+            if (!Directory.Exists(folderPath)) return;
+
+            string[] infoPaths;
+            try
+            {
+                infoPaths = Directory.GetFiles(folderPath, $"*{_settings.InfoExtension}");
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                EUtils.Logger.LogWarning($"[LocalMapLibrary] Can't read the map folder {folderPath}: {e.Message}");
+                return;
+            }
+
+            foreach (var infoPath in infoPaths)
+            {
+                if (!TryLoadEntry(folderPath, infoPath, workshopItemId, workshopUpdatedUnixSeconds, out var entry, out string reason))
+                {
+                    EUtils.Logger.LogWarning($"[LocalMapLibrary] Skipped {Path.GetFileName(infoPath)}: {reason}");
+                    continue;
+                }
+
+                if (Contains(entry.Id))
+                {
+                    EUtils.Logger.LogWarning($"[LocalMapLibrary] Skipped {Path.GetFileName(infoPath)}: another map already uses the id {entry.Id}.");
+                    continue;
+                }
+
+                _maps.Add(entry);
+            }
+        }
+
         // null when the info is usable
         private static string GetInfoProblem(MapBundleInfo info)
         {
@@ -139,7 +151,7 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             return null;
         }
 
-        private bool TryLoadEntry(string folderPath, string infoPath, out LocalMapEntry entry, out string reason)
+        private bool TryLoadEntry(string folderPath, string infoPath, ulong workshopItemId, long workshopUpdatedUnixSeconds, out LocalMapEntry entry, out string reason)
         {
             entry = null;
             string json;
@@ -166,7 +178,8 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             try
             {
                 string contentHash = GetContentHash(bundleFile);
-                entry = new LocalMapEntry(info.Id, info.DisplayName, bundlePath, contentHash, bundleFile.Length, GetPreviewPath(folderPath, info));
+                string previewPath = GetPreviewPath(folderPath, info);
+                entry = new LocalMapEntry(info.Id, info.DisplayName, bundlePath, contentHash, bundleFile.Length, previewPath, workshopItemId, workshopUpdatedUnixSeconds);
                 return true;
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)

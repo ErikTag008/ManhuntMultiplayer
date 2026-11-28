@@ -1,8 +1,12 @@
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
+using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.SceneFlow.Maps;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,6 +16,8 @@ namespace Project.Assets._Project.Tests.EditMode
     {
         // SHA-256 of the ASCII bytes "abc"
         private const string AbcHash = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        private const ulong WorkshopItemId = 3141592653;
+        private const long WorkshopUpdated = 1764000000;
 
         private MapLibrarySettings _settings;
         private string _folderPath;
@@ -71,7 +77,7 @@ namespace Project.Assets._Project.Tests.EditMode
         public void Rescan_FindsMapAndHashesItsBundle()
         {
             WriteMap("yard", "yard.mapbundle");
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.AreEqual(1, library.Maps.Count);
             Assert.AreEqual(AbcHash, library.Maps[0].ContentHash);
@@ -83,7 +89,7 @@ namespace Project.Assets._Project.Tests.EditMode
         public void TryFind_DifferentHash_NotFoundButContained()
         {
             WriteMap("yard", "yard.mapbundle");
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.IsFalse(library.TryFind("yard", "0000", out _));
             Assert.IsTrue(library.Contains("yard"));
@@ -97,7 +103,7 @@ namespace Project.Assets._Project.Tests.EditMode
             File.WriteAllText(Path.Combine(_folderPath, "old.mapbundle"), "abc");
             WriteMap("yard", "yard.mapbundle");
 
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.AreEqual(1, library.Maps.Count);
             Assert.AreEqual("yard", library.Maps[0].Id);
@@ -106,7 +112,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [Test]
         public void Rescan_PicksUpNewMaps()
         {
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
             Assert.AreEqual(0, library.Maps.Count);
 
             WriteMap("yard", "yard.mapbundle");
@@ -120,7 +126,7 @@ namespace Project.Assets._Project.Tests.EditMode
         {
             Directory.Delete(_folderPath, true);
 
-            Assert.AreEqual(0, new LocalMapLibrary(_settings).Maps.Count);
+            Assert.AreEqual(0, new LocalMapLibrary(_settings, new DisabledWorkshopMapService()).Maps.Count);
         }
 
         [Test]
@@ -129,7 +135,7 @@ namespace Project.Assets._Project.Tests.EditMode
             WriteMap("yard", "yard.mapbundle", "yard.preview.png");
             File.WriteAllText(Path.Combine(_folderPath, "yard.preview.png"), "png");
 
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.AreEqual(Path.Combine(_folderPath, "yard.preview.png"), library.Maps[0].PreviewPath);
         }
@@ -143,7 +149,7 @@ namespace Project.Assets._Project.Tests.EditMode
             WriteMap("yard", "yard.mapbundle", previewFileName);
             File.WriteAllText(Path.Combine(_folderPath, "yard.preview.gif"), "gif");
 
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.AreEqual(1, library.Maps.Count);
             Assert.IsNull(library.Maps[0].PreviewPath);
@@ -155,9 +161,80 @@ namespace Project.Assets._Project.Tests.EditMode
             WriteMap("yard", "yard.mapbundle", "yard.preview.png");
             File.WriteAllBytes(Path.Combine(_folderPath, "yard.preview.png"), new byte[_settings.MaxPreviewSizeInBytes + 1]);
 
-            var library = new LocalMapLibrary(_settings);
+            var library = new LocalMapLibrary(_settings, new DisabledWorkshopMapService());
 
             Assert.IsNull(library.Maps[0].PreviewPath);
+        }
+
+        [Test]
+        public void Rescan_WorkshopFolder_MapCarriesItsItem()
+        {
+            string itemFolder = CreateWorkshopFolder();
+            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
+
+            var library = new LocalMapLibrary(_settings, workshop);
+
+            Assert.AreEqual(1, library.Maps.Count);
+            Assert.IsTrue(library.Maps[0].IsWorkshop);
+            Assert.AreEqual(WorkshopItemId, library.Maps[0].WorkshopItemId);
+            Assert.AreEqual(WorkshopUpdated, library.Maps[0].WorkshopUpdatedUnixSeconds);
+            Assert.AreEqual(Path.Combine(itemFolder, "dock.mapbundle"), library.Maps[0].BundlePath);
+        }
+
+        [Test]
+        public void Rescan_SameIdInLibraryAndWorkshop_LibraryCopyWins()
+        {
+            WriteMap("dock", "dock.mapbundle");
+            string itemFolder = CreateWorkshopFolder();
+            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
+
+            var library = new LocalMapLibrary(_settings, workshop);
+
+            Assert.AreEqual(1, library.Maps.Count);
+            Assert.IsFalse(library.Maps[0].IsWorkshop);
+        }
+
+        [Test]
+        public void Rescan_WorkshopFolderGone_Skipped()
+        {
+            WriteMap("yard", "yard.mapbundle");
+            string missingFolder = Path.Combine(_folderPath, "missing-item");
+            var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, missingFolder, WorkshopUpdated));
+
+            var library = new LocalMapLibrary(_settings, workshop);
+
+            Assert.AreEqual(1, library.Maps.Count);
+            Assert.AreEqual("yard", library.Maps[0].Id);
+        }
+
+        [Test]
+        public void Rescan_LibraryAndWorkshopMaps_SortedById()
+        {
+            WriteMap("yard", "yard.mapbundle");
+            string itemFolder = CreateWorkshopFolder();
+            WriteMapInFolder(itemFolder, "dock", "dock.mapbundle");
+            var workshop = new FakeWorkshopMapService(new WorkshopMapFolder(WorkshopItemId, itemFolder, WorkshopUpdated));
+
+            var library = new LocalMapLibrary(_settings, workshop);
+
+            Assert.AreEqual("dock", library.Maps[0].Id);
+            Assert.AreEqual("yard", library.Maps[1].Id);
+        }
+
+        // inside the test folder, so TearDown removes it too
+        private string CreateWorkshopFolder()
+        {
+            string itemFolder = Path.Combine(_folderPath, "workshop", WorkshopItemId.ToString());
+            Directory.CreateDirectory(itemFolder);
+            return itemFolder;
+        }
+
+        private void WriteMapInFolder(string folderPath, string id, string bundleFileName)
+        {
+            File.WriteAllText(Path.Combine(folderPath, bundleFileName), "abc");
+            File.WriteAllText(Path.Combine(folderPath, _settings.GetInfoFileName(id)), ToJson(id, id, MapSdk.Version, bundleFileName));
         }
 
         private void WriteMap(string id, string bundleFileName, string previewFileName = null)
@@ -175,5 +252,21 @@ namespace Project.Assets._Project.Tests.EditMode
                 BundleFileName = bundleFileName,
                 PreviewFileName = previewFileName
             });
+
+        private class FakeWorkshopMapService : IWorkshopMapService
+        {
+            private readonly WorkshopMapFolder[] _installedMaps;
+
+            public event Action OnInstalledMapsChanged { add { } remove { } }
+
+            public FakeWorkshopMapService(params WorkshopMapFolder[] installedMaps) => _installedMaps = installedMaps;
+
+            public bool IsAvailable => true;
+            public IReadOnlyList<WorkshopMapFolder> InstalledMaps => _installedMaps;
+
+            public UniTask RefreshSubscribed(CancellationToken token) => UniTask.CompletedTask;
+
+            public UniTask<bool> Download(ulong itemId, Action<float> onProgress, CancellationToken token) => UniTask.FromResult(false);
+        }
     }
 }

@@ -6,7 +6,8 @@ using UnityEngine;
 
 namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 {
-    // The maps this session can play, by LobbyConfig.MapIndex: the GameScenes built-ins at their own indices, then the local bundle maps.
+    // The maps this session can play, by LobbyConfig.MapIndex: the GameScenes built-ins at their own indices, then the bundle maps
+    // (library folder and installed Workshop items).
     // Offline and on the server it's this machine's list; a connected client mirrors the server's list (MapListSync), so indices match.
     public class SessionMapCatalog : IMapCatalog
     {
@@ -153,7 +154,7 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 
             foreach (var map in bundleMaps)
             {
-                results.Add(MapListing.Bundle(map.Id, map.DisplayName, map.ContentHash));
+                results.Add(MapListing.Bundle(map.Id, map.DisplayName, map.ContentHash, map.WorkshopItemId, map.WorkshopUpdatedUnixSeconds));
             }
         }
     }

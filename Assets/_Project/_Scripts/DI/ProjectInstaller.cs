@@ -29,6 +29,7 @@ namespace Project.Assets._Project._Scripts.DI
         [SerializeField, AssetsOnly] private GameScenes _gameScenes;
         [SerializeField, AssetsOnly] private MapLibrarySettings _mapLibrarySettings;
         [SerializeField, AssetsOnly] private ConnectionSettings _connectionSettings;
+        [SerializeField, AssetsOnly] private WorkshopSettings _workshopSettings;
         [SerializeField, AssetsOnly] private LobbyConfigData _lobbyConfigData;
         [SerializeField, AssetsOnly] private AbilityCatalog _abilityCatalog;
         [SerializeField, AssetsOnly] private EmoteCatalog _emoteCatalog;
@@ -90,6 +91,9 @@ namespace Project.Assets._Project._Scripts.DI
             builder.RegisterType(typeof(PlayerKickHandler), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
             // Eager so invites that arrive in the main menu are already caught
             builder.RegisterType(typeof(LobbyInviteHandler), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
+            // subscribed Workshop maps join the map library only in Steam mode
+            var workshopMapServiceType = isSteamMode ? typeof(SteamWorkshopMapService) : typeof(DisabledWorkshopMapService);
+            builder.RegisterType(workshopMapServiceType, new Type[] { typeof(IWorkshopMapService) }, Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Lazy);
             builder.RegisterType(typeof(LocalMapLibrary), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Lazy);
             // built-in maps plus local bundle maps; a connected client mirrors the server's list
             builder.RegisterType(typeof(SessionMapCatalog), new Type[] { typeof(SessionMapCatalog), typeof(IMapCatalog) }, Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Lazy);
@@ -109,6 +113,7 @@ namespace Project.Assets._Project._Scripts.DI
             builder.RegisterValue(_gameScenes);
             builder.RegisterValue(_mapLibrarySettings);
             builder.RegisterValue(_connectionSettings);
+            builder.RegisterValue(_workshopSettings);
             builder.RegisterValue(_lobbyConfigData);
             builder.RegisterValue(_abilityCatalog);
             builder.RegisterValue(_emoteCatalog);
