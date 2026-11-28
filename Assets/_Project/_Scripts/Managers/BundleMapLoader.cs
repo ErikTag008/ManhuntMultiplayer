@@ -20,6 +20,8 @@ namespace Project.Assets._Project._Scripts.Managers
     // Lives in the generic bundle map scene. Every instance loads the server's selected bundle map from its own library, validates it,
     // places it in this scene and applies its MapBounds; the server also takes its spawns. Clients report how their load went, and the
     // server's IMapLoadGate lets the round start once everyone answered, disconnecting whoever failed or took too long.
+    // A client's failure only counts once the server's own load worked: when the host failed too, the round goes back to the lobby
+    // and nobody is disconnected for it.
     // Stations and drop boxes are spawned by the server at the map's markers after that.
     public class BundleMapLoader : NetworkBehaviour, IMapLoadGate
     {
@@ -48,6 +50,8 @@ namespace Project.Assets._Project._Scripts.Managers
         private AssetBundle _bundle;
         private GameObject _map;
         private bool _hasStartedLoading;
+        // server only
+        private bool _hasLoadedLocally;
 
         private void OnValidate() => this.ValidateRefs();
 
@@ -139,6 +143,7 @@ namespace Project.Assets._Project._Scripts.Managers
 
             if (IsServer)
             {
+                if (result == MapLoadResult.Ready) HandleLoadedLocally();
                 _localLoadCompletion.TrySetResult(result == MapLoadResult.Ready);
                 return;
             }
@@ -273,9 +278,21 @@ namespace Project.Assets._Project._Scripts.Managers
         {
             ulong clientId = rpcParams.Receive.SenderClientId;
             if (clientId == NetworkManager.ServerClientId || !_readyTracker.TryReport(clientId, result)) return;
-            if (result == MapLoadResult.Ready) return;
+            // a failure that comes in before the server's own load finished waits for it
+            if (result == MapLoadResult.Ready || !_hasLoadedLocally) return;
 
             Disconnect(clientId, GetReasonFormat(result));
+        }
+
+        // Server only: the failures held back so far now count
+        private void HandleLoadedLocally()
+        {
+            _hasLoadedLocally = true;
+            _readyTracker.CopyFailed(_clientBuffer);
+            foreach (ulong clientId in _clientBuffer)
+            {
+                if (_readyTracker.TryGetResult(clientId, out var result)) Disconnect(clientId, GetReasonFormat(result));
+            }
         }
 
         private string GetReasonFormat(MapLoadResult result) => result switch

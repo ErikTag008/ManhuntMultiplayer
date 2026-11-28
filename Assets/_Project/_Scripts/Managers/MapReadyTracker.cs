@@ -37,6 +37,16 @@ namespace Project.Assets._Project._Scripts.Managers
 
         public bool TryGetResult(ulong clientId, out MapLoadResult result) => _results.TryGetValue(clientId, out result);
 
+        // every client that reported anything but Ready, expected or not
+        public void CopyFailed(List<ulong> results)
+        {
+            results.Clear();
+            foreach (var (clientId, result) in _results)
+            {
+                if (result != MapLoadResult.Ready) results.Add(clientId);
+            }
+        }
+
         // the expected clients that haven't reported yet
         public void CopyMissing(List<ulong> results)
         {

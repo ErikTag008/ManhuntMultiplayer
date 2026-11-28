@@ -1624,8 +1624,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _team: {fileID: 2895491558510482950}
   _inputReader: {fileID: 4851020409925496502}
-  _notInstalledMapFormat: '{0} (not installed)'
-  _notEveryoneHasMapFormat: '{0} (not everyone has it)'
+  _notInstalledMapFormat: "{0}\n(not installed)"
+  _notEveryoneHasMapFormat: "{0}\n(not everyone has it)"
+  _downloadingMapFormat: "{0}\n(downloading {1}%)"
+  _downloadFailedMapFormat: "{0}\n(download failed)"
+  _hostOlderMapFormat: "{0}\n(host has an older version)"
+  _othersDownloadingMapFormat: "{0}\n({1} downloading {2}%)"
 --- !u!114 &5802237443212687060
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -82,6 +82,27 @@ namespace Project.Assets._Project.Tests.EditMode
         }
 
         [Test]
+        public void Failed_ListsEveryNonReadyReport()
+        {
+            _tracker.TryReport(1, MapLoadResult.Ready);
+            _tracker.TryReport(2, MapLoadResult.Different);
+            _tracker.TryReport(9, MapLoadResult.Failed);
+            _tracker.CopyFailed(_missing);
+
+            CollectionAssert.AreEquivalent(new ulong[] { 2, 9 }, _missing);
+        }
+
+        [Test]
+        public void Failed_ClientLeft_NotListed()
+        {
+            _tracker.TryReport(2, MapLoadResult.Missing);
+            _tracker.Forget(2);
+            _tracker.CopyFailed(_missing);
+
+            Assert.IsEmpty(_missing);
+        }
+
+        [Test]
         public void NothingExpected_Complete() => Assert.IsTrue(new MapReadyTracker().IsComplete);
     }
 }

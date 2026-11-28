@@ -27,15 +27,15 @@ namespace Project.Assets._Project._Scripts.Player
         [Inject] private readonly MapDownloadDirectory _downloadDirectory;
         [SerializeField, Self] private PlayerTeam _team;
         [SerializeField, Self] private InputReader _inputReader;
-        // {0} is the map's name
-        [SerializeField] private string _notInstalledMapFormat = "{0} (not installed)";
-        [SerializeField] private string _notEveryoneHasMapFormat = "{0} (not everyone has it)";
+        // {0} is the map's name; the status goes on its own line so the vote card never cuts it off
+        [SerializeField] private string _notInstalledMapFormat = "{0}\n(not installed)";
+        [SerializeField] private string _notEveryoneHasMapFormat = "{0}\n(not everyone has it)";
         // {1} is the percent downloaded
-        [SerializeField] private string _downloadingMapFormat = "{0} (downloading {1}%)";
-        [SerializeField] private string _downloadFailedMapFormat = "{0} (download failed)";
-        [SerializeField] private string _hostOlderMapFormat = "{0} (host has an older version)";
+        [SerializeField] private string _downloadingMapFormat = "{0}\n(downloading {1}%)";
+        [SerializeField] private string _downloadFailedMapFormat = "{0}\n(download failed)";
+        [SerializeField] private string _hostOlderMapFormat = "{0}\n(host has an older version)";
         // {1} is how many other players are downloading the map, {2} the lowest percent among them
-        [SerializeField] private string _othersDownloadingMapFormat = "{0} ({1} downloading {2}%)";
+        [SerializeField] private string _othersDownloadingMapFormat = "{0}\n({1} downloading {2}%)";
 
         private readonly List<LobbyOption> _optionBuffer = new();
         private readonly List<PlayerSession> _sessionBuffer = new();
