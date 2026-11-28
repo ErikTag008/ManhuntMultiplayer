@@ -3,6 +3,7 @@ using Project.Assets._Project._Scripts.Cosmetics;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player;
 using Project.Assets._Project._Scripts.SceneFlow;
+using Project.Assets._Project._Scripts.SceneFlow.Maps;
 using Project.Assets._Project._Scripts.UI;
 using Project.Assets._Project._Scripts.UI.HUD;
 using Reflex.Attributes;
@@ -29,6 +30,7 @@ namespace Project.Assets._Project._Scripts.Managers
         [Inject] private readonly LobbyMenuState _lobbyMenuState;
         [Inject] private readonly CosmeticProfileService _cosmeticProfile;
         [Inject] private readonly PointRewards _pointRewards;
+        [Inject] private readonly MapDownloadDirectory _mapDownloadDirectory;
         [SerializeField, Self] private PlayerRegistry _playerRegistry;
         [SerializeField, Self] private GameStateMachine _gameStateMachine;
         [SerializeField] private string _initializingLobbyText = "Initializing Lobby...";
@@ -36,6 +38,10 @@ namespace Project.Assets._Project._Scripts.Managers
         [SerializeField] private string _waitingForPlayersFormat = "Waiting for players... ({0} required)";
         [SerializeField] private string _gameStartingText = "Game starting in";
         [SerializeField] private string _assigningTeamsText = "Assigning teams...";
+        // {0} is how many players are still downloading, {1} the map's name
+        [SerializeField] private string _downloadingMapFormat = "{0} downloading {1}...";
+        // {0} is the map that couldn't be downloaded, {1} the map played instead
+        [SerializeField] private string _downloadFallbackFormat = "{0} couldn't be downloaded by everyone; playing {1}.";
         [SerializeField] private string _catchersWinTitle = "Catchers win!";
         [SerializeField] private string _runnersWinTitle = "Runners win!";
         [SerializeField] private string _practiceOverTitle = "Practice over";
@@ -174,6 +180,8 @@ namespace Project.Assets._Project._Scripts.Managers
             _gameStateMachine.OnLastRoundResultChanged += HandleLastRoundResultChanged;
             _playerRegistry.OnSessionsChanged += HandleSessionsChanged;
             _activeLobbyConfig.OnChanged += HandleLobbyConfigChanged;
+            _gameStateMachine.OnMapDownloadWaitChanged += ShowMapDownloadStatus;
+            _mapDownloadDirectory.OnChanged += ShowMapDownloadStatus;
         }
 
         private void UnsubscribeFromUI()
@@ -193,6 +201,8 @@ namespace Project.Assets._Project._Scripts.Managers
             _gameStateMachine.OnLastRoundResultChanged -= HandleLastRoundResultChanged;
             _playerRegistry.OnSessionsChanged -= HandleSessionsChanged;
             if (_activeLobbyConfig != null) _activeLobbyConfig.OnChanged -= HandleLobbyConfigChanged;
+            _gameStateMachine.OnMapDownloadWaitChanged -= ShowMapDownloadStatus;
+            if (_mapDownloadDirectory != null) _mapDownloadDirectory.OnChanged -= ShowMapDownloadStatus;
         }
 
         private void EmptyLobbyUI()
@@ -218,7 +228,8 @@ namespace Project.Assets._Project._Scripts.Managers
         private void ShowPlayerCount()
         {
             RefreshStartAvailability();
-            if(_gameStateMachine.CurrentState == GameState.Lobby || _gameStateMachine.CurrentState == GameState.WaitingForPlayers || _gameStateMachine.CurrentState == GameState.Countdown)
+            var state = _gameStateMachine.CurrentState;
+            if (state == GameState.Lobby || state == GameState.WaitingForPlayers || state == GameState.Countdown || state == GameState.WaitingForMapDownload)
             {
                 _playerRegistry.CopySessionsTo(_sessionBuffer);
                 _uiManager.ChangeJoinedPlayerAmount(string.Format(_playerCountFormat, _sessionBuffer.Count, _activeLobbyConfig.Config.MaxPlayers, LobbyReadiness.CountReady(_sessionBuffer)));
@@ -271,6 +282,9 @@ namespace Project.Assets._Project._Scripts.Managers
                 case GameState.Countdown:
                     _uiManager.ChangeLobbyStatusText(_gameStartingText);
                     break;
+                case GameState.WaitingForMapDownload:
+                    ShowMapDownloadStatus();
+                    break;
                 case GameState.AssigningTeams:
                     _uiManager.ChangeLobbyStatusText(_assigningTeamsText);
                     break;
@@ -278,6 +292,26 @@ namespace Project.Assets._Project._Scripts.Managers
                     ShowResultsIfReady();
                     break;
             }
+        }
+
+        // the state, the waited-for map and the downloads are synced separately, so any of them can arrive first on a client
+        private void ShowMapDownloadStatus()
+        {
+            if (_gameStateMachine.CurrentState != GameState.WaitingForMapDownload) return;
+
+            int mapIndex = _gameStateMachine.DownloadWaitMapIndex;
+            if (mapIndex == GameStateMachine.NoMap) return;
+
+            string mapName = _mapCatalog.GetMapDisplayName(mapIndex);
+            int fallbackMapIndex = _gameStateMachine.DownloadFallbackMapIndex;
+            if (fallbackMapIndex != GameStateMachine.NoMap)
+            {
+                _uiManager.ChangeLobbyStatusText(string.Format(_downloadFallbackFormat, mapName, _mapCatalog.GetMapDisplayName(fallbackMapIndex)));
+                return;
+            }
+
+            int downloadingCount = _mapDownloadDirectory.CountDownloading(mapIndex, out _);
+            _uiManager.ChangeLobbyStatusText(string.Format(_downloadingMapFormat, downloadingCount, mapName));
         }
 
         // The state and the result are separate NetworkVariables, so either can arrive first on a client
@@ -387,6 +421,8 @@ namespace Project.Assets._Project._Scripts.Managers
         WaitForRunnerHide = 1 << 5,
         Playing = 1 << 6,
         DeterminingWinner = 1 << 7,
-        Results = 1 << 8
+        Results = 1 << 8,
+        // after the countdown, while players download the picked Workshop map; teams aren't assigned yet
+        WaitingForMapDownload = 1 << 9
     }
 }

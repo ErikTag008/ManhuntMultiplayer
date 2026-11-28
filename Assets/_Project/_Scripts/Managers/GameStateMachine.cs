@@ -16,6 +16,8 @@ namespace Project.Assets._Project._Scripts.Managers
 {
     public class GameStateMachine : NetworkBehaviour, IGameStateMachine
     {
+        public const int NoMap = -1;
+
         [Inject] private readonly IUIManager _uiManager;
         [Inject] private readonly ITeamAssignmentService _teamAssignmentService;
         [Inject] private readonly IWinConditionEvaluator _winConditionEvaluator;
@@ -23,6 +25,7 @@ namespace Project.Assets._Project._Scripts.Managers
         [Inject] private readonly GameScenes _gameScenes;
         [Inject] private readonly SessionMapCatalog _mapCatalog;
         [Inject] private readonly MapAvailability _mapAvailability;
+        [Inject] private readonly MapLibrarySettings _mapLibrarySettings;
         [Inject] private readonly HidePhase _hidePhase;
         [Inject] private readonly HuntPhase _huntPhase;
         [SerializeField, Self] private PlayerRegistry _playerRegistry;
@@ -31,6 +34,8 @@ namespace Project.Assets._Project._Scripts.Managers
 
         public event Action<GameState, GameState> OnStateChanged;
         public event Action<RoundResult> OnLastRoundResultChanged;
+        // the map the round waits for, or the map it falls back to, changed
+        public event Action OnMapDownloadWaitChanged;
 
         private readonly NetworkVariable<GameState> _state = new();
         private readonly NetworkVariable<double> _countdownEndTime = new();
@@ -39,6 +44,10 @@ namespace Project.Assets._Project._Scripts.Managers
         private readonly NetworkVariable<double> _resultsEndTime = new();
         // counts the rounds of this session, so per-round work (the points award) can tell rounds apart
         private readonly NetworkVariable<int> _roundNumber = new();
+        // while the round waits for a map some players are still downloading; NoMap otherwise
+        private readonly NetworkVariable<int> _downloadWaitMapIndex = new(NoMap);
+        // the map played instead once that map couldn't be downloaded by everyone; NoMap otherwise
+        private readonly NetworkVariable<int> _downloadFallbackMapIndex = new(NoMap);
         private readonly List<PlayerSession> _sessionBuffer = new();
         private readonly List<int> _tiedMapBuffer = new();
         private readonly Func<int, int> _pickRandomIndex = count => UnityEngine.Random.Range(0, count);
@@ -56,6 +65,8 @@ namespace Project.Assets._Project._Scripts.Managers
         public GameState CurrentState => _state.Value;
         public RoundResult LastRoundResult => _lastRoundResult.Value;
         public int RoundNumber => _roundNumber.Value;
+        public int DownloadWaitMapIndex => _downloadWaitMapIndex.Value;
+        public int DownloadFallbackMapIndex => _downloadFallbackMapIndex.Value;
 
         private void OnValidate() => this.ValidateRefs();
 
@@ -72,6 +83,8 @@ namespace Project.Assets._Project._Scripts.Managers
             _lastRoundResult.OnValueChanged += HandleLastRoundResultChanged;
             _countdownEndTime.OnValueChanged += StartCountdown;
             _resultsEndTime.OnValueChanged += StartResultsCountdown;
+            _downloadWaitMapIndex.OnValueChanged += HandleDownloadWaitChanged;
+            _downloadFallbackMapIndex.OnValueChanged += HandleDownloadWaitChanged;
             if (IsServer)
             {
                 _playerRegistry.OnBledOut += HandleBledOut;
@@ -136,6 +149,8 @@ namespace Project.Assets._Project._Scripts.Managers
             {
                 // a failed map load or a called-off round can leave bodies waiting for a round spawn
                 ToggleAwaitingPlacement(false);
+                // a round called off while it waited for a download
+                ClearDownloadWait();
                 _state.Value = GameState.Lobby;
                 _playerRegistry.ResetForLobby();
                 await _networkCoordinator.LoadNetworkScene(_gameScenes.LobbySceneName, token);
@@ -154,20 +169,25 @@ namespace Project.Assets._Project._Scripts.Managers
                 // read once per round, so a lobby change only applies from the next round on
                 var config = _lobbyConfigSync.Config;
                 _roundMode = config.Mode;
+
+                // the vote closes with the countdown; no votes keeps the host's map. A map someone is missing is never picked,
+                // unless they are still downloading it: the round waits for them, then plays a map everyone has if they didn't make it
+                _playerRegistry.CopySessionsTo(_sessionBuffer);
+                int mapIndex = MapVoteTally.PickMap(_sessionBuffer, _mapCatalog.MapCount, config.MapIndex, IsMapPlayableOrDownloading, _pickRandomIndex, _tiedMapBuffer);
+                if (!IsMapPlayableOrDownloading(config.MapIndex))
+                {
+                    EUtils.Logger.LogWarning($"[GameStateMachine] Not every player has the host map {_mapCatalog.GetMapDisplayName(config.MapIndex)}; it can't be picked.");
+                }
+                mapIndex = await WaitForMapDownloads(mapIndex, config.MapIndex, token);
+
                 _state.Value = GameState.AssigningTeams;
                 _lastRoundResult.Value = RoundResult.None;
                 _roundNumber.Value++;
                 _playerRegistry.ResetRoundStats();
                 _teamAssignmentService.AssignTeams();
-
-                // the vote closes with the countdown; no votes keeps the host's map, and a map someone is missing is never picked
                 _playerRegistry.CopySessionsTo(_sessionBuffer);
                 _isPracticeRound = !HasCatcher(_sessionBuffer);
-                int mapIndex = MapVoteTally.PickMap(_sessionBuffer, _mapCatalog.MapCount, config.MapIndex, IsMapPlayable, _pickRandomIndex, _tiedMapBuffer);
-                if (!IsMapPlayable(config.MapIndex))
-                {
-                    EUtils.Logger.LogWarning($"[GameStateMachine] Not every player has the host map {_mapCatalog.GetMapDisplayName(config.MapIndex)}; it can't be picked.");
-                }
+
                 var map = _mapCatalog.GetListing(mapIndex);
                 // the bundle map scene's loader reads it when it spawns
                 _mapCatalog.SelectMap(map);
@@ -210,6 +230,56 @@ namespace Project.Assets._Project._Scripts.Managers
         }
 
         private bool IsMapPlayable(int mapIndex) => _mapAvailability.IsPlayableByAll(mapIndex, NetworkManager.ConnectedClientsIds);
+
+        private bool IsMapPlayableOrDownloading(int mapIndex) => _mapAvailability.IsPlayableOrDownloadingByAll(mapIndex, NetworkManager.ConnectedClientsIds);
+
+        private bool IsMapDownloading(int mapIndex) => _mapAvailability.IsDownloadingByAny(mapIndex, NetworkManager.ConnectedClientsIds);
+
+        // Returns the map to play: the picked one once everyone has it, otherwise the best map everyone has, after a notice.
+        // Players who leave or un-ready meanwhile don't stop the wait: the countdown already closed the lobby for this round.
+        private async UniTask<int> WaitForMapDownloads(int mapIndex, int hostMapIndex, CancellationToken token)
+        {
+            if (IsMapDownloading(mapIndex))
+            {
+                EUtils.Logger.Log($"[GameStateMachine] Waiting for players to download {_mapCatalog.GetMapDisplayName(mapIndex)}.");
+                _downloadWaitMapIndex.Value = mapIndex;
+                // the countdown text shows how long the wait can still take
+                _countdownEndTime.Value = NetworkManager.ServerTime.Time + _mapLibrarySettings.DownloadWaitTimeoutInSeconds;
+                _state.Value = GameState.WaitingForMapDownload;
+                await UniTask.WaitUntil(() => IsMapPlayable(mapIndex) || !IsMapDownloading(mapIndex) || NetworkManager.ServerTime.Time >= _countdownEndTime.Value,
+                    cancellationToken: token);
+                _countdownEndTime.Value = NetworkManager.ServerTime.Time;
+            }
+
+            if (IsMapPlayable(mapIndex))
+            {
+                ClearDownloadWait();
+                return mapIndex;
+            }
+
+            _playerRegistry.CopySessionsTo(_sessionBuffer);
+            int fallbackMapIndex = MapVoteTally.PickMap(_sessionBuffer, _mapCatalog.MapCount, hostMapIndex, IsMapPlayable, _pickRandomIndex, _tiedMapBuffer);
+            if (fallbackMapIndex != mapIndex)
+            {
+                EUtils.Logger.LogWarning($"[GameStateMachine] Not everyone could download {_mapCatalog.GetMapDisplayName(mapIndex)}; playing {_mapCatalog.GetMapDisplayName(fallbackMapIndex)}.");
+                _downloadWaitMapIndex.Value = mapIndex;
+                _downloadFallbackMapIndex.Value = fallbackMapIndex;
+                _countdownEndTime.Value = NetworkManager.ServerTime.Time + _mapLibrarySettings.DownloadFallbackNoticeInSeconds;
+                _state.Value = GameState.WaitingForMapDownload;
+                await WaitForCountdownEnd(token);
+            }
+
+            ClearDownloadWait();
+            return fallbackMapIndex;
+        }
+
+        private void ClearDownloadWait()
+        {
+            _downloadWaitMapIndex.Value = NoMap;
+            _downloadFallbackMapIndex.Value = NoMap;
+        }
+
+        private void HandleDownloadWaitChanged(int _, int __) => OnMapDownloadWaitChanged?.Invoke();
 
         private string GetSceneName(MapListing map) => map.IsBundle ? _gameScenes.BundleMapSceneName : _gameScenes.GetMap(map.BuiltInIndex).SceneName;
 
@@ -404,6 +474,8 @@ namespace Project.Assets._Project._Scripts.Managers
             _lastRoundResult.OnValueChanged -= HandleLastRoundResultChanged;
             _countdownEndTime.OnValueChanged -= StartCountdown;
             _resultsEndTime.OnValueChanged -= StartResultsCountdown;
+            _downloadWaitMapIndex.OnValueChanged -= HandleDownloadWaitChanged;
+            _downloadFallbackMapIndex.OnValueChanged -= HandleDownloadWaitChanged;
             _playerRegistry.OnBledOut -= HandleBledOut;
             _hidePhase.Toggle(false);
             _huntPhase.Toggle(false);

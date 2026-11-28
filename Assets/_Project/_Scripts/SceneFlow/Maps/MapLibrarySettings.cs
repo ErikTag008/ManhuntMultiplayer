@@ -35,6 +35,10 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         [field: SerializeField, Min(0)] public int MinStations { get; private set; }
         // how long the server waits for every client to load a bundle map before disconnecting the ones still loading
         [field: SerializeField, Min(1f)] public float ReadyTimeoutInSeconds { get; private set; } = 60f;
+        // how long a round waits for players still downloading its Workshop map before it plays a map everyone has instead
+        [field: SerializeField, Min(1f)] public float DownloadWaitTimeoutInSeconds { get; private set; } = 120f;
+        // how long everyone reads that the round switched to another map before that map loads
+        [field: SerializeField, Min(0f)] public float DownloadFallbackNoticeInSeconds { get; private set; } = 3f;
 
         public string FolderPath => Path.Combine(Application.persistentDataPath, FolderName);
         public long MaxBundleSizeInBytes => MaxBundleSizeInMegabytes * BytesPerMegabyte;

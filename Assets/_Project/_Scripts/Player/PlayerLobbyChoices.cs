@@ -1,5 +1,6 @@
 using KBCore.Refs;
 using Project.Assets._Project._Scripts.Input;
+using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player.Abilities;
 using Project.Assets._Project._Scripts.SceneFlow.Maps;
 using Project.Assets._Project._Scripts.UI.HUD;
@@ -13,6 +14,7 @@ namespace Project.Assets._Project._Scripts.Player
     // Owner: in the lobby, opens the menu, fills it with the abilities, the maps and their votes and this player's picks, and sends
     // picks, map votes and ready toggles. Server: accepts them only while the player has no team yet, which is only the case in the lobby.
     // The owner also reports which of the session's maps it has no copy of, so the server never picks one that would drop it.
+    // Map labels show the Workshop downloads every instance gets synced (MapDownloadDirectory), updated without rebuilding the cards.
     [RequireComponent(typeof(PlayerTeam), typeof(InputReader))]
     public class PlayerLobbyChoices : NetworkBehaviour
     {
@@ -22,11 +24,18 @@ namespace Project.Assets._Project._Scripts.Player
         [Inject] private readonly IPlayerRegistry _playerRegistry;
         [Inject] private readonly SessionMapCatalog _mapCatalog;
         [Inject] private readonly MapAvailability _mapAvailability;
+        [Inject] private readonly MapDownloadDirectory _downloadDirectory;
         [SerializeField, Self] private PlayerTeam _team;
         [SerializeField, Self] private InputReader _inputReader;
         // {0} is the map's name
         [SerializeField] private string _notInstalledMapFormat = "{0} (not installed)";
         [SerializeField] private string _notEveryoneHasMapFormat = "{0} (not everyone has it)";
+        // {1} is the percent downloaded
+        [SerializeField] private string _downloadingMapFormat = "{0} (downloading {1}%)";
+        [SerializeField] private string _downloadFailedMapFormat = "{0} (download failed)";
+        [SerializeField] private string _hostOlderMapFormat = "{0} (host has an older version)";
+        // {1} is how many other players are downloading the map, {2} the lowest percent among them
+        [SerializeField] private string _othersDownloadingMapFormat = "{0} ({1} downloading {2}%)";
 
         private readonly List<LobbyOption> _optionBuffer = new();
         private readonly List<PlayerSession> _sessionBuffer = new();
@@ -47,6 +56,7 @@ namespace Project.Assets._Project._Scripts.Player
             _sessionDirectory.OnSessionRemoved += HandleSessionRemoved;
             _inputReader.OnToggleMenu += HandleToggleMenu;
             _mapCatalog.OnChanged += HandleMapCatalogChanged;
+            _downloadDirectory.OnChanged += HandleDownloadsChanged;
             if (IsServer) _mapAvailability.OnChanged += HandleMapAvailabilityChanged;
             ReportMissingMaps();
         }
@@ -116,6 +126,12 @@ namespace Project.Assets._Project._Scripts.Player
             if (_isInLobby) RefreshMapOptions();
         }
 
+        // progress arrives often, so only the labels that changed are updated
+        private void HandleDownloadsChanged()
+        {
+            if (_isInLobby) RefreshMapLabels();
+        }
+
         // a player who leaves takes their vote with them, and may have been the one missing a map
         private void HandleSessionRemoved(ulong _)
         {
@@ -158,9 +174,39 @@ namespace Project.Assets._Project._Scripts.Player
             _lobbyMenuState.SetMapOptions(_optionBuffer);
         }
 
+        private void RefreshMapLabels()
+        {
+            if (_lobbyMenuState.MapOptions.Count != _mapCatalog.MapCount)
+            {
+                RefreshMapOptions();
+                return;
+            }
+
+            for (int mapIndex = 0; mapIndex < _mapCatalog.MapCount; mapIndex++)
+            {
+                _lobbyMenuState.ChangeMapLabel(mapIndex, GetMapLabel(mapIndex));
+            }
+        }
+
+        // this player's own download says the most, then the others' downloads
         private string GetMapLabel(int mapIndex)
         {
             string displayName = _mapCatalog.GetMapDisplayName(mapIndex);
+            if (_downloadDirectory.TryGetState(OwnerClientId, mapIndex, out var ownDownload))
+            {
+                switch (ownDownload.Status)
+                {
+                    case MapDownloadStatus.Downloading:
+                        return string.Format(_downloadingMapFormat, displayName, ownDownload.Percent);
+                    case MapDownloadStatus.Failed:
+                        return string.Format(_downloadFailedMapFormat, displayName);
+                    case MapDownloadStatus.HostOlder:
+                        return string.Format(_hostOlderMapFormat, displayName);
+                }
+            }
+
+            int othersDownloading = _downloadDirectory.CountOthersDownloading(mapIndex, OwnerClientId, out int lowestPercent);
+            if (othersDownloading > 0) return string.Format(_othersDownloadingMapFormat, displayName, othersDownloading, lowestPercent);
             if (!_mapCatalog.HasLocalCopy(mapIndex)) return string.Format(_notInstalledMapFormat, displayName);
             if (IsServer && !_mapAvailability.IsPlayableByAll(mapIndex, NetworkManager.ConnectedClientsIds))
             {
@@ -192,14 +238,14 @@ namespace Project.Assets._Project._Scripts.Player
             _playerRegistry.SetAbility(OwnerClientId, abilityId);
         }
 
-        // any index outside the catalog, or a map someone is missing, takes the vote back
+        // any index outside the catalog, or a map someone is missing and not downloading, takes the vote back
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         private void VoteMapServerRpc(int mapIndex)
         {
             if (_playerRegistry == null || _team.Team != Team.None) return;
 
             bool isValidMap = mapIndex >= 0 && mapIndex < _mapCatalog.MapCount
-                && _mapAvailability.IsPlayableByAll(mapIndex, NetworkManager.ConnectedClientsIds);
+                && _mapAvailability.IsPlayableOrDownloadingByAll(mapIndex, NetworkManager.ConnectedClientsIds);
             _playerRegistry.SetMapVote(OwnerClientId, isValidMap ? mapIndex : PlayerSession.NoMapVote);
         }
 
@@ -225,6 +271,7 @@ namespace Project.Assets._Project._Scripts.Player
             _sessionDirectory.OnSessionRemoved -= HandleSessionRemoved;
             _inputReader.OnToggleMenu -= HandleToggleMenu;
             _mapCatalog.OnChanged -= HandleMapCatalogChanged;
+            _downloadDirectory.OnChanged -= HandleDownloadsChanged;
             if (IsServer) _mapAvailability.OnChanged -= HandleMapAvailabilityChanged;
             ExitLobby();
         }

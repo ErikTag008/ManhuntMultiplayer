@@ -33,6 +33,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         public event Action<bool> OnCanEditLobbySettingsChanged;
         public event Action<LobbyConfig> OnLobbyConfigChangeRequested;
         public event Action OnMapOptionsChanged;
+        // one map's label changed, e.g. its download progress, without the options being rebuilt; the map's id and its new label
+        public event Action<int, string> OnMapLabelChanged;
         public event Action OnMapVotesChanged;
         // the map index voted for, or NoMapVote to take the vote back
         public event Action<int> OnMapVoteRequested;
@@ -90,6 +92,20 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _mapOptions.Clear();
             _mapOptions.AddRange(options);
             OnMapOptionsChanged?.Invoke();
+        }
+
+        public void ChangeMapLabel(int id, string label)
+        {
+            for (int i = 0; i < _mapOptions.Count; i++)
+            {
+                var option = _mapOptions[i];
+                if (option.Id != id) continue;
+                if (option.Label == label) return;
+
+                _mapOptions[i] = new LobbyOption(option.Id, label, option.Preview, option.Description);
+                OnMapLabelChanged?.Invoke(id, label);
+                return;
+            }
         }
 
         public void SetMapVotes(IEnumerable<int> voteCounts, int mapVote)

@@ -77,6 +77,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnChoiceChanged += HandleChoiceChanged;
             _abilityList.OnOptionClicked += _state.RequestAbilityPick;
             _state.OnMapOptionsChanged += HandleMapOptionsChanged;
+            _state.OnMapLabelChanged += _mapVoteList.ChangeLabel;
             _state.OnMapVotesChanged += HandleMapVotesChanged;
             _mapVoteList.OnOptionClicked += _state.RequestMapVote;
             _readyButton.onClick.AddListener(_state.RequestReadyToggle);
@@ -298,6 +299,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnChoiceChanged -= HandleChoiceChanged;
             _abilityList.OnOptionClicked -= _state.RequestAbilityPick;
             _state.OnMapOptionsChanged -= HandleMapOptionsChanged;
+            _state.OnMapLabelChanged -= _mapVoteList.ChangeLabel;
             _state.OnMapVotesChanged -= HandleMapVotesChanged;
             _mapVoteList.OnOptionClicked -= _state.RequestMapVote;
             _readyButton.onClick.RemoveListener(_state.RequestReadyToggle);

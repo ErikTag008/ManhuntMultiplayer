@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8188318079639113506}
   - component: {fileID: 727139405806009587}
   - component: {fileID: 1296341746451079047}
+  - component: {fileID: 7097751034527908323}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -86,6 +87,8 @@ MonoBehaviour:
   _waitingForPlayersFormat: Waiting for players... ({0} required)
   _gameStartingText: Game starting in
   _assigningTeamsText: Assigning teams...
+  _downloadingMapFormat: '{0} downloading {1}...'
+  _downloadFallbackFormat: '{0} couldn''t be downloaded by everyone; playing {1}.'
   _catchersWinTitle: Catchers win!
   _runnersWinTitle: Runners win!
   _practiceOverTitle: Practice over
@@ -199,3 +202,17 @@ MonoBehaviour:
   _gameStateMachine: {fileID: 2195926799005246414}
   _playerRegistry: {fileID: 8383161310462518707}
   _playerPrefab: {fileID: 6746026668882122894, guid: 890b20bc431f4b5439a537b4c9d65ce7, type: 3}
+--- !u!114 &7097751034527908323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7613318948758467133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5417348c439ebf946b29686e57a2af82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project.Managers::Project.Assets._Project._Scripts.Managers.MapDownloadSync
+  ShowTopMostFoldoutHeaderGroup: 1
+  _progressReportStepInPercent: 1

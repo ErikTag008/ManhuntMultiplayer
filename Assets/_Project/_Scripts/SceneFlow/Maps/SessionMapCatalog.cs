@@ -69,14 +69,15 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
             return MapListing.BuiltIn(FallbackBuiltInIndex, _gameScenes.GetMapDisplayName(FallbackBuiltInIndex));
         }
 
-        // Rescans the library folder; never while hosting, since the indices the session uses would shift
+        // Rescans the library folder; never while hosting, since the indices the session uses would shift.
+        // A mirroring client keeps the server's list but is still told, since a downloaded map changes which ones it has a copy of.
         public void RefreshLocalListings()
         {
             _mapLibrary.Rescan();
             // a preview file may have changed with its map
             ClearBundlePreviews();
             BuildLocalListings(_gameScenes, _mapLibrary.Maps, _localListings);
-            if (!_isMirroringRemote) OnChanged?.Invoke();
+            OnChanged?.Invoke();
         }
 
         public void SetRemoteListings(IEnumerable<MapListing> listings)
