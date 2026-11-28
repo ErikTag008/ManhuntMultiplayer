@@ -383,7 +383,8 @@ namespace Project.Assets._Project._Scripts.Player
             _inputReader.OnAttack -= TryPing;
             if (!wasHoldingBody) return;
 
-            _rb.linearVelocity = Vector3.zero;
+            // on shutdown the network rigidbody may have made the body kinematic already
+            if (!_rb.isKinematic) _rb.linearVelocity = Vector3.zero;
             StopWaitingForTeleport();
         }
     }
