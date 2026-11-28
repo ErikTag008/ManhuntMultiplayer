@@ -1,0 +1,13 @@
+"AppBuild"
+{
+	"AppID" "{{AppId}}"
+	"Desc" "{{Description}}"
+	"Preview" "{{Preview}}"
+	"SetLive" "{{SetLive}}"
+	"BuildOutput" "{{BuildOutput}}"
+	"Depots"
+	{
+		"{{WindowsDepotId}}" "{{WindowsDepotScript}}"
+		"{{LinuxDepotId}}" "{{LinuxDepotScript}}"
+	}
+}

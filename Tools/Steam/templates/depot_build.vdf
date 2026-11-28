@@ -1,0 +1,12 @@
+"DepotBuild"
+{
+	"DepotID" "{{DepotId}}"
+	"ContentRoot" "{{ContentRoot}}"
+	"FileMapping"
+	{
+		"LocalPath" "*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+{{FileExclusions}}
+}

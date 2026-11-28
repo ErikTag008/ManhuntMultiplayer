@@ -1,0 +1,12 @@
+{
+  "ConnectionSettingsAsset": "Assets/_Project/ScriptableObjects/Networking/ConnectionSettings.asset",
+  "GameBuildSettingsAsset": "Assets/_Project/ScriptableObjects/Build/GameBuildSettings.asset",
+  "ProjectSettingsAsset": "ProjectSettings/ProjectSettings.asset",
+  "WindowsDepotId": 0,
+  "LinuxDepotId": 0,
+  "WindowsDepotOffset": 1,
+  "LinuxDepotOffset": 2,
+  "SpacewarAppId": 480,
+  "GeneratedFolder": "Builds/SteamPipe",
+  "SteamCmdPath": ""
+}
