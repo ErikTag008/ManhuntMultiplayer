@@ -38,9 +38,10 @@ namespace Project.Assets._Project._Scripts.UI
             _uiManager.OnStartGameButtonAvailabilityChanged += HandleGameStartButtonAvailabilityChange;
             _uiManager.OnStartGameButtonVisibilityChanged += HandleGameStartButtonVisibilityChange;
             _lobbyMenuState.OnOpenChanged += HandleLobbyMenuChanged;
-            _lobbyMenuState.OnCustomizeOpenChanged += HandleLobbyMenuChanged;
+            _lobbyMenuState.OnCustomizeOpenChanged += HandleCustomizeOpenChanged;
             // hidden until the host says it's theirs, so joining players never see it flash
             HideGameStartButtonImmediately();
+            ToggleStatusTexts(!_lobbyMenuState.IsCustomizeOpen);
             _uiManager.RequestLobbyUIInitialization();
             _gameStartButton.onClick.AddListener(_uiManager.StartGame);
         }
@@ -70,6 +71,21 @@ namespace Project.Assets._Project._Scripts.UI
         }
 
         private void HandleLobbyMenuChanged(bool _) => RefreshGameStartButton();
+
+        private void HandleCustomizeOpenChanged(bool isOpen)
+        {
+            RefreshGameStartButton();
+            ToggleStatusTexts(!isOpen);
+        }
+
+        // the Customize window is see-through, so the lobby status lines would read through it; they keep updating while hidden
+        private void ToggleStatusTexts(bool isShown)
+        {
+            _joinedPlayerAmountText.enabled = isShown;
+            _lobbyStatusText.enabled = isShown;
+            _countdownText.enabled = isShown;
+            _nextCatchersText.enabled = isShown;
+        }
 
         // the host's button belongs to the lobby menu: it shows only while that menu is on screen
         private void RefreshGameStartButton()
@@ -151,7 +167,7 @@ namespace Project.Assets._Project._Scripts.UI
             uiManager.OnStartGameButtonAvailabilityChanged -= HandleGameStartButtonAvailabilityChange;
             uiManager.OnStartGameButtonVisibilityChanged -= HandleGameStartButtonVisibilityChange;
             _lobbyMenuState.OnOpenChanged -= HandleLobbyMenuChanged;
-            _lobbyMenuState.OnCustomizeOpenChanged -= HandleLobbyMenuChanged;
+            _lobbyMenuState.OnCustomizeOpenChanged -= HandleCustomizeOpenChanged;
             _gameStartButton.onClick.RemoveListener(uiManager.StartGame);
             _gameStartButtonTween?.Kill();
         }
