@@ -200,6 +200,8 @@ namespace Project.Assets._Project._Scripts.Managers
                 if (!await WaitForMapLoad(map, token))
                 {
                     EUtils.Logger.LogError($"[GameStateMachine] {map.DisplayName} couldn't be loaded; back to the lobby.");
+                    // like a call-off: everyone readies up again, so the lobby waits instead of loading the next round right away
+                    _playerRegistry.ClearReady();
                     continue;
                 }
 
