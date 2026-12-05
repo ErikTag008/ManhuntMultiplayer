@@ -19,6 +19,8 @@ namespace Project.Assets._Project._Scripts.Languages
         private readonly IPlatformLanguageSource _platformLanguageSource;
 
         public event Action OnReady;
+        // raised after any locale switch, so texts built from localized strings can render again
+        public event Action OnLanguageChanged;
 
         private readonly List<Locale> _locales = new();
         private readonly List<string> _selectableCodes = new();
@@ -38,6 +40,7 @@ namespace Project.Assets._Project._Scripts.Languages
             _languageSettings = languageSettings;
             _platformLanguageSource = platformLanguageSource;
             _settings.OnChanged += HandleSettingsChanged;
+            LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
 
             var initialization = LocalizationSettings.InitializationOperation;
             if (initialization.IsDone)
@@ -120,6 +123,8 @@ namespace Project.Assets._Project._Scripts.Languages
             if (LocalizationSettings.SelectedLocale != locale) LocalizationSettings.SelectedLocale = locale;
         }
 
+        private void HandleSelectedLocaleChanged(Locale locale) => OnLanguageChanged?.Invoke();
+
         private void HandleSettingsChanged(SettingsCategory category)
         {
             if (category == SettingsCategory.Game && _isReady) ApplyLanguage();
@@ -129,6 +134,7 @@ namespace Project.Assets._Project._Scripts.Languages
         {
             _isDisposed = true;
             _settings.OnChanged -= HandleSettingsChanged;
+            LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
         }
     }
 }

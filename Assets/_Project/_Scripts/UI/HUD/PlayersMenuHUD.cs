@@ -1,3 +1,4 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -14,24 +16,26 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     public class PlayersMenuHUD : MonoBehaviour
     {
         [Inject] private readonly PlayersMenuState _state;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private Transform _listContainer;
         [SerializeField] private FriendInviteRow _rowPrefab;
         [SerializeField] private Button _closeButton;
         [SerializeField] private TMP_Text _listStatusText;
         [SerializeField] private ConfirmDialog _confirmDialog;
-        [SerializeField] private string _kickLabel = "Kick";
-        [SerializeField] private string _noPlayersText = "No other players";
-        // {0} is the player's name; the first when the kick also blocks a rejoin, the second when it only disconnects
-        [SerializeField] private string _kickMessageFormat = "Kick {0}?\nThey can't rejoin until you host a new lobby.";
-        [SerializeField] private string _kickWithoutBlockMessageFormat = "Kick {0}?\nThey can join again later.";
-        [SerializeField] private string _kickConfirmLabel = "Kick";
-        [SerializeField] private string _kickCancelLabel = "Cancel";
+        [SerializeField] private LocalizedString _kickLabel = new("UI_Lobby", "Players.Kick");
+        [SerializeField] private LocalizedString _noPlayersText = new("UI_Lobby", "Players.NoPlayers");
+        // {name} is the player's name; the first when the kick also blocks a rejoin, the second when it only disconnects
+        [SerializeField] private LocalizedString _kickMessageFormat = new("UI_Lobby", "Players.KickMessage");
+        [SerializeField] private LocalizedString _kickWithoutBlockMessageFormat = new("UI_Lobby", "Players.KickMessageWithoutBlock");
+        [SerializeField] private LocalizedString _kickConfirmLabel = new("UI_Lobby", "Players.KickConfirm");
+        [SerializeField] private LocalizedString _kickCancelLabel = new("UI_Lobby", "Players.KickCancel");
 
         public event Action OnClosed;
 
         private readonly List<FriendInviteRow> _rows = new();
         private readonly List<List<Selectable>> _navigationRows = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         // a player picked in the confirm, by client id, so the list changing under the dialog can't kick someone else
         private ulong _pendingKickClientId;
 
@@ -42,6 +46,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnPlayersChanged += HandlePlayersChanged;
             _confirmDialog.OnClosed += HandleConfirmClosed;
             _closeButton.onClick.AddListener(Close);
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
         }
 
         public void Open()
@@ -85,20 +90,27 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (!_confirmDialog.IsOpen) RestoreFocusIfLost();
         }
 
+        // an open confirm keeps its text until it is asked again
+        private void HandleLanguageChanged()
+        {
+            if (_panel.IsShown) ShowPlayers();
+        }
+
         private void ShowPlayers()
         {
             var players = _state.Players;
+            string kickLabel = _kickLabel.GetLocalizedString();
             for (int i = 0; i < players.Count; i++)
             {
                 var row = i < _rows.Count ? _rows[i] : CreateRow();
                 row.gameObject.SetActive(true);
-                row.Setup(i, players[i].Name, string.Empty, _kickLabel, true);
+                row.Setup(i, players[i].Name, string.Empty, kickLabel, true);
                 row.ChangeAvatar(null);
             }
             for (int i = players.Count; i < _rows.Count; i++) _rows[i].gameObject.SetActive(false);
 
             _listStatusText.gameObject.SetActive(players.Count == 0);
-            _listStatusText.text = _noPlayersText;
+            _listStatusText.text = _noPlayersText.GetLocalizedString();
             LinkNavigation();
         }
 
@@ -117,7 +129,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             _pendingKickClientId = players[index].ClientId;
             var format = _state.CanBlockRejoin ? _kickMessageFormat : _kickWithoutBlockMessageFormat;
-            _confirmDialog.Open(string.Format(format, players[index].Name), Kick, _kickConfirmLabel, _kickCancelLabel);
+            _textArguments.Clear();
+            _textArguments["name"] = players[index].Name;
+            _confirmDialog.Open(format.GetLocalizedString(_textArguments), Kick, _kickConfirmLabel.GetLocalizedString(), _kickCancelLabel.GetLocalizedString());
         }
 
         private void Kick() => _state.RequestKick(_pendingKickClientId);
@@ -161,6 +175,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnPlayersChanged -= HandlePlayersChanged;
             _confirmDialog.OnClosed -= HandleConfirmClosed;
             _closeButton.onClick.RemoveListener(Close);
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             foreach (var row in _rows) row.OnClicked -= AskToKick;
         }
     }

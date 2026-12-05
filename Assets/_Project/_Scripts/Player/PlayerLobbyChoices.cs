@@ -1,5 +1,6 @@
 using KBCore.Refs;
 using Project.Assets._Project._Scripts.Input;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player.Abilities;
 using Project.Assets._Project._Scripts.SceneFlow.Maps;
@@ -8,6 +9,7 @@ using Reflex.Attributes;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Player
 {
@@ -25,22 +27,24 @@ namespace Project.Assets._Project._Scripts.Player
         [Inject] private readonly SessionMapCatalog _mapCatalog;
         [Inject] private readonly MapAvailability _mapAvailability;
         [Inject] private readonly MapDownloadDirectory _downloadDirectory;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField, Self] private PlayerTeam _team;
         [SerializeField, Self] private InputReader _inputReader;
-        // {0} is the map's name; the status goes on its own line so the vote card never cuts it off
-        [SerializeField] private string _notInstalledMapFormat = "{0}\n(not installed)";
-        [SerializeField] private string _notEveryoneHasMapFormat = "{0}\n(not everyone has it)";
-        // {1} is the percent downloaded
-        [SerializeField] private string _downloadingMapFormat = "{0}\n(downloading {1}%)";
-        [SerializeField] private string _downloadFailedMapFormat = "{0}\n(download failed)";
-        [SerializeField] private string _hostOlderMapFormat = "{0}\n(host has an older version)";
-        // {1} is how many other players are downloading the map, {2} the lowest percent among them
-        [SerializeField] private string _othersDownloadingMapFormat = "{0}\n({1} downloading {2}%)";
+        // {map} is the map's name; the status goes on its own line so the vote card never cuts it off
+        [SerializeField] private LocalizedString _notInstalledMapFormat = new("UI_Lobby", "MapVote.NotInstalled");
+        [SerializeField] private LocalizedString _notEveryoneHasMapFormat = new("UI_Lobby", "MapVote.NotEveryoneHas");
+        // {percent} is the percent downloaded
+        [SerializeField] private LocalizedString _downloadingMapFormat = new("UI_Lobby", "MapVote.Downloading");
+        [SerializeField] private LocalizedString _downloadFailedMapFormat = new("UI_Lobby", "MapVote.DownloadFailed");
+        [SerializeField] private LocalizedString _hostOlderMapFormat = new("UI_Lobby", "MapVote.HostOlder");
+        // {count} is how many other players are downloading the map, {percent} the lowest percent among them
+        [SerializeField] private LocalizedString _othersDownloadingMapFormat = new("UI_Lobby", "MapVote.OthersDownloading");
 
         private readonly List<LobbyOption> _optionBuffer = new();
         private readonly List<PlayerSession> _sessionBuffer = new();
         private readonly List<int> _voteCountBuffer = new();
         private readonly List<int> _missingMapBuffer = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private bool _isInLobby;
 
         private void OnValidate() => this.ValidateRefs();
@@ -57,6 +61,7 @@ namespace Project.Assets._Project._Scripts.Player
             _inputReader.OnToggleMenu += HandleToggleMenu;
             _mapCatalog.OnChanged += HandleMapCatalogChanged;
             _downloadDirectory.OnChanged += HandleDownloadsChanged;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             if (IsServer) _mapAvailability.OnChanged += HandleMapAvailabilityChanged;
             ReportMissingMaps();
         }
@@ -132,6 +137,11 @@ namespace Project.Assets._Project._Scripts.Player
             if (_isInLobby) RefreshMapLabels();
         }
 
+        private void HandleLanguageChanged()
+        {
+            if (_isInLobby) RefreshMapLabels();
+        }
+
         // a player who leaves takes their vote with them, and may have been the one missing a map
         private void HandleSessionRemoved(ulong _)
         {
@@ -192,25 +202,33 @@ namespace Project.Assets._Project._Scripts.Player
         private string GetMapLabel(int mapIndex)
         {
             string displayName = _mapCatalog.GetMapDisplayName(mapIndex);
+            _textArguments.Clear();
+            _textArguments["map"] = displayName;
             if (_downloadDirectory.TryGetState(OwnerClientId, mapIndex, out var ownDownload))
             {
                 switch (ownDownload.Status)
                 {
                     case MapDownloadStatus.Downloading:
-                        return string.Format(_downloadingMapFormat, displayName, ownDownload.Percent);
+                        _textArguments["percent"] = ownDownload.Percent;
+                        return _downloadingMapFormat.GetLocalizedString(_textArguments);
                     case MapDownloadStatus.Failed:
-                        return string.Format(_downloadFailedMapFormat, displayName);
+                        return _downloadFailedMapFormat.GetLocalizedString(_textArguments);
                     case MapDownloadStatus.HostOlder:
-                        return string.Format(_hostOlderMapFormat, displayName);
+                        return _hostOlderMapFormat.GetLocalizedString(_textArguments);
                 }
             }
 
             int othersDownloading = _downloadDirectory.CountOthersDownloading(mapIndex, OwnerClientId, out int lowestPercent);
-            if (othersDownloading > 0) return string.Format(_othersDownloadingMapFormat, displayName, othersDownloading, lowestPercent);
-            if (!_mapCatalog.HasLocalCopy(mapIndex)) return string.Format(_notInstalledMapFormat, displayName);
+            if (othersDownloading > 0)
+            {
+                _textArguments["count"] = othersDownloading;
+                _textArguments["percent"] = lowestPercent;
+                return _othersDownloadingMapFormat.GetLocalizedString(_textArguments);
+            }
+            if (!_mapCatalog.HasLocalCopy(mapIndex)) return _notInstalledMapFormat.GetLocalizedString(_textArguments);
             if (IsServer && !_mapAvailability.IsPlayableByAll(mapIndex, NetworkManager.ConnectedClientsIds))
             {
-                return string.Format(_notEveryoneHasMapFormat, displayName);
+                return _notEveryoneHasMapFormat.GetLocalizedString(_textArguments);
             }
 
             return displayName;
@@ -272,6 +290,7 @@ namespace Project.Assets._Project._Scripts.Player
             _inputReader.OnToggleMenu -= HandleToggleMenu;
             _mapCatalog.OnChanged -= HandleMapCatalogChanged;
             _downloadDirectory.OnChanged -= HandleDownloadsChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             if (IsServer) _mapAvailability.OnChanged -= HandleMapAvailabilityChanged;
             ExitLobby();
         }

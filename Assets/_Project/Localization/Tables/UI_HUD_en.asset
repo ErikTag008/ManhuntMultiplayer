@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_HUD_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 0dbfe6f2087da17409d7a961418eb6df, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 7685182890150985859
+  m_TableData:
+  - m_Id: 885272576
+    m_Localized: Catchers win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575744
+    m_Localized: Runners win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575745
+    m_Localized: Practice over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575746
+    m_Localized: You won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575747
+    m_Localized: You lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575748
+    m_Localized: 'Most catches: {names} ({value})'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 956575749
+    m_Localized: 'Most rescues: {names} ({value})'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 956575750
+    m_Localized: 'Most stations activated: {names} ({value})'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 956575751
+    m_Localized: 'Longest chase: {names} ({value:0} s)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 956575752
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575753
+    m_Localized: +{total} {total:plural:point|points}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 956575754
+    m_Localized: Mic on
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182890150985859
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 956575748
+        - id: 956575749
+        - id: 956575750
+        - id: 956575751
+        - id: 956575753

@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
@@ -8,6 +9,7 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -18,18 +20,19 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     {
         [Inject] private readonly IConnectionService _connectionService;
         [Inject] private readonly FriendAvatarCache _avatarCache;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private Transform _listContainer;
         [SerializeField] private FriendInviteRow _rowPrefab;
         [SerializeField] private Button _closeButton;
         [SerializeField] private TMP_Text _listStatusText;
         [SerializeField, Min(0.5f)] private float _refreshIntervalInSeconds = 5f;
-        [SerializeField] private string _playingThisGameStatus = "In this game";
-        [SerializeField] private string _onlineStatus = "Online";
-        [SerializeField] private string _inviteLabel = "Invite";
-        [SerializeField] private string _invitedLabel = "Invited";
-        [SerializeField] private string _inviteFailedLabel = "Failed, retry";
-        [SerializeField] private string _noFriendsText = "No friends online";
+        [SerializeField] private LocalizedString _playingThisGameStatus = new("UI_Lobby", "FriendInvite.Status.PlayingThisGame");
+        [SerializeField] private LocalizedString _onlineStatus = new("UI_Lobby", "FriendInvite.Status.Online");
+        [SerializeField] private LocalizedString _inviteLabel = new("UI_Lobby", "FriendInvite.Invite");
+        [SerializeField] private LocalizedString _invitedLabel = new("UI_Lobby", "FriendInvite.Invited");
+        [SerializeField] private LocalizedString _inviteFailedLabel = new("UI_Lobby", "FriendInvite.InviteFailed");
+        [SerializeField] private LocalizedString _noFriendsText = new("UI_Lobby", "FriendInvite.NoFriends");
 
         public event Action OnClosed;
 
@@ -46,6 +49,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _closeButton.onClick.AddListener(Close);
             _avatarCache.OnAvatarLoaded += HandleAvatarLoaded;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
         }
 
         public void Open()
@@ -93,6 +97,11 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             }
         }
 
+        private void HandleLanguageChanged()
+        {
+            if (_panel.IsShown) ShowFriends();
+        }
+
         private void ShowFriends()
         {
             _connectionService.GetInvitableFriends(_friends);
@@ -104,7 +113,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             for (int i = _friends.Count; i < _rows.Count; i++) _rows[i].gameObject.SetActive(false);
 
             _listStatusText.gameObject.SetActive(_friends.Count == 0);
-            _listStatusText.text = _noFriendsText;
+            _listStatusText.text = _noFriendsText.GetLocalizedString();
             LinkNavigation();
             RestoreFocusIfLost();
         }
@@ -124,7 +133,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             var status = friend.IsPlayingThisGame ? _playingThisGameStatus : _onlineStatus;
             var buttonLabel = !hasResult ? _inviteLabel : isInvited ? _invitedLabel : _inviteFailedLabel;
             row.gameObject.SetActive(true);
-            row.Setup(index, friend.Name, status, buttonLabel, !isInvited);
+            row.Setup(index, friend.Name, status.GetLocalizedString(), buttonLabel.GetLocalizedString(), !isInvited);
             row.ChangeAvatar(_avatarCache.TryGetAvatar(friend.Id, out var avatar) ? avatar : null);
         }
 
@@ -206,6 +215,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             StopRefreshing();
             _closeButton.onClick.RemoveListener(Close);
             _avatarCache.OnAvatarLoaded -= HandleAvatarLoaded;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             foreach (var row in _rows) row.OnClicked -= InviteFriend;
         }
     }

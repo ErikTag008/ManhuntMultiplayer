@@ -1,3 +1,4 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -17,6 +19,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly LobbyConfigData _lobbyConfigData;
         [Inject] private readonly IMapCatalog _mapCatalog;
         [Inject] private readonly IUIManager _uiManager;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private Transform _container;
         [SerializeField] private ChoiceRow _choiceRowPrefab;
         [SerializeField] private TMP_Text _lobbyNameText;
@@ -25,20 +28,21 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // the buttons under the rows (ready up, start game): a gamepad steps down from the last row onto the nearest
         // shown one, and they link to each other left to right
         [SerializeField] private List<Selectable> _belowNeighbours = new();
-        [SerializeField] private string _modeLabel = "Mode";
-        [SerializeField] private string _mapLabel = "Default map";
-        [SerializeField] private string _maxPlayersLabel = "Max players";
-        [SerializeField] private string _roundLengthLabel = "Round length";
-        [SerializeField] private string _hideTimeLabel = "Hide time";
-        [SerializeField] private string _visibilityLabel = "Visibility";
-        [SerializeField] private string _classicLabel = "Classic";
-        [SerializeField] private string _infectionLabel = "Infection";
-        [SerializeField] private string _publicLabel = "Public";
-        [SerializeField] private string _friendsOnlyLabel = "Friends only";
-        [SerializeField] private string _privateLabel = "Private";
-        [SerializeField] private string _maxPlayersFormat = "{0} players";
-        // {0} is minutes:seconds
-        [SerializeField] private string _durationFormat = "{0}";
+        [SerializeField] private LocalizedString _modeLabel = new("UI_Lobby", "LobbySettings.Mode");
+        [SerializeField] private LocalizedString _mapLabel = new("UI_Lobby", "LobbySettings.DefaultMap");
+        [SerializeField] private LocalizedString _maxPlayersLabel = new("UI_Lobby", "LobbySettings.MaxPlayers");
+        [SerializeField] private LocalizedString _roundLengthLabel = new("UI_Lobby", "LobbySettings.RoundLength");
+        [SerializeField] private LocalizedString _hideTimeLabel = new("UI_Lobby", "LobbySettings.HideTime");
+        [SerializeField] private LocalizedString _visibilityLabel = new("UI_Lobby", "LobbySettings.Visibility");
+        [SerializeField] private LocalizedString _classicLabel = new("UI_Lobby", "LobbySettings.Mode.Classic");
+        [SerializeField] private LocalizedString _infectionLabel = new("UI_Lobby", "LobbySettings.Mode.Infection");
+        [SerializeField] private LocalizedString _publicLabel = new("UI_Lobby", "LobbySettings.Visibility.Public");
+        [SerializeField] private LocalizedString _friendsOnlyLabel = new("UI_Lobby", "LobbySettings.Visibility.FriendsOnly");
+        [SerializeField] private LocalizedString _privateLabel = new("UI_Lobby", "LobbySettings.Visibility.Private");
+        // {count} is the max player count
+        [SerializeField] private LocalizedString _maxPlayersFormat = new("UI_Lobby", "LobbySettings.MaxPlayersValue");
+        // {duration} is minutes:seconds
+        [SerializeField] private LocalizedString _durationFormat = new("UI_Lobby", "LobbySettings.Duration");
 
         private readonly List<GameMode> _modeOptions = new() { GameMode.Classic, GameMode.Infection };
         private readonly List<LobbyVisibility> _visibilityOptions = new() { LobbyVisibility.Public, LobbyVisibility.FriendsOnly, LobbyVisibility.Private };
@@ -48,6 +52,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private readonly List<string> _labelBuffer = new();
         private readonly List<List<Selectable>> _navigationRows = new();
         private readonly List<Selectable> _shownBelowNeighbours = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private ChoiceRow _modeRow;
         private ChoiceRow _mapRow;
         private ChoiceRow _maxPlayersRow;
@@ -69,6 +74,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnMapOptionsChanged += MarkNavigationDirty;
             _uiManager.OnStartGameButtonVisibilityChanged += HandleStartGameButtonChanged;
             _uiManager.OnStartGameButtonAvailabilityChanged += HandleStartGameButtonChanged;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             ShowConfig(_activeLobbyConfig.Config);
             HandleCanEditChanged(_state.CanEditLobbySettings);
         }
@@ -79,23 +85,73 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _lobbyConfigData.GetRoundDurationOptions(_roundDurationOptions);
             _lobbyConfigData.GetHideDurationOptions(_hideDurationOptions);
 
-            _labelBuffer.Clear();
-            foreach (var mode in _modeOptions) _labelBuffer.Add(GetModeLabel(mode));
-            _modeRow = CreateChoiceRow(_modeLabel);
+            FillModeLabels();
+            _modeRow = CreateChoiceRow(_modeLabel.GetLocalizedString());
 
             FillMapLabels();
-            _mapRow = CreateChoiceRow(_mapLabel);
+            _mapRow = CreateChoiceRow(_mapLabel.GetLocalizedString());
 
+            FillMaxPlayersLabels();
+            _maxPlayersRow = CreateChoiceRow(_maxPlayersLabel.GetLocalizedString());
+
+            FillDurationLabels(_roundDurationOptions);
+            _roundLengthRow = CreateChoiceRow(_roundLengthLabel.GetLocalizedString());
+            FillDurationLabels(_hideDurationOptions);
+            _hideTimeRow = CreateChoiceRow(_hideTimeLabel.GetLocalizedString());
+
+            FillVisibilityLabels();
+            _visibilityRow = CreateChoiceRow(_visibilityLabel.GetLocalizedString());
+        }
+
+        // the rows are set up again in place, so they keep their picked index and navigation
+        private void HandleLanguageChanged()
+        {
+            FillModeLabels();
+            _modeRow.Setup(_modeLabel.GetLocalizedString(), _labelBuffer);
+            FillMapLabels();
+            _mapRow.Setup(_mapLabel.GetLocalizedString(), _labelBuffer);
+            FillMaxPlayersLabels();
+            _maxPlayersRow.Setup(_maxPlayersLabel.GetLocalizedString(), _labelBuffer);
+            FillDurationLabels(_roundDurationOptions);
+            _roundLengthRow.Setup(_roundLengthLabel.GetLocalizedString(), _labelBuffer);
+            FillDurationLabels(_hideDurationOptions);
+            _hideTimeRow.Setup(_hideTimeLabel.GetLocalizedString(), _labelBuffer);
+            FillVisibilityLabels();
+            _visibilityRow.Setup(_visibilityLabel.GetLocalizedString(), _labelBuffer);
+        }
+
+        private void FillModeLabels()
+        {
             _labelBuffer.Clear();
-            foreach (var maxPlayers in _maxPlayerOptions) _labelBuffer.Add(string.Format(_maxPlayersFormat, maxPlayers));
-            _maxPlayersRow = CreateChoiceRow(_maxPlayersLabel);
+            foreach (var mode in _modeOptions) _labelBuffer.Add(GetModeLabel(mode));
+        }
 
-            _roundLengthRow = CreateDurationRow(_roundLengthLabel, _roundDurationOptions);
-            _hideTimeRow = CreateDurationRow(_hideTimeLabel, _hideDurationOptions);
+        private void FillMaxPlayersLabels()
+        {
+            _labelBuffer.Clear();
+            foreach (var maxPlayers in _maxPlayerOptions)
+            {
+                _textArguments.Clear();
+                _textArguments["count"] = maxPlayers;
+                _labelBuffer.Add(_maxPlayersFormat.GetLocalizedString(_textArguments));
+            }
+        }
 
+        private void FillDurationLabels(List<float> options)
+        {
+            _labelBuffer.Clear();
+            foreach (var option in options)
+            {
+                _textArguments.Clear();
+                _textArguments["duration"] = EUtils.Format.MinutesSeconds(option);
+                _labelBuffer.Add(_durationFormat.GetLocalizedString(_textArguments));
+            }
+        }
+
+        private void FillVisibilityLabels()
+        {
             _labelBuffer.Clear();
             foreach (var visibility in _visibilityOptions) _labelBuffer.Add(GetVisibilityLabel(visibility));
-            _visibilityRow = CreateChoiceRow(_visibilityLabel);
         }
 
         private void FillMapLabels()
@@ -108,7 +164,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void HandleMapCatalogChanged()
         {
             FillMapLabels();
-            _mapRow.Setup(_mapLabel, _labelBuffer);
+            _mapRow.Setup(_mapLabel.GetLocalizedString(), _labelBuffer);
             _mapRow.SetIndexWithoutNotify(_activeLobbyConfig.Config.MapIndex);
         }
 
@@ -120,24 +176,17 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             return row;
         }
 
-        private ChoiceRow CreateDurationRow(string label, List<float> options)
-        {
-            _labelBuffer.Clear();
-            foreach (var option in options) _labelBuffer.Add(string.Format(_durationFormat, EUtils.Format.MinutesSeconds(option)));
-            return CreateChoiceRow(label);
-        }
-
         private string GetModeLabel(GameMode mode) => mode switch
         {
-            GameMode.Infection => _infectionLabel,
-            _ => _classicLabel
+            GameMode.Infection => _infectionLabel.GetLocalizedString(),
+            _ => _classicLabel.GetLocalizedString()
         };
 
         private string GetVisibilityLabel(LobbyVisibility visibility) => visibility switch
         {
-            LobbyVisibility.FriendsOnly => _friendsOnlyLabel,
-            LobbyVisibility.Private => _privateLabel,
-            _ => _publicLabel
+            LobbyVisibility.FriendsOnly => _friendsOnlyLabel.GetLocalizedString(),
+            LobbyVisibility.Private => _privateLabel.GetLocalizedString(),
+            _ => _publicLabel.GetLocalizedString()
         };
 
         private void HandleConfigChanged(LobbyConfig config) => ShowConfig(config);
@@ -299,6 +348,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnMapOptionsChanged -= MarkNavigationDirty;
             _uiManager.OnStartGameButtonVisibilityChanged -= HandleStartGameButtonChanged;
             _uiManager.OnStartGameButtonAvailabilityChanged -= HandleStartGameButtonChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             if (_modeRow != null) _modeRow.OnIndexChanged -= HandleRowChanged;
             if (_mapRow != null) _mapRow.OnIndexChanged -= HandleRowChanged;
             if (_maxPlayersRow != null) _maxPlayersRow.OnIndexChanged -= HandleRowChanged;

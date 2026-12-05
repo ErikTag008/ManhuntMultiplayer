@@ -15,6 +15,16 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: f77fcb4005c2c054abc946f238080677
   m_SerializeEntries:
+  - m_GUID: 0dbfe6f2087da17409d7a961418eb6df
+    m_Address: Assets/_Project/Localization/Tables/UI_HUD Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d04cc1b78bb04144a662767fc9a748f
+    m_Address: Assets/_Project/Localization/Tables/UI_Lobby Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b85c4219b0682d14aa5ec63c526449be
     m_Address: Assets/_Project/Localization/Tables/UI_Menus Shared Data.asset
     m_ReadOnly: 1

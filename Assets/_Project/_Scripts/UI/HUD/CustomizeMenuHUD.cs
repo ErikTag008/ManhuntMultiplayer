@@ -1,10 +1,12 @@
 using Project.Assets._Project._Scripts.Cosmetics;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -20,6 +22,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly ICosmeticPreview _preview;
         [Inject] private readonly MenuButtonInput _menuButtons;
         [Inject] private readonly SettingsMenuState _settingsMenu;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private OptionList _slotList;
         [SerializeField] private OptionList _itemList;
@@ -38,33 +41,34 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // says why a purchase was refused; empty otherwise
         [SerializeField] private TMP_Text _messageText;
         [SerializeField] private ConfirmDialog _confirmDialog;
-        [SerializeField] private string _catcherWeaponLabel = "Catcher weapon";
-        [SerializeField] private string _catcherOutfitLabel = "Catcher outfit";
-        [SerializeField] private string _runnerOutfitLabel = "Runner outfit";
-        // the picked item's title: {0} is the item name, {1} its price, "Owned" or "Equipped"
-        [SerializeField] private string _itemLabelFormat = "{0}  <size=70%>{1}</size>";
-        // {0} is the price
-        [SerializeField] private string _priceFormat = "{0} points";
-        [SerializeField] private string _ownedLabel = "Owned";
-        [SerializeField] private string _equippedLabel = "Equipped";
-        // {0} is the balance
-        [SerializeField] private string _pointsFormat = "{0} points";
-        // {0} is the price
-        [SerializeField] private string _buyFormat = "Buy ({0})";
-        // the action for an item the balance doesn't cover; {0} is how many more points are needed
-        [SerializeField] private string _needMoreFormat = "Need {0} more";
-        // {0} is the item name, {1} its price
-        [SerializeField] private string _buyConfirmFormat = "Buy {0} for {1} points?\nPoints can't be refunded.";
-        [SerializeField] private string _buyConfirmLabel = "Buy";
-        [SerializeField] private string _buyCancelLabel = "Cancel";
-        [SerializeField] private string _equipLabel = "Equip";
-        [SerializeField] private string _equippedActionLabel = "Equipped";
-        // {0} is how many more points are needed
-        [SerializeField] private string _notEnoughPointsFormat = "You need {0} more points";
+        [SerializeField] private LocalizedString _catcherWeaponLabel = new("UI_Lobby", "Customize.Slot.CatcherWeapon");
+        [SerializeField] private LocalizedString _catcherOutfitLabel = new("UI_Lobby", "Customize.Slot.CatcherOutfit");
+        [SerializeField] private LocalizedString _runnerOutfitLabel = new("UI_Lobby", "Customize.Slot.RunnerOutfit");
+        // the picked item's title: {name} is the item name, {status} its price, "Owned" or "Equipped"
+        [SerializeField] private LocalizedString _itemLabelFormat = new("UI_Lobby", "Customize.ItemLabel");
+        // {points} is the price
+        [SerializeField] private LocalizedString _priceFormat = new("UI_Lobby", "Customize.Price");
+        [SerializeField] private LocalizedString _ownedLabel = new("UI_Lobby", "Customize.Owned");
+        [SerializeField] private LocalizedString _equippedLabel = new("UI_Lobby", "Customize.Equipped");
+        // {points} is the balance
+        [SerializeField] private LocalizedString _pointsFormat = new("UI_Lobby", "Customize.Points");
+        // {price} is the price
+        [SerializeField] private LocalizedString _buyFormat = new("UI_Lobby", "Customize.Buy");
+        // the action for an item the balance doesn't cover; {points} is how many more points are needed
+        [SerializeField] private LocalizedString _needMoreFormat = new("UI_Lobby", "Customize.NeedMore");
+        // {item} is the item name, {price} its price
+        [SerializeField] private LocalizedString _buyConfirmFormat = new("UI_Lobby", "Customize.BuyConfirm");
+        [SerializeField] private LocalizedString _buyConfirmLabel = new("UI_Lobby", "Customize.BuyConfirm.Confirm");
+        [SerializeField] private LocalizedString _buyCancelLabel = new("UI_Lobby", "Customize.BuyConfirm.Cancel");
+        [SerializeField] private LocalizedString _equipLabel = new("UI_Lobby", "Customize.Equip");
+        [SerializeField] private LocalizedString _equippedActionLabel = new("UI_Lobby", "Customize.EquippedAction");
+        // {points} is how many more points are needed
+        [SerializeField] private LocalizedString _notEnoughPointsFormat = new("UI_Lobby", "Customize.NotEnoughPoints");
 
         private readonly List<(int id, string label)> _optionBuffer = new();
         private readonly List<CosmeticItem> _items = new();
         private readonly List<List<Selectable>> _navigationRows = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         // the slot tabs in their on-screen order, for LB/RB stepping
         private readonly List<CosmeticSlot> _slotOrder = new() { CosmeticSlot.CatcherWeapon, CosmeticSlot.CatcherOutfit, CosmeticSlot.RunnerOutfit };
         private CosmeticSlot _currentSlot = CosmeticSlot.CatcherWeapon;
@@ -84,6 +88,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _backButton.onClick.AddListener(Close);
             _previewRotateArea.OnRotated += HandlePreviewRotated;
             _menuButtons.OnTabStepped += HandleTabStepped;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
 
             _optionBuffer.Clear();
             foreach (var slot in _slotOrder) _optionBuffer.Add(((int)slot, GetSlotLabel(slot)));
@@ -133,10 +138,23 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private string GetSlotLabel(CosmeticSlot slot) => slot switch
         {
-            CosmeticSlot.CatcherWeapon => _catcherWeaponLabel,
-            CosmeticSlot.CatcherOutfit => _catcherOutfitLabel,
-            _ => _runnerOutfitLabel
+            CosmeticSlot.CatcherWeapon => _catcherWeaponLabel.GetLocalizedString(),
+            CosmeticSlot.CatcherOutfit => _catcherOutfitLabel.GetLocalizedString(),
+            _ => _runnerOutfitLabel.GetLocalizedString()
         };
+
+        // the tabs and tiles are relabelled in place, so the pick and focus stay; a shown refusal message or open confirm keeps its text
+        private void HandleLanguageChanged()
+        {
+            foreach (var slot in _slotOrder) _slotList.ChangeLabel((int)slot, GetSlotLabel(slot));
+            RefreshItemLabels();
+            RefreshDetails();
+        }
+
+        private void RefreshItemLabels()
+        {
+            foreach (var item in _items) _itemList.ChangeLabel(item.Id, GetItemStatus(item));
+        }
 
         private void ShowSlot(CosmeticSlot slot)
         {
@@ -184,12 +202,18 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             if (_profile.CheckPurchase(_pickedItem) == PurchaseResult.NotEnoughPoints)
             {
-                ShowMessage(string.Format(_notEnoughPointsFormat, GetMissingPoints(_pickedItem)));
+                _textArguments.Clear();
+                _textArguments["points"] = GetMissingPoints(_pickedItem);
+                ShowMessage(_notEnoughPointsFormat.GetLocalizedString(_textArguments));
                 return;
             }
 
             _pendingPurchase = _pickedItem;
-            _confirmDialog.Open(string.Format(_buyConfirmFormat, _pickedItem.DisplayName, _pickedItem.Price), BuyPendingPurchase, _buyConfirmLabel, _buyCancelLabel);
+            _textArguments.Clear();
+            _textArguments["item"] = _pickedItem.DisplayName;
+            _textArguments["price"] = _pickedItem.Price;
+            _confirmDialog.Open(_buyConfirmFormat.GetLocalizedString(_textArguments), BuyPendingPurchase,
+                _buyConfirmLabel.GetLocalizedString(), _buyCancelLabel.GetLocalizedString());
         }
 
         private void BuyPendingPurchase()
@@ -213,7 +237,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void HandleProfileChanged()
         {
-            foreach (var item in _items) _itemList.ChangeLabel(item.Id, GetItemStatus(item));
+            RefreshItemLabels();
             RefreshAffordability();
             // an equip in another slot also changes what the preview model wears
             _preview.Show(_pickedItem);
@@ -223,10 +247,22 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void RefreshDetails()
         {
-            _pointsText.text = string.Format(_pointsFormat, _profile.Points);
+            _textArguments.Clear();
+            _textArguments["points"] = _profile.Points;
+            _pointsText.text = _pointsFormat.GetLocalizedString(_textArguments);
             _actionButtonLabel.text = GetActionLabel(_pickedItem);
             _actionButton.interactable = _pickedItem != null && CanAfford(_pickedItem);
-            _itemNameText.text = _pickedItem != null ? string.Format(_itemLabelFormat, _pickedItem.DisplayName, GetItemStatus(_pickedItem)) : string.Empty;
+            _itemNameText.text = _pickedItem != null ? FormatItemLabel(_pickedItem) : string.Empty;
+        }
+
+        private string FormatItemLabel(CosmeticItem item)
+        {
+            // the status is worked out first, since a price fills the same arguments
+            string status = GetItemStatus(item);
+            _textArguments.Clear();
+            _textArguments["name"] = item.DisplayName;
+            _textArguments["status"] = status;
+            return _itemLabelFormat.GetLocalizedString(_textArguments);
         }
 
         private void RefreshAffordability()
@@ -241,17 +277,29 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private string GetItemStatus(CosmeticItem item)
         {
-            if (_profile.IsEquipped(item)) return _equippedLabel;
-            return _profile.IsOwned(item) ? _ownedLabel : string.Format(_priceFormat, item.Price);
+            if (_profile.IsEquipped(item)) return _equippedLabel.GetLocalizedString();
+            if (_profile.IsOwned(item)) return _ownedLabel.GetLocalizedString();
+
+            _textArguments.Clear();
+            _textArguments["points"] = item.Price;
+            return _priceFormat.GetLocalizedString(_textArguments);
         }
 
         private string GetActionLabel(CosmeticItem item)
         {
             if (item == null) return string.Empty;
-            if (_profile.IsEquipped(item)) return _equippedActionLabel;
-            if (_profile.IsOwned(item)) return _equipLabel;
+            if (_profile.IsEquipped(item)) return _equippedActionLabel.GetLocalizedString();
+            if (_profile.IsOwned(item)) return _equipLabel.GetLocalizedString();
 
-            return CanAfford(item) ? string.Format(_buyFormat, item.Price) : string.Format(_needMoreFormat, GetMissingPoints(item));
+            _textArguments.Clear();
+            if (CanAfford(item))
+            {
+                _textArguments["price"] = item.Price;
+                return _buyFormat.GetLocalizedString(_textArguments);
+            }
+
+            _textArguments["points"] = GetMissingPoints(item);
+            return _needMoreFormat.GetLocalizedString(_textArguments);
         }
 
         private void ShowMessage(string message)
@@ -293,6 +341,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _backButton.onClick.RemoveListener(Close);
             _previewRotateArea.OnRotated -= HandlePreviewRotated;
             _menuButtons.OnTabStepped -= HandleTabStepped;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
         }
     }
 }

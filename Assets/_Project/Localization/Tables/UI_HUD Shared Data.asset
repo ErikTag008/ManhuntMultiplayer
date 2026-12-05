@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_HUD Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_HUD
+  m_TableCollectionNameGuidString: 0dbfe6f2087da17409d7a961418eb6df
+  m_Entries:
+  - m_Id: 885272576
+    m_Key: Results.CatchersWin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575744
+    m_Key: Results.RunnersWin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575745
+    m_Key: Results.PracticeOver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575746
+    m_Key: Results.LocalWin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575747
+    m_Key: Results.LocalLoss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575748
+    m_Key: Results.MostCatches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575749
+    m_Key: Results.MostRescues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575750
+    m_Key: Results.MostStations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575751
+    m_Key: Results.LongestChase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575752
+    m_Key: Results.NameSeparator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575753
+    m_Key: Results.RoundPoints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956575754
+    m_Key: Voice.MicOn
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7685182890150985857
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182890150985857
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796504633160

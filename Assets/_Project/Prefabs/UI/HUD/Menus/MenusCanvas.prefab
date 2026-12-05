@@ -7498,16 +7498,63 @@ MonoBehaviour:
   _closeButton: {fileID: 8240282750642453816}
   _listStatusText: {fileID: 5138515908388062860}
   _confirmDialog: {fileID: 7417902877599785634}
-  _kickLabel: Kick
-  _noPlayersText: No other players
-  _kickMessageFormat: 'Kick {0}?
-
-    They can''t rejoin until you host a new lobby.'
-  _kickWithoutBlockMessageFormat: 'Kick {0}?
-
-    They can join again later.'
-  _kickConfirmLabel: Kick
-  _kickCancelLabel: Cancel
+  _kickLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307492
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _noPlayersText:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307493
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _kickMessageFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307494
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _kickWithoutBlockMessageFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307495
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _kickConfirmLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307496
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _kickCancelLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307497
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8114617812071850825
 GameObject:
   m_ObjectHideFlags: 0

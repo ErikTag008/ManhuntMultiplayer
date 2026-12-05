@@ -1,0 +1,427 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Lobby_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 1d04cc1b78bb04144a662767fc9a748f, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 7685182890150985858
+  m_TableData:
+  - m_Id: 2248421376
+    m_Localized: Initializing Lobby...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2311335936
+    m_Localized: Waiting for players... ({required} required)
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2319724544
+    m_Localized: Game starting in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2323918848
+    m_Localized: Assigning teams...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2328113152
+    m_Localized: '{count} downloading {map}...'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307456
+    m_Localized: '{map} couldn''t be downloaded by everyone; playing {fallbackMap}.'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307457
+    m_Localized: "{joined}/{max} players joined  \xB7  {ready} ready"
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307458
+    m_Localized: 'Next {count:plural:catcher|catchers}: {names}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307459
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307460
+    m_Localized: Start Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307461
+    m_Localized: '{votes} {votes:plural:vote|votes}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307462
+    m_Localized: Invite friends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307463
+    m_Localized: 'Overlay unavailable
+
+      <size=60%>share the join code</size>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307464
+    m_Localized: 'Code: {code}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307465
+    m_Localized: Copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307466
+    m_Localized: Copied!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307467
+    m_Localized: '{0}: walk around'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307468
+    m_Localized: '{0}: open lobby menu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307469
+    m_Localized: Ready up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307470
+    m_Localized: 'You''re ready
+
+      <size=60%>click to cancel</size>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307471
+    m_Localized: Runner ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307472
+    m_Localized: Catchers get no ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307473
+    m_Localized: Map vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307474
+    m_Localized: Most votes wins, ties are random. No votes plays the default map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307475
+    m_Localized: Customize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307476
+    m_Localized: You're Invisible on Steam, so friends can't see this game. Share the code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307477
+    m_Localized: Lobby settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307478
+    m_Localized: Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307479
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307480
+    m_Localized: Default map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307481
+    m_Localized: Max players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307482
+    m_Localized: Round length
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307483
+    m_Localized: Hide time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307484
+    m_Localized: Visibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307485
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307486
+    m_Localized: Infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307487
+    m_Localized: Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307488
+    m_Localized: Friends only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307489
+    m_Localized: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307490
+    m_Localized: '{count} {count:plural:player|players}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307491
+    m_Localized: '{duration}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307492
+    m_Localized: Kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307493
+    m_Localized: No other players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307494
+    m_Localized: 'Kick {name}?
+
+      They can''t rejoin until you host a new lobby.'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307495
+    m_Localized: 'Kick {name}?
+
+      They can join again later.'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307496
+    m_Localized: Kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307497
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307498
+    m_Localized: Invite friends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307499
+    m_Localized: Online friends get the invite in their Steam chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307500
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307501
+    m_Localized: In this game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307502
+    m_Localized: Online
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307503
+    m_Localized: Invite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307504
+    m_Localized: Invited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307505
+    m_Localized: Failed, retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307506
+    m_Localized: No friends online
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307507
+    m_Localized: Customize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307508
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307509
+    m_Localized: Catcher weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307510
+    m_Localized: Catcher outfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307511
+    m_Localized: Runner outfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307512
+    m_Localized: '{name}  <size=70%>{status}</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307513
+    m_Localized: '{points} {points:plural:point|points}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307514
+    m_Localized: Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307515
+    m_Localized: Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307516
+    m_Localized: '{points} {points:plural:point|points}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307517
+    m_Localized: Buy ({price})
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307518
+    m_Localized: Need {points} more
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307519
+    m_Localized: 'Buy {item} for {price} {price:plural:point|points}?
+
+      Points can''t be refunded.'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2332307520
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501760
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501761
+    m_Localized: Equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501762
+    m_Localized: Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501763
+    m_Localized: You need {points} more {points:plural:point|points}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501764
+    m_Localized: Drag to rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501765
+    m_Localized: '{0}: rotate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501766
+    m_Localized: '{map}
+
+      (not installed)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501767
+    m_Localized: '{map}
+
+      (not everyone has it)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501768
+    m_Localized: '{map}
+
+      (downloading {percent}%)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501769
+    m_Localized: '{map}
+
+      (download failed)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501770
+    m_Localized: '{map}
+
+      (host has an older version)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  - m_Id: 2336501771
+    m_Localized: '{map}
+
+      ({count} downloading {percent}%)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985858
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182890150985858
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2311335936
+        - id: 2328113152
+        - id: 2332307456
+        - id: 2332307457
+        - id: 2332307458
+        - id: 2332307461
+        - id: 2332307464
+        - id: 2332307490
+        - id: 2332307491
+        - id: 2332307494
+        - id: 2332307495
+        - id: 2332307512
+        - id: 2332307513
+        - id: 2332307516
+        - id: 2332307517
+        - id: 2332307518
+        - id: 2332307519
+        - id: 2336501763
+        - id: 2336501766
+        - id: 2336501767
+        - id: 2336501768
+        - id: 2336501769
+        - id: 2336501770
+        - id: 2336501771

@@ -1,0 +1,356 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Lobby Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Lobby
+  m_TableCollectionNameGuidString: 1d04cc1b78bb04144a662767fc9a748f
+  m_Entries:
+  - m_Id: 2248421376
+    m_Key: Lobby.Status.Initializing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2311335936
+    m_Key: Lobby.Status.WaitingForPlayers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2319724544
+    m_Key: Lobby.Status.GameStarting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2323918848
+    m_Key: Lobby.Status.AssigningTeams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2328113152
+    m_Key: Lobby.Status.DownloadingMap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307456
+    m_Key: Lobby.Status.DownloadFallback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307457
+    m_Key: Lobby.PlayerCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307458
+    m_Key: Lobby.NextCatchers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307459
+    m_Key: Lobby.NameSeparator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307460
+    m_Key: Lobby.StartGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307461
+    m_Key: LobbyMenu.MapVotes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307462
+    m_Key: LobbyMenu.InviteFriends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307463
+    m_Key: LobbyMenu.InviteUnavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307464
+    m_Key: LobbyMenu.JoinCode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307465
+    m_Key: LobbyMenu.Copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307466
+    m_Key: LobbyMenu.Copied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307467
+    m_Key: LobbyMenu.Hint.WalkAround
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307468
+    m_Key: LobbyMenu.Hint.OpenMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307469
+    m_Key: LobbyMenu.ReadyUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307470
+    m_Key: LobbyMenu.CancelReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307471
+    m_Key: LobbyMenu.Ability.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307472
+    m_Key: LobbyMenu.Ability.Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307473
+    m_Key: LobbyMenu.MapVote.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307474
+    m_Key: LobbyMenu.MapVote.Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307475
+    m_Key: LobbyMenu.Customize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307476
+    m_Key: LobbyMenu.HiddenFromFriends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307477
+    m_Key: LobbyMenu.Settings.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307478
+    m_Key: LobbySettings.Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307479
+    m_Key: LobbySettings.Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307480
+    m_Key: LobbySettings.DefaultMap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307481
+    m_Key: LobbySettings.MaxPlayers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307482
+    m_Key: LobbySettings.RoundLength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307483
+    m_Key: LobbySettings.HideTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307484
+    m_Key: LobbySettings.Visibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307485
+    m_Key: LobbySettings.Mode.Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307486
+    m_Key: LobbySettings.Mode.Infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307487
+    m_Key: LobbySettings.Visibility.Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307488
+    m_Key: LobbySettings.Visibility.FriendsOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307489
+    m_Key: LobbySettings.Visibility.Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307490
+    m_Key: LobbySettings.MaxPlayersValue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307491
+    m_Key: LobbySettings.Duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307492
+    m_Key: Players.Kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307493
+    m_Key: Players.NoPlayers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307494
+    m_Key: Players.KickMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307495
+    m_Key: Players.KickMessageWithoutBlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307496
+    m_Key: Players.KickConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307497
+    m_Key: Players.KickCancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307498
+    m_Key: FriendInvite.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307499
+    m_Key: FriendInvite.Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307500
+    m_Key: FriendInvite.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307501
+    m_Key: FriendInvite.Status.PlayingThisGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307502
+    m_Key: FriendInvite.Status.Online
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307503
+    m_Key: FriendInvite.Invite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307504
+    m_Key: FriendInvite.Invited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307505
+    m_Key: FriendInvite.InviteFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307506
+    m_Key: FriendInvite.NoFriends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307507
+    m_Key: Customize.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307508
+    m_Key: Customize.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307509
+    m_Key: Customize.Slot.CatcherWeapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307510
+    m_Key: Customize.Slot.CatcherOutfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307511
+    m_Key: Customize.Slot.RunnerOutfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307512
+    m_Key: Customize.ItemLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307513
+    m_Key: Customize.Price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307514
+    m_Key: Customize.Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307515
+    m_Key: Customize.Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307516
+    m_Key: Customize.Points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307517
+    m_Key: Customize.Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307518
+    m_Key: Customize.NeedMore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307519
+    m_Key: Customize.BuyConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307520
+    m_Key: Customize.BuyConfirm.Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501760
+    m_Key: Customize.BuyConfirm.Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501761
+    m_Key: Customize.Equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501762
+    m_Key: Customize.EquippedAction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501763
+    m_Key: Customize.NotEnoughPoints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501764
+    m_Key: Customize.DragRotate.Pointer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501765
+    m_Key: Customize.DragRotate.Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501766
+    m_Key: MapVote.NotInstalled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501767
+    m_Key: MapVote.NotEveryoneHas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501768
+    m_Key: MapVote.Downloading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501769
+    m_Key: MapVote.DownloadFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501770
+    m_Key: MapVote.HostOlder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2336501771
+    m_Key: MapVote.OthersDownloading
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7685182890150985856
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182890150985856
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796504632597

@@ -1,5 +1,6 @@
 using KBCore.Refs;
 using Project.Assets._Project._Scripts.Cosmetics;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player;
 using Project.Assets._Project._Scripts.SceneFlow;
@@ -13,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 
 namespace Project.Assets._Project._Scripts.Managers
@@ -31,32 +33,36 @@ namespace Project.Assets._Project._Scripts.Managers
         [Inject] private readonly CosmeticProfileService _cosmeticProfile;
         [Inject] private readonly PointRewards _pointRewards;
         [Inject] private readonly MapDownloadDirectory _mapDownloadDirectory;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField, Self] private PlayerRegistry _playerRegistry;
         [SerializeField, Self] private GameStateMachine _gameStateMachine;
-        [SerializeField] private string _initializingLobbyText = "Initializing Lobby...";
-        // {0} is the minimum number of players
-        [SerializeField] private string _waitingForPlayersFormat = "Waiting for players... ({0} required)";
-        [SerializeField] private string _gameStartingText = "Game starting in";
-        [SerializeField] private string _assigningTeamsText = "Assigning teams...";
-        // {0} is how many players are still downloading, {1} the map's name
-        [SerializeField] private string _downloadingMapFormat = "{0} downloading {1}...";
-        // {0} is the map that couldn't be downloaded, {1} the map played instead
-        [SerializeField] private string _downloadFallbackFormat = "{0} couldn't be downloaded by everyone; playing {1}.";
-        [SerializeField] private string _catchersWinTitle = "Catchers win!";
-        [SerializeField] private string _runnersWinTitle = "Runners win!";
-        [SerializeField] private string _practiceOverTitle = "Practice over";
-        [SerializeField] private string _localWinSubtitle = "You won";
-        [SerializeField] private string _localLossSubtitle = "You lost";
-        [SerializeField] private string _playerCountFormat = "{0}/{1} players joined  ·  {2} ready";
-        [SerializeField] private string _nextCatchersFormat = "Next catcher: {0}";
-        [SerializeField] private string _nextCatchersSeparator = ", ";
-        [SerializeField] private string _mostCatchesFormat = "Most catches: {0} ({1})";
-        [SerializeField] private string _mostRescuesFormat = "Most rescues: {0} ({1})";
-        [SerializeField] private string _mostStationsFormat = "Most stations activated: {0} ({1})";
-        [SerializeField] private string _longestChaseFormat = "Longest chase: {0} ({1:0} s)";
-        [SerializeField] private string _highlightNamesSeparator = ", ";
-        // {0} total, {1} round, {2} win bonus, {3} catches, {4} rescues, {5} stations, {6} longest chase
-        [SerializeField] private string _roundPointsFormat = "+{0} points";
+        [SerializeField] private LocalizedString _initializingLobbyText = new("UI_Lobby", "Lobby.Status.Initializing");
+        // {required} is the minimum number of players
+        [SerializeField] private LocalizedString _waitingForPlayersFormat = new("UI_Lobby", "Lobby.Status.WaitingForPlayers");
+        [SerializeField] private LocalizedString _gameStartingText = new("UI_Lobby", "Lobby.Status.GameStarting");
+        [SerializeField] private LocalizedString _assigningTeamsText = new("UI_Lobby", "Lobby.Status.AssigningTeams");
+        // {count} is how many players are still downloading, {map} the map's name
+        [SerializeField] private LocalizedString _downloadingMapFormat = new("UI_Lobby", "Lobby.Status.DownloadingMap");
+        // {map} is the map that couldn't be downloaded, {fallbackMap} the map played instead
+        [SerializeField] private LocalizedString _downloadFallbackFormat = new("UI_Lobby", "Lobby.Status.DownloadFallback");
+        [SerializeField] private LocalizedString _catchersWinTitle = new("UI_HUD", "Results.CatchersWin");
+        [SerializeField] private LocalizedString _runnersWinTitle = new("UI_HUD", "Results.RunnersWin");
+        [SerializeField] private LocalizedString _practiceOverTitle = new("UI_HUD", "Results.PracticeOver");
+        [SerializeField] private LocalizedString _localWinSubtitle = new("UI_HUD", "Results.LocalWin");
+        [SerializeField] private LocalizedString _localLossSubtitle = new("UI_HUD", "Results.LocalLoss");
+        // {joined}, {max} and {ready} player counts
+        [SerializeField] private LocalizedString _playerCountFormat = new("UI_Lobby", "Lobby.PlayerCount");
+        // {count} is how many names {names} lists
+        [SerializeField] private LocalizedString _nextCatchersFormat = new("UI_Lobby", "Lobby.NextCatchers");
+        [SerializeField] private LocalizedString _nextCatchersSeparator = new("UI_Lobby", "Lobby.NameSeparator");
+        // {names} are the leaders, {value} their stat
+        [SerializeField] private LocalizedString _mostCatchesFormat = new("UI_HUD", "Results.MostCatches");
+        [SerializeField] private LocalizedString _mostRescuesFormat = new("UI_HUD", "Results.MostRescues");
+        [SerializeField] private LocalizedString _mostStationsFormat = new("UI_HUD", "Results.MostStations");
+        [SerializeField] private LocalizedString _longestChaseFormat = new("UI_HUD", "Results.LongestChase");
+        [SerializeField] private LocalizedString _highlightNamesSeparator = new("UI_HUD", "Results.NameSeparator");
+        // {total}, {base} round, {winBonus}, {catches}, {rescues}, {stations}, {chase} longest chase
+        [SerializeField] private LocalizedString _roundPointsFormat = new("UI_HUD", "Results.RoundPoints");
 
         private readonly List<PlayerSession> _sessionBuffer = new();
         private readonly List<PlayerSession> _nextCatcherBuffer = new();
@@ -64,6 +70,7 @@ namespace Project.Assets._Project._Scripts.Managers
         private readonly List<PlayerSession> _highlightLeaderBuffer = new();
         private readonly List<string> _highlightNameBuffer = new();
         private readonly List<string> _highlightLineBuffer = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         // new for every session, because round numbers start over with a new host
         private RoundPointsLedger _pointsLedger = new();
 
@@ -182,6 +189,7 @@ namespace Project.Assets._Project._Scripts.Managers
             _activeLobbyConfig.OnChanged += HandleLobbyConfigChanged;
             _gameStateMachine.OnMapDownloadWaitChanged += ShowMapDownloadStatus;
             _mapDownloadDirectory.OnChanged += ShowMapDownloadStatus;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
         }
 
         private void UnsubscribeFromUI()
@@ -203,6 +211,7 @@ namespace Project.Assets._Project._Scripts.Managers
             if (_activeLobbyConfig != null) _activeLobbyConfig.OnChanged -= HandleLobbyConfigChanged;
             _gameStateMachine.OnMapDownloadWaitChanged -= ShowMapDownloadStatus;
             if (_mapDownloadDirectory != null) _mapDownloadDirectory.OnChanged -= ShowMapDownloadStatus;
+            if (_languageService != null) _languageService.OnLanguageChanged -= HandleLanguageChanged;
         }
 
         private void EmptyLobbyUI()
@@ -214,6 +223,14 @@ namespace Project.Assets._Project._Scripts.Managers
         }
 
         private void HandleLobbyConfigChanged(LobbyConfig _) => ShowPlayerCount();
+
+        // the same paths as a state change, so only the texts the current state shows are written again
+        private void HandleLanguageChanged()
+        {
+            var state = _gameStateMachine.CurrentState;
+            OnStateChanged(state, state);
+            ShowPlayerCount();
+        }
 
         // the stats can arrive after the results state on a client, so the highlights and points follow them
         private void HandleSessionsChanged()
@@ -232,7 +249,11 @@ namespace Project.Assets._Project._Scripts.Managers
             if (state == GameState.Lobby || state == GameState.WaitingForPlayers || state == GameState.Countdown || state == GameState.WaitingForMapDownload)
             {
                 _playerRegistry.CopySessionsTo(_sessionBuffer);
-                _uiManager.ChangeJoinedPlayerAmount(string.Format(_playerCountFormat, _sessionBuffer.Count, _activeLobbyConfig.Config.MaxPlayers, LobbyReadiness.CountReady(_sessionBuffer)));
+                _textArguments.Clear();
+                _textArguments["joined"] = _sessionBuffer.Count;
+                _textArguments["max"] = _activeLobbyConfig.Config.MaxPlayers;
+                _textArguments["ready"] = LobbyReadiness.CountReady(_sessionBuffer);
+                _uiManager.ChangeJoinedPlayerAmount(_playerCountFormat.GetLocalizedString(_textArguments));
                 ShowNextCatchers();
             }
         }
@@ -249,7 +270,10 @@ namespace Project.Assets._Project._Scripts.Managers
 
             _nextCatcherNameBuffer.Clear();
             foreach (var session in _nextCatcherBuffer) _nextCatcherNameBuffer.Add(session.DisplayName.ToString());
-            _uiManager.ChangeNextCatchersText(string.Format(_nextCatchersFormat, string.Join(_nextCatchersSeparator, _nextCatcherNameBuffer)));
+            _textArguments.Clear();
+            _textArguments["count"] = _nextCatcherNameBuffer.Count;
+            _textArguments["names"] = string.Join(_nextCatchersSeparator.GetLocalizedString(), _nextCatcherNameBuffer);
+            _uiManager.ChangeNextCatchersText(_nextCatchersFormat.GetLocalizedString(_textArguments));
         }
 
         // Host only: the countdown starts by itself, and the start button skips the rest of it; other players never see it
@@ -274,19 +298,21 @@ namespace Project.Assets._Project._Scripts.Managers
             switch (current)
             {
                 case GameState.Lobby:
-                    _uiManager.ChangeLobbyStatusText(_initializingLobbyText);
+                    _uiManager.ChangeLobbyStatusText(_initializingLobbyText.GetLocalizedString());
                     break;
                 case GameState.WaitingForPlayers:
-                    _uiManager.ChangeLobbyStatusText(string.Format(_waitingForPlayersFormat, _gameLobbySettings.MinRequiredPlayers));
+                    _textArguments.Clear();
+                    _textArguments["required"] = _gameLobbySettings.MinRequiredPlayers;
+                    _uiManager.ChangeLobbyStatusText(_waitingForPlayersFormat.GetLocalizedString(_textArguments));
                     break;
                 case GameState.Countdown:
-                    _uiManager.ChangeLobbyStatusText(_gameStartingText);
+                    _uiManager.ChangeLobbyStatusText(_gameStartingText.GetLocalizedString());
                     break;
                 case GameState.WaitingForMapDownload:
                     ShowMapDownloadStatus();
                     break;
                 case GameState.AssigningTeams:
-                    _uiManager.ChangeLobbyStatusText(_assigningTeamsText);
+                    _uiManager.ChangeLobbyStatusText(_assigningTeamsText.GetLocalizedString());
                     break;
                 case GameState.Results:
                     ShowResultsIfReady();
@@ -302,16 +328,18 @@ namespace Project.Assets._Project._Scripts.Managers
             int mapIndex = _gameStateMachine.DownloadWaitMapIndex;
             if (mapIndex == GameStateMachine.NoMap) return;
 
-            string mapName = _mapCatalog.GetMapDisplayName(mapIndex);
+            _textArguments.Clear();
+            _textArguments["map"] = _mapCatalog.GetMapDisplayName(mapIndex);
             int fallbackMapIndex = _gameStateMachine.DownloadFallbackMapIndex;
             if (fallbackMapIndex != GameStateMachine.NoMap)
             {
-                _uiManager.ChangeLobbyStatusText(string.Format(_downloadFallbackFormat, mapName, _mapCatalog.GetMapDisplayName(fallbackMapIndex)));
+                _textArguments["fallbackMap"] = _mapCatalog.GetMapDisplayName(fallbackMapIndex);
+                _uiManager.ChangeLobbyStatusText(_downloadFallbackFormat.GetLocalizedString(_textArguments));
                 return;
             }
 
-            int downloadingCount = _mapDownloadDirectory.CountDownloading(mapIndex, out _);
-            _uiManager.ChangeLobbyStatusText(string.Format(_downloadingMapFormat, downloadingCount, mapName));
+            _textArguments["count"] = _mapDownloadDirectory.CountDownloading(mapIndex, out _);
+            _uiManager.ChangeLobbyStatusText(_downloadingMapFormat.GetLocalizedString(_textArguments));
         }
 
         // The state and the result are separate NetworkVariables, so either can arrive first on a client
@@ -333,9 +361,9 @@ namespace Project.Assets._Project._Scripts.Managers
 
         private string GetResultTitle(RoundResult result) => result switch
         {
-            RoundResult.CatchersWin => _catchersWinTitle,
-            RoundResult.RunnersWin => _runnersWinTitle,
-            _ => _practiceOverTitle
+            RoundResult.CatchersWin => _catchersWinTitle.GetLocalizedString(),
+            RoundResult.RunnersWin => _runnersWinTitle.GetLocalizedString(),
+            _ => _practiceOverTitle.GetLocalizedString()
         };
 
         // a practice round has no winning team
@@ -370,8 +398,15 @@ namespace Project.Assets._Project._Scripts.Managers
 
             // stats that went back down (the next round's reset arriving first) don't change what is shown
             if (points.Total != _pointsLedger.AwardedPoints) return;
-            _uiManager.ShowRoundPoints(string.Format(_roundPointsFormat, points.Total, points.Base, points.WinBonus,
-                points.Catches, points.Rescues, points.Stations, points.Chase));
+            _textArguments.Clear();
+            _textArguments["total"] = points.Total;
+            _textArguments["base"] = points.Base;
+            _textArguments["winBonus"] = points.WinBonus;
+            _textArguments["catches"] = points.Catches;
+            _textArguments["rescues"] = points.Rescues;
+            _textArguments["stations"] = points.Stations;
+            _textArguments["chase"] = points.Chase;
+            _uiManager.ShowRoundPoints(_roundPointsFormat.GetLocalizedString(_textArguments));
         }
 
         private void ShowRoundHighlights()
@@ -385,20 +420,23 @@ namespace Project.Assets._Project._Scripts.Managers
             _uiManager.ShowRoundHighlights(string.Join(Environment.NewLine, _highlightLineBuffer));
         }
 
-        private void AddHighlight(string format, Func<PlayerSession, float> getValue)
+        private void AddHighlight(LocalizedString format, Func<PlayerSession, float> getValue)
         {
             float bestValue = RoundHighlights.CopyLeaders(_sessionBuffer, getValue, _highlightLeaderBuffer);
             if (_highlightLeaderBuffer.Count == 0) return;
 
             _highlightNameBuffer.Clear();
             foreach (var session in _highlightLeaderBuffer) _highlightNameBuffer.Add(session.DisplayName.ToString());
-            _highlightLineBuffer.Add(string.Format(format, string.Join(_highlightNamesSeparator, _highlightNameBuffer), bestValue));
+            _textArguments.Clear();
+            _textArguments["names"] = string.Join(_highlightNamesSeparator.GetLocalizedString(), _highlightNameBuffer);
+            _textArguments["value"] = bestValue;
+            _highlightLineBuffer.Add(format.GetLocalizedString(_textArguments));
         }
 
         private string GetLocalResultSubtitle(Team localTeam, Team winningTeam)
         {
             if (localTeam == Team.None || winningTeam == Team.None) return string.Empty;
-            return localTeam == winningTeam ? _localWinSubtitle : _localLossSubtitle;
+            return localTeam == winningTeam ? _localWinSubtitle.GetLocalizedString() : _localLossSubtitle.GetLocalizedString();
         }
 
         public override void OnDestroy()

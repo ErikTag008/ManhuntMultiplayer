@@ -1624,12 +1624,63 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _team: {fileID: 2895491558510482950}
   _inputReader: {fileID: 4851020409925496502}
-  _notInstalledMapFormat: "{0}\n(not installed)"
-  _notEveryoneHasMapFormat: "{0}\n(not everyone has it)"
-  _downloadingMapFormat: "{0}\n(downloading {1}%)"
-  _downloadFailedMapFormat: "{0}\n(download failed)"
-  _hostOlderMapFormat: "{0}\n(host has an older version)"
-  _othersDownloadingMapFormat: "{0}\n({1} downloading {2}%)"
+  _notInstalledMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501766
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _notEveryoneHasMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501767
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _downloadingMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501768
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _downloadFailedMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501769
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _hostOlderMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501770
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _othersDownloadingMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2336501771
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &5802237443212687060
 MonoBehaviour:
   m_ObjectHideFlags: 0

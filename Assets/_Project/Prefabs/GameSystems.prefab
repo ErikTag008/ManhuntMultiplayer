@@ -83,26 +83,189 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _playerRegistry: {fileID: 8383161310462518707}
   _gameStateMachine: {fileID: 2195926799005246414}
-  _initializingLobbyText: Initializing Lobby...
-  _waitingForPlayersFormat: Waiting for players... ({0} required)
-  _gameStartingText: Game starting in
-  _assigningTeamsText: Assigning teams...
-  _downloadingMapFormat: '{0} downloading {1}...'
-  _downloadFallbackFormat: '{0} couldn''t be downloaded by everyone; playing {1}.'
-  _catchersWinTitle: Catchers win!
-  _runnersWinTitle: Runners win!
-  _practiceOverTitle: Practice over
-  _localWinSubtitle: You won
-  _localLossSubtitle: You lost
-  _playerCountFormat: "{0}/{1} players joined  \xB7  {2} ready"
-  _nextCatchersFormat: 'Next catcher: {0}'
-  _nextCatchersSeparator: ', '
-  _mostCatchesFormat: 'Most catches: {0} ({1})'
-  _mostRescuesFormat: 'Most rescues: {0} ({1})'
-  _mostStationsFormat: 'Most stations activated: {0} ({1})'
-  _longestChaseFormat: 'Longest chase: {0} ({1:0} s)'
-  _highlightNamesSeparator: ', '
-  _roundPointsFormat: +{0} points
+  _initializingLobbyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2248421376
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _waitingForPlayersFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2311335936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _gameStartingText:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2319724544
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _assigningTeamsText:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2323918848
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _downloadingMapFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2328113152
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _downloadFallbackFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307456
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _catchersWinTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 885272576
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _runnersWinTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575744
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _practiceOverTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575745
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localWinSubtitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575746
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localLossSubtitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575747
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _playerCountFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307457
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _nextCatchersFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307458
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _nextCatchersSeparator:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 2332307459
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _mostCatchesFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575748
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _mostRescuesFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575749
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _mostStationsFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575750
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _longestChaseFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575751
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _highlightNamesSeparator:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575752
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _roundPointsFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 956575753
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &2195926799005246414
 MonoBehaviour:
   m_ObjectHideFlags: 0

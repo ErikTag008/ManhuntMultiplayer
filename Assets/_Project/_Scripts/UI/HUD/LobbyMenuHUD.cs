@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
@@ -8,6 +9,7 @@ using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -19,6 +21,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly LobbyMenuState _state;
         [Inject] private readonly IConnectionService _connectionService;
         [Inject] private readonly MenuButtonInput _menuButtons;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private OptionList _abilityList;
         // optional: what the picked ability does
@@ -26,9 +29,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // hidden while there is only one map to vote for
         [SerializeField] private GameObject _mapVotePanel;
         [SerializeField] private OptionList _mapVoteList;
-        // {0} is the vote count; no votes shows no badge
-        [SerializeField] private string _singleVoteFormat = "{0} vote";
-        [SerializeField] private string _multipleVotesFormat = "{0} votes";
+        // {votes} is the vote count; no votes shows no badge
+        [SerializeField] private LocalizedString _mapVotesText = new("UI_Lobby", "LobbyMenu.MapVotes");
         [SerializeField] private Button _readyButton;
         [SerializeField] private TMP_Text _readyButtonLabel;
         [SerializeField] private Image _readyButtonImage;
@@ -36,36 +38,37 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // optional: shown only when the session can invite friends (Steam)
         [SerializeField] private Button _inviteFriendsButton;
         [SerializeField] private TMP_Text _inviteFriendsButtonLabel;
-        [SerializeField] private string _inviteFriendsLabel = "Invite friends";
+        [SerializeField] private LocalizedString _inviteFriendsLabel = new("UI_Lobby", "LobbyMenu.InviteFriends");
         // optional: the in-game invite list; without it the platform invite dialog opens instead
         [SerializeField] private FriendInviteHUD _friendInvite;
         // shown on the button for a moment when the invite dialog can't open and there is no in-game list
-        [SerializeField] private string _inviteUnavailableLabel = "Overlay unavailable\n<size=60%>share the join code</size>";
+        [SerializeField] private LocalizedString _inviteUnavailableLabel = new("UI_Lobby", "LobbyMenu.InviteUnavailable");
         [SerializeField, Min(0f)] private float _inviteUnavailableLabelDurationInSeconds = 3f;
         // optional: shown only when the session has a join code (Steam)
         [SerializeField] private GameObject _joinCodeGroup;
         [SerializeField] private TMP_Text _joinCodeText;
         [SerializeField] private Button _copyJoinCodeButton;
         [SerializeField] private TMP_Text _copyJoinCodeButtonLabel;
-        // {0} is the join code
-        [SerializeField] private string _joinCodeFormat = "Code: {0}";
-        [SerializeField] private string _copyLabel = "Copy";
-        [SerializeField] private string _copiedLabel = "Copied!";
+        // {code} is the join code
+        [SerializeField] private LocalizedString _joinCodeFormat = new("UI_Lobby", "LobbyMenu.JoinCode");
+        [SerializeField] private LocalizedString _copyLabel = new("UI_Lobby", "LobbyMenu.Copy");
+        [SerializeField] private LocalizedString _copiedLabel = new("UI_Lobby", "LobbyMenu.Copied");
         [SerializeField, Min(0f)] private float _copiedLabelDurationInSeconds = 1.5f;
         // optional: shown with the join code when the platform status hides the game from friends (Steam Invisible)
         [SerializeField] private GameObject _hiddenFromFriendsHint;
         // stays on screen outside the panel, so walking players know how to get the menu back; hidden under Customize,
-        // which has its own hint. {0} is the key
+        // which has its own hint. {0} is the key (not a smart string: KeyHintText formats it)
         [SerializeField] private KeyHintText _menuToggleHint;
-        [SerializeField] private string _walkAroundHintFormat = "{0}: walk around";
-        [SerializeField] private string _openMenuHintFormat = "{0}: open lobby menu";
+        [SerializeField] private LocalizedString _walkAroundHintFormat = new("UI_Lobby", "LobbyMenu.Hint.WalkAround");
+        [SerializeField] private LocalizedString _openMenuHintFormat = new("UI_Lobby", "LobbyMenu.Hint.OpenMenu");
         // the label says what clicking does; the colour says where you stand
-        [SerializeField] private string _readyUpLabel = "Ready up";
-        [SerializeField] private string _cancelReadyLabel = "You're ready\n<size=60%>click to cancel</size>";
+        [SerializeField] private LocalizedString _readyUpLabel = new("UI_Lobby", "LobbyMenu.ReadyUp");
+        [SerializeField] private LocalizedString _cancelReadyLabel = new("UI_Lobby", "LobbyMenu.CancelReady");
         [SerializeField] private Color _notReadyColor = new(0.85f, 0.55f, 0.15f, 1f);
         [SerializeField] private Color _readyColor = new(0.2f, 0.6f, 0.3f, 1f);
 
         private readonly List<(int id, string label)> _optionBuffer = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private CancellationTokenSource _copiedLabelCTS;
         private CancellationTokenSource _inviteUnavailableLabelCTS;
 
@@ -86,6 +89,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (_inviteFriendsButton != null) _inviteFriendsButton.onClick.AddListener(InviteFriends);
             if (_copyJoinCodeButton != null) _copyJoinCodeButton.onClick.AddListener(CopyJoinCode);
             if (_friendInvite != null) _friendInvite.OnClosed += HandleFriendInviteClosed;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             RefreshInviteButton();
             RefreshJoinCode();
             // values set before this scene's UI started
@@ -96,6 +100,16 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         }
 
         private void HandleOpenChanged(bool _) => RefreshPanel(_abilityList.FocusSelected);
+
+        // the map labels follow from PlayerLobbyChoices; the rest is written here again
+        private void HandleLanguageChanged()
+        {
+            RefreshMenuToggleHint(_panel.IsShown);
+            RefreshInviteButton();
+            RefreshJoinCode();
+            HandleChoiceChanged();
+            HandleMapVotesChanged();
+        }
 
         // back from Customize, focus returns to the button that opened it
         private void HandleCustomizeOpenChanged(bool _) => RefreshPanel(_customizeButton.Select);
@@ -126,7 +140,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (_menuToggleHint == null) return;
 
             _menuToggleHint.gameObject.SetActive(!_state.IsCustomizeOpen);
-            _menuToggleHint.ChangeFormat(isPanelShown ? _walkAroundHintFormat : _openMenuHintFormat);
+            _menuToggleHint.ChangeFormat(isPanelShown ? _walkAroundHintFormat.GetLocalizedString() : _openMenuHintFormat.GetLocalizedString());
         }
 
         private void OpenCustomize() => _state.ToggleCustomizeOpen(true);
@@ -146,7 +160,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (_inviteFriendsButton == null) return;
             _inviteFriendsButton.gameObject.SetActive(_connectionService.CanInviteFriends);
             StopInviteUnavailableLabel();
-            if (_inviteFriendsButtonLabel != null) _inviteFriendsButtonLabel.text = _inviteFriendsLabel;
+            if (_inviteFriendsButtonLabel != null) _inviteFriendsButtonLabel.text = _inviteFriendsLabel.GetLocalizedString();
         }
 
         private void InviteFriends()
@@ -173,9 +187,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // the menu runs in real time
         private async UniTaskVoid ShowInviteUnavailableLabel(CancellationToken token)
         {
-            _inviteFriendsButtonLabel.text = _inviteUnavailableLabel;
+            _inviteFriendsButtonLabel.text = _inviteUnavailableLabel.GetLocalizedString();
             await UniTask.WaitForSeconds(_inviteUnavailableLabelDurationInSeconds, ignoreTimeScale: true, cancellationToken: token);
-            _inviteFriendsButtonLabel.text = _inviteFriendsLabel;
+            _inviteFriendsButtonLabel.text = _inviteFriendsLabel.GetLocalizedString();
         }
 
         private void StopInviteUnavailableLabel()
@@ -196,9 +210,11 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (_hiddenFromFriendsHint != null) _hiddenFromFriendsHint.SetActive(hasJoinCode && _connectionService.IsHiddenFromFriends);
             if (!hasJoinCode) return;
 
-            _joinCodeText.text = string.Format(_joinCodeFormat, joinCode);
+            _textArguments.Clear();
+            _textArguments["code"] = joinCode;
+            _joinCodeText.text = _joinCodeFormat.GetLocalizedString(_textArguments);
             StopCopiedLabel();
-            _copyJoinCodeButtonLabel.text = _copyLabel;
+            _copyJoinCodeButtonLabel.text = _copyLabel.GetLocalizedString();
         }
 
         private void CopyJoinCode()
@@ -215,9 +231,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // the menu runs in real time
         private async UniTaskVoid ShowCopiedLabel(CancellationToken token)
         {
-            _copyJoinCodeButtonLabel.text = _copiedLabel;
+            _copyJoinCodeButtonLabel.text = _copiedLabel.GetLocalizedString();
             await UniTask.WaitForSeconds(_copiedLabelDurationInSeconds, ignoreTimeScale: true, cancellationToken: token);
-            _copyJoinCodeButtonLabel.text = _copyLabel;
+            _copyJoinCodeButtonLabel.text = _copyLabel.GetLocalizedString();
         }
 
         private void StopCopiedLabel()
@@ -276,18 +292,20 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private int VoteCountAt(int index) => index < _state.MapVoteCounts.Count ? _state.MapVoteCounts[index] : 0;
 
-        private string FormatVoteCount(int voteCount) => voteCount switch
+        private string FormatVoteCount(int voteCount)
         {
-            0 => string.Empty,
-            1 => string.Format(_singleVoteFormat, voteCount),
-            _ => string.Format(_multipleVotesFormat, voteCount)
-        };
+            if (voteCount == 0) return string.Empty;
+
+            _textArguments.Clear();
+            _textArguments["votes"] = voteCount;
+            return _mapVotesText.GetLocalizedString(_textArguments);
+        }
 
         private void HandleChoiceChanged()
         {
             _abilityList.Select(_state.SelectedAbilityId);
             RefreshAbilityDescription();
-            _readyButtonLabel.text = _state.IsReady ? _cancelReadyLabel : _readyUpLabel;
+            _readyButtonLabel.text = _state.IsReady ? _cancelReadyLabel.GetLocalizedString() : _readyUpLabel.GetLocalizedString();
             _readyButtonImage.color = _state.IsReady ? _readyColor : _notReadyColor;
         }
 
@@ -308,6 +326,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (_inviteFriendsButton != null) _inviteFriendsButton.onClick.RemoveListener(InviteFriends);
             if (_copyJoinCodeButton != null) _copyJoinCodeButton.onClick.RemoveListener(CopyJoinCode);
             if (_friendInvite != null) _friendInvite.OnClosed -= HandleFriendInviteClosed;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             StopCopiedLabel();
             StopInviteUnavailableLabel();
         }
