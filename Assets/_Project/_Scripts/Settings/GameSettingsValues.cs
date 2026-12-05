@@ -32,6 +32,8 @@ namespace Project.Assets._Project._Scripts.Settings
         public float GamepadSensitivityY;
         public bool IsLookYInverted;
         public bool IsCrosshairShown;
+        // a locale code such as "de"; empty follows Steam's game language, then the system language
+        public string LanguageCode;
 
         public string BindingOverridesJson;
 
@@ -69,6 +71,7 @@ namespace Project.Assets._Project._Scripts.Settings
                     GamepadSensitivityY = source.GamepadSensitivityY;
                     IsLookYInverted = source.IsLookYInverted;
                     IsCrosshairShown = source.IsCrosshairShown;
+                    LanguageCode = source.LanguageCode;
                     break;
                 case SettingsCategory.Controls:
                     BindingOverridesJson = source.BindingOverridesJson;

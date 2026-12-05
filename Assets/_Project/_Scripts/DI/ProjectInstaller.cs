@@ -1,6 +1,7 @@
 using Alchemy.Inspector;
 using Project.Assets._Project._Scripts.CameraUtils;
 using Project.Assets._Project._Scripts.Cosmetics;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Managers;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player;
@@ -37,6 +38,7 @@ namespace Project.Assets._Project._Scripts.DI
         [SerializeField, AssetsOnly] private StationSettings _stationSettings;
         [SerializeField, AssetsOnly] private GhostSettings _ghostSettings;
         [SerializeField, AssetsOnly] private SettingsData _settingsData;
+        [SerializeField, AssetsOnly] private LanguageSettings _languageSettings;
         [SerializeField, AssetsOnly] private CosmeticCatalog _cosmeticCatalog;
         [SerializeField, AssetsOnly] private PointRewards _pointRewards;
         public void InstallBindings(ContainerBuilder builder)
@@ -84,6 +86,10 @@ namespace Project.Assets._Project._Scripts.DI
             var voiceChatType = isSteamMode ? typeof(SteamVoiceChat) : typeof(DisabledVoiceChat);
             builder.RegisterType(voiceChatType, new Type[] { typeof(IVoiceChat) }, Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Lazy);
             builder.RegisterType(typeof(VoiceMuteList), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
+            var platformLanguageSourceType = isSteamMode ? typeof(SteamPlatformLanguageSource) : typeof(NoPlatformLanguageSource);
+            builder.RegisterType(platformLanguageSourceType, new Type[] { typeof(IPlatformLanguageSource) }, Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Lazy);
+            // Eager so the saved language is chosen while the main menu loads
+            builder.RegisterType(typeof(LanguageService), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
             builder.RegisterType(typeof(ActiveLobbyConfig), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
             // Eager so it listens for disconnects from the first session on
             builder.RegisterType(typeof(SessionEndHandler), Reflex.Enums.Lifetime.Singleton, Reflex.Enums.Resolution.Eager);
@@ -124,6 +130,7 @@ namespace Project.Assets._Project._Scripts.DI
             builder.RegisterValue(_stationSettings);
             builder.RegisterValue(_ghostSettings);
             builder.RegisterValue(_settingsData);
+            builder.RegisterValue(_languageSettings);
             builder.RegisterValue(_cosmeticCatalog);
             builder.RegisterValue(_pointRewards);
         }

@@ -36,6 +36,9 @@ namespace Project.Assets._Project._Scripts.UI.Shared
             SetIndexWithoutNotify(_index);
         }
 
+        // for a label that changes after Setup, such as a translated one
+        public void SetLabel(string label) => _label.text = label;
+
         public void SetIndexWithoutNotify(int index)
         {
             _index = _options.Count == 0 ? 0 : Mathf.Clamp(index, 0, _options.Count - 1);

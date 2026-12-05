@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ece2f813bfc41784c9a918f6919ed6ef, type: 3}
+  m_Name: LanguageSettings
+  m_EditorClassIdentifier: Project.Core::Project.Assets._Project._Scripts.Languages.LanguageSettings
+  <FallbackLocaleCode>k__BackingField: en
+  <PlatformLanguages>k__BackingField:
+  - <PlatformCode>k__BackingField: english
+    <LocaleCode>k__BackingField: en
+  - <PlatformCode>k__BackingField: schinese
+    <LocaleCode>k__BackingField: zh-Hans
+  - <PlatformCode>k__BackingField: russian
+    <LocaleCode>k__BackingField: ru
+  - <PlatformCode>k__BackingField: spanish
+    <LocaleCode>k__BackingField: es
+  - <PlatformCode>k__BackingField: brazilian
+    <LocaleCode>k__BackingField: pt-BR
+  - <PlatformCode>k__BackingField: german
+    <LocaleCode>k__BackingField: de
+  - <PlatformCode>k__BackingField: french
+    <LocaleCode>k__BackingField: fr
+  - <PlatformCode>k__BackingField: japanese
+    <LocaleCode>k__BackingField: ja
+  - <PlatformCode>k__BackingField: koreana
+    <LocaleCode>k__BackingField: ko
+  - <PlatformCode>k__BackingField: polish
+    <LocaleCode>k__BackingField: pl
+  - <PlatformCode>k__BackingField: turkish
+    <LocaleCode>k__BackingField: tr
+  <PseudoLocaleCode>k__BackingField: en-XA
+  <IsPseudoLocaleInReleaseBuilds>k__BackingField: 0

@@ -1,16 +1,23 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
-    // Game tab: mouse and gamepad look sensitivity per axis, invert Y and the crosshair
+    // Game tab: language, mouse and gamepad look sensitivity per axis, invert Y and the crosshair
     public class GameSettingsPage : MonoBehaviour
     {
+        private const int AutomaticLanguageIndex = 0;
+
         [Inject] private readonly GameSettingsService _settings;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private Transform _container;
+        [SerializeField] private ChoiceRow _choiceRowPrefab;
         [SerializeField] private SliderRow _sliderRowPrefab;
         [SerializeField] private ToggleRow _toggleRowPrefab;
         [SerializeField] private string _mouseXLabel = "Mouse sensitivity X";
@@ -20,7 +27,14 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private string _invertYLabel = "Invert look Y";
         [SerializeField] private string _crosshairLabel = "Show crosshair";
         [SerializeField] private string _sensitivityFormat = "{0:0.00}x";
+        [SerializeField] private LocalizedString _languageLabel = new("UI_Menus", "Settings.Language");
+        // the first language option: Steam's game language, then the system language
+        [SerializeField] private LocalizedString _automaticLanguageText = new("UI_Menus", "Settings.Language.Automatic");
 
+        private readonly List<string> _languageOptions = new();
+        private ChoiceRow _languageRow;
+        private string _languageLabelText = string.Empty;
+        private string _automaticLanguageOption = string.Empty;
         private SliderRow _mouseXRow;
         private SliderRow _mouseYRow;
         private SliderRow _gamepadXRow;
@@ -33,12 +47,21 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             if (!_isBuilt) Build();
             _settings.OnChanged += HandleSettingsChanged;
+            _languageService.OnReady += HandleLanguagesReady;
+            // both fire once at once with the current text, then again on every language change
+            _languageLabel.StringChanged += HandleLanguageLabelChanged;
+            _automaticLanguageText.StringChanged += HandleAutomaticLanguageTextChanged;
+            // the locales may have loaded while the page was hidden
+            RefreshLanguageOptions();
             Refresh();
         }
 
         private void Build()
         {
             _isBuilt = true;
+            _languageRow = Instantiate(_choiceRowPrefab, _container);
+            _languageRow.OnIndexChanged += HandleLanguageIndexChanged;
+
             _mouseXRow = CreateSensitivityRow(_mouseXLabel, (values, sensitivity) => values.MouseSensitivityX = sensitivity);
             _mouseYRow = CreateSensitivityRow(_mouseYLabel, (values, sensitivity) => values.MouseSensitivityY = sensitivity);
             _gamepadXRow = CreateSensitivityRow(_gamepadXLabel, (values, sensitivity) => values.GamepadSensitivityX = sensitivity);
@@ -65,6 +88,62 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             return row;
         }
 
+        private void RefreshLanguageOptions()
+        {
+            _languageOptions.Clear();
+            _languageOptions.Add(_automaticLanguageOption);
+            foreach (var locale in _languageService.Locales) _languageOptions.Add(_languageService.GetDisplayName(locale));
+
+            _languageRow.Setup(_languageLabelText, _languageOptions);
+            RefreshLanguageIndex();
+        }
+
+        private void RefreshLanguageIndex()
+        {
+            _languageRow.SetIndexWithoutNotify(FindSavedLanguageIndex());
+        }
+
+        // the automatic option when nothing is saved or the saved locale is gone
+        private int FindSavedLanguageIndex()
+        {
+            string savedCode = _languageService.SavedCode;
+            if (string.IsNullOrEmpty(savedCode)) return AutomaticLanguageIndex;
+
+            var locales = _languageService.Locales;
+            for (int i = 0; i < locales.Count; i++)
+            {
+                if (_languageService.GetCode(locales[i]) == savedCode) return i + 1;
+            }
+
+            return AutomaticLanguageIndex;
+        }
+
+        private void HandleLanguageIndexChanged(int index)
+        {
+            var locales = _languageService.Locales;
+            if (index == AutomaticLanguageIndex || index > locales.Count)
+            {
+                _languageService.Select(string.Empty);
+                return;
+            }
+
+            _languageService.Select(_languageService.GetCode(locales[index - 1]));
+        }
+
+        private void HandleLanguagesReady() => RefreshLanguageOptions();
+
+        private void HandleLanguageLabelChanged(string text)
+        {
+            _languageLabelText = text;
+            _languageRow.SetLabel(text);
+        }
+
+        private void HandleAutomaticLanguageTextChanged(string text)
+        {
+            _automaticLanguageOption = text;
+            RefreshLanguageOptions();
+        }
+
         private void HandleSettingsChanged(SettingsCategory category)
         {
             if (category == SettingsCategory.Game) Refresh();
@@ -73,6 +152,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void Refresh()
         {
             var values = _settings.Values;
+            RefreshLanguageIndex();
             _mouseXRow.SetValueWithoutNotify(values.MouseSensitivityX);
             _mouseYRow.SetValueWithoutNotify(values.MouseSensitivityY);
             _gamepadXRow.SetValueWithoutNotify(values.GamepadSensitivityX);
@@ -81,6 +161,12 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _crosshairRow.SetIsOnWithoutNotify(values.IsCrosshairShown);
         }
 
-        private void OnDisable() => _settings.OnChanged -= HandleSettingsChanged;
+        private void OnDisable()
+        {
+            _settings.OnChanged -= HandleSettingsChanged;
+            _languageService.OnReady -= HandleLanguagesReady;
+            _languageLabel.StringChanged -= HandleLanguageLabelChanged;
+            _automaticLanguageText.StringChanged -= HandleAutomaticLanguageTextChanged;
+        }
     }
 }

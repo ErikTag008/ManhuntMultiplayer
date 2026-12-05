@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45c5a772734ff534ead78dbde7f49b97, type: 3}
+  m_Name: Pseudo-Locale (en)
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Pseudo.PseudoLocale
+  m_Identifier:
+    m_Code: en
+  m_Metadata:
+    m_Items: []
+  m_LocaleName: Pseudo (layout test)
+  m_CustomFormatCultureCode: 
+  m_UseCustomFormatter: 0
+  m_SortOrder: 10000
+  m_Methods:
+  - rid: 7685182890150985848
+  - rid: 7685182890150985849
+  - rid: 7685182890150985850
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182890150985848
+      type: {class: PreserveTags, ns: UnityEngine.Localization.Pseudo, asm: Unity.Localization}
+      data:
+        m_Opening: 60
+        m_Closing: 62
+    - rid: 7685182890150985849
+      type: {class: Expander, ns: UnityEngine.Localization.Pseudo, asm: Unity.Localization}
+      data:
+        m_ExpansionRules:
+        - m_MinCharacters: 0
+          m_MaxCharacters: 10
+          m_ExpansionAmount: 2
+        - m_MinCharacters: 10
+          m_MaxCharacters: 20
+          m_ExpansionAmount: 1
+        - m_MinCharacters: 20
+          m_MaxCharacters: 30
+          m_ExpansionAmount: 0.8
+        - m_MinCharacters: 30
+          m_MaxCharacters: 50
+          m_ExpansionAmount: 0.6
+        - m_MinCharacters: 50
+          m_MaxCharacters: 70
+          m_ExpansionAmount: 0.7
+        - m_MinCharacters: 70
+          m_MaxCharacters: 2147483647
+          m_ExpansionAmount: 0.3
+        m_Location: 1
+        m_MinimumStringLength: 1
+        m_PaddingCharacters: 6100620063006400650066006700680069006a006b006c006d006e006f0070007100720073007400750076007700780079007a00t
+    - rid: 7685182890150985850
+      type: {class: Encapsulator, ns: UnityEngine.Localization.Pseudo, asm: Unity.Localization}
+      data:
+        m_Start: '['
+        m_End: ']'

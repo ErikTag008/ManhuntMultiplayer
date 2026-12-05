@@ -8108,6 +8108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.GameSettingsPage
   _container: {fileID: 3326756010932414047}
+  _choiceRowPrefab: {fileID: 4065713369781925691, guid: 1fa8977c2e7554c428eb4d8515634fa8, type: 3}
   _sliderRowPrefab: {fileID: 4641837160650702550, guid: 8366054810e58ab4487c9fa37a926d54, type: 3}
   _toggleRowPrefab: {fileID: 4025063584880291048, guid: c812a3a14e24e4b42ae8fecaeda84ea0, type: 3}
   _mouseXLabel: Mouse sensitivity X
@@ -8117,6 +8118,27 @@ MonoBehaviour:
   _invertYLabel: Invert look Y
   _crosshairLabel: Show crosshair
   _sensitivityFormat: '{0:0.00}x'
+  _languageLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 2160340992
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _automaticLanguageText:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 2231644160
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8844128526721633042
 GameObject:
   m_ObjectHideFlags: 0

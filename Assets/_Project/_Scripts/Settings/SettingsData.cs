@@ -81,6 +81,7 @@ namespace Project.Assets._Project._Scripts.Settings
             GamepadSensitivityX = DefaultSensitivity,
             GamepadSensitivityY = DefaultSensitivity,
             IsCrosshairShown = DefaultIsCrosshairShown,
+            LanguageCode = string.Empty,
             BindingOverridesJson = string.Empty
         };
 

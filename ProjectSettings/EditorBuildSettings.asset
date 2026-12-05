@@ -24,4 +24,6 @@ EditorBuildSettings:
     com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 47eac50015ca2704ba6ef444db5e667e, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 602cdb028b2312f4e9575809696d2a83, type: 2}
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: f39745d355c1f9945a806a2c7da01485, type: 2}
+    com.unity.addressableassets: {fileID: 11400000, guid: 352ee1939ad27704c81eea6c11fe931d, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: d3930bc35c9b66b4a943a1c944924f31, type: 2}
