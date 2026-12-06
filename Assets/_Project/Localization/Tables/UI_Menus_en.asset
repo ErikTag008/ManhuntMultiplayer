@@ -354,6 +354,235 @@ MonoBehaviour:
     m_Localized: Stay
     m_Metadata:
       m_Items: []
+  - m_Id: 294166823448576
+    m_Localized: Host Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642880
+    m_Localized: Join Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642881
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642882
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642883
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642884
+    m_Localized: Creating lobby...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642885
+    m_Localized: Joining {address}...
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166831837184
+    m_Localized: Host Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837185
+    m_Localized: Create and Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837186
+    m_Localized: Lobby name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837187
+    m_Localized: Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031488
+    m_Localized: Visibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031489
+    m_Localized: Max players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031490
+    m_Localized: Default map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031491
+    m_Localized: Round length
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031492
+    m_Localized: Hide time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031493
+    m_Localized: '{count} players'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031494
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031495
+    m_Localized: Infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031496
+    m_Localized: Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031497
+    m_Localized: Friends only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031498
+    m_Localized: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031499
+    m_Localized: Join Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031500
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031501
+    m_Localized: Refresh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031502
+    m_Localized: Distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031503
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031504
+    m_Localized: Nearby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031505
+    m_Localized: Far
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031506
+    m_Localized: Worldwide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031507
+    m_Localized: Region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031508
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031509
+    m_Localized: Lobby size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031510
+    m_Localized: Sort by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031511
+    m_Localized: Hide full lobbies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031512
+    m_Localized: Hide games in progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031513
+    m_Localized: Any
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031514
+    m_Localized: Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031515
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031516
+    m_Localized: Ping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031517
+    m_Localized: '{count}+ players'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031518
+    m_Localized: Address or code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031519
+    m_Localized: Lobby code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031520
+    m_Localized: '{map} (in progress)'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031521
+    m_Localized: "{ping} ms \xB7 {region}"
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031522
+    m_Localized: Searching for lobbies...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031523
+    m_Localized: No lobbies found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031524
+    m_Localized: '{shown} of {found} lobbies shown'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031525
+    m_Localized: '{name} invited you to play'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 294166836031526
+    m_Localized: Join their lobby?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031527
+    m_Localized: Accepting leaves your current lobby.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031528
+    m_Localized: 'You are the host.
+
+      Accepting ends the match for everyone.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031529
+    m_Localized: Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031530
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031531
+    m_Localized: '{0}: open the menu to answer'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -369,3 +598,10 @@ MonoBehaviour:
         - id: 283188345974803
         - id: 283188345974804
         - id: 283188345974805
+        - id: 294166827642885
+        - id: 294166836031493
+        - id: 294166836031517
+        - id: 294166836031520
+        - id: 294166836031521
+        - id: 294166836031524
+        - id: 294166836031525

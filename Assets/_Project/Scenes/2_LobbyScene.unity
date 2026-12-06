@@ -9045,6 +9045,18 @@ MonoBehaviour:
   _text: {fileID: 1453776990}
   _action: {fileID: -7801919325872487568, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: '{0}: walk around'
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1456883300
 GameObject:
   m_ObjectHideFlags: 0
@@ -9914,6 +9926,18 @@ MonoBehaviour:
   _text: {fileID: 1702094125}
   _action: {fileID: -7658379759906674499, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: '{0}: back'
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
+    m_TableEntryReference:
+      m_KeyId: 289551432298496
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &1702094125
 MonoBehaviour:
   m_ObjectHideFlags: 0

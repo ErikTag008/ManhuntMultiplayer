@@ -6,9 +6,11 @@ using Project.Assets._Project._Scripts.SceneFlow.Maps;
 using Project.Assets._Project._Scripts.UI;
 using Project.Assets._Project._Scripts.UI.HUD;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using System.Threading;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Managers
 {
@@ -28,9 +30,11 @@ namespace Project.Assets._Project._Scripts.Managers
         [Inject] private readonly SessionMapCatalog _mapCatalog;
         [Inject] private readonly IWorkshopMapService _workshopMapService;
         [SerializeField, AssetsOnly] private NetworkObject _gameSystemsPrefab;
-        [SerializeField] private string _hostingStatus = "Creating lobby...";
-        // {0} is the address
-        [SerializeField] private string _joiningStatusFormat = "Joining {0}...";
+        [SerializeField] private LocalizedString _hostingStatus = new("UI_Menus", "MainMenu.Status.Hosting");
+        // smart string, {address} is the lobby code or address
+        [SerializeField] private LocalizedString _joiningStatusFormat = new("UI_Menus", "MainMenu.Status.Joining");
+
+        private readonly Dictionary<string, object> _statusArguments = new();
 
         // an invite accepted while another host or join was running; followed if that attempt fails
         private ulong _queuedLobbyId;
@@ -117,7 +121,7 @@ namespace Project.Assets._Project._Scripts.Managers
         {
             if (_mainMenuState.IsBusy) return;
 
-            BeginAttempt(_hostingStatus);
+            BeginAttempt(_hostingStatus.GetLocalizedString());
             // set before hosting, so GameSystems copies it into LobbyConfigSync when it spawns
             _activeLobbyConfig.Set(config);
             var isHosting = await _connectionService.Host(config, token);
@@ -138,7 +142,8 @@ namespace Project.Assets._Project._Scripts.Managers
             if (_mainMenuState.IsBusy) return;
 
             var address = string.IsNullOrWhiteSpace(target) ? _connectionSettings.Address : target.Trim();
-            BeginAttempt(string.Format(_joiningStatusFormat, address));
+            _statusArguments["address"] = address;
+            BeginAttempt(_joiningStatusFormat.GetLocalizedString(_statusArguments));
             var isJoined = await _connectionService.Join(target, token);
             if (this == null || isJoined) return;
 

@@ -331,6 +331,226 @@ MonoBehaviour:
     m_Key: Confirm.Stay
     m_Metadata:
       m_Items: []
+  - m_Id: 294166823448576
+    m_Key: MainMenu.HostLobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642880
+    m_Key: MainMenu.JoinLobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642881
+    m_Key: MainMenu.Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642882
+    m_Key: MainMenu.Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642883
+    m_Key: MainMenu.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642884
+    m_Key: MainMenu.Status.Hosting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166827642885
+    m_Key: MainMenu.Status.Joining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837184
+    m_Key: HostLobby.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837185
+    m_Key: HostLobby.Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837186
+    m_Key: HostLobby.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166831837187
+    m_Key: HostLobby.Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031488
+    m_Key: HostLobby.Visibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031489
+    m_Key: HostLobby.MaxPlayers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031490
+    m_Key: HostLobby.DefaultMap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031491
+    m_Key: HostLobby.RoundLength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031492
+    m_Key: HostLobby.HideTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031493
+    m_Key: HostLobby.MaxPlayersFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031494
+    m_Key: Lobby.Mode.Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031495
+    m_Key: Lobby.Mode.Infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031496
+    m_Key: Lobby.Visibility.Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031497
+    m_Key: Lobby.Visibility.FriendsOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031498
+    m_Key: Lobby.Visibility.Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031499
+    m_Key: JoinLobby.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031500
+    m_Key: JoinLobby.Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031501
+    m_Key: JoinLobby.Refresh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031502
+    m_Key: JoinLobby.Distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031503
+    m_Key: JoinLobby.Distance.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031504
+    m_Key: JoinLobby.Distance.Nearby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031505
+    m_Key: JoinLobby.Distance.Far
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031506
+    m_Key: JoinLobby.Distance.Worldwide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031507
+    m_Key: JoinLobby.Region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031508
+    m_Key: JoinLobby.Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031509
+    m_Key: JoinLobby.LobbySize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031510
+    m_Key: JoinLobby.SortBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031511
+    m_Key: JoinLobby.HideFull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031512
+    m_Key: JoinLobby.HideInProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031513
+    m_Key: JoinLobby.Any
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031514
+    m_Key: JoinLobby.Sort.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031515
+    m_Key: JoinLobby.Sort.Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031516
+    m_Key: JoinLobby.Sort.Ping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031517
+    m_Key: JoinLobby.MinLobbySizeFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031518
+    m_Key: JoinLobby.Address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031519
+    m_Key: JoinLobby.LobbyCodeHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031520
+    m_Key: JoinLobby.InProgressMapFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031521
+    m_Key: JoinLobby.PingFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031522
+    m_Key: JoinLobby.Searching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031523
+    m_Key: JoinLobby.NoLobbies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031524
+    m_Key: JoinLobby.LobbyCountFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031525
+    m_Key: Invite.TitleFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031526
+    m_Key: Invite.MenuNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031527
+    m_Key: Invite.LeaveNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031528
+    m_Key: Invite.HostLeaveNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031529
+    m_Key: Invite.Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031530
+    m_Key: Invite.Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294166836031531
+    m_Key: Invite.OpenMenuHint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

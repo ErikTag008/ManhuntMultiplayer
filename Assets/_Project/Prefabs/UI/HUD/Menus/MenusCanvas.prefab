@@ -3484,6 +3484,7 @@ GameObject:
   - component: {fileID: 1804920338650186890}
   - component: {fileID: 5795999181407665982}
   - component: {fileID: 9069797989524849938}
+  - component: {fileID: 5116490856516594716}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -3610,6 +3611,46 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5116490856516594716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3979727898654040295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031529
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9069797989524849938}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4012093380395014185
 GameObject:
   m_ObjectHideFlags: 0
@@ -4552,9 +4593,9 @@ MonoBehaviour:
   _format: '{0}: open the menu to answer'
   _localizedFormat:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 294166836031531
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5122,6 +5163,7 @@ GameObject:
   - component: {fileID: 4371241072039086809}
   - component: {fileID: 246283377658585709}
   - component: {fileID: 2707755313989274997}
+  - component: {fileID: 5845586467532298824}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -5248,6 +5290,46 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5845586467532298824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959363726988798372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031530
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2707755313989274997}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5215314461424704910
 GameObject:
   m_ObjectHideFlags: 0
@@ -6639,13 +6721,46 @@ MonoBehaviour:
   _acceptButton: {fileID: 4261249412790260214}
   _declineButton: {fileID: 5650655539261402730}
   _openMenuHint: {fileID: 4367490600542379952}
-  _titleFormat: '{0} invited you to play'
-  _menuNote: Join their lobby?
-  _leaveNote: Accepting leaves your current lobby.
-  _hostLeaveNote: 'You are the host.
-
-    Accepting ends the match for everyone.'
+  _titleFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031525
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _menuNote:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031526
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _leaveNote:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031527
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _hostLeaveNote:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 294166836031528
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _expireAfterInSeconds: 45
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6610157977363577186
 GameObject:
   m_ObjectHideFlags: 0

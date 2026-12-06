@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
@@ -7,6 +8,7 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -19,6 +21,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly IMapCatalog _mapCatalog;
         [Inject] private readonly LobbyConfigData _lobbyConfigData;
         [Inject] private readonly ConnectionSettings _connectionSettings;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private Transform _filterContainer;
         [SerializeField] private Transform _listContainer;
@@ -32,38 +35,46 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private TMP_Text _listStatusText;
         [SerializeField, Min(0.5f)] private float _autoRefreshIntervalInSeconds = 5f;
         [SerializeField, Min(1)] private int _addressCharacterLimit = 64;
-        [SerializeField] private string _distanceLabel = "Distance";
+        [SerializeField] private LocalizedString _distanceLabel = new("UI_Menus", "JoinLobby.Distance");
         // in LobbySearchDistance order
-        [SerializeField] private string[] _distanceOptionLabels = { "Close", "Nearby", "Far", "Worldwide" };
+        [SerializeField] private LocalizedString[] _distanceOptionLabels =
+        {
+            new("UI_Menus", "JoinLobby.Distance.Close"),
+            new("UI_Menus", "JoinLobby.Distance.Nearby"),
+            new("UI_Menus", "JoinLobby.Distance.Far"),
+            new("UI_Menus", "JoinLobby.Distance.Worldwide")
+        };
         [SerializeField] private LobbySearchDistance _defaultDistance = LobbySearchDistance.Default;
-        [SerializeField] private string _regionLabel = "Region";
-        [SerializeField] private string _mapLabel = "Map";
-        [SerializeField] private string _minLobbySizeLabel = "Lobby size";
-        [SerializeField] private string _visibilityLabel = "Visibility";
-        [SerializeField] private string _sortLabel = "Sort by";
-        [SerializeField] private string _hideFullLabel = "Hide full lobbies";
-        [SerializeField] private string _hideInProgressLabel = "Hide games in progress";
-        [SerializeField] private string _anyLabel = "Any";
-        [SerializeField] private string _publicLabel = "Public";
-        [SerializeField] private string _friendsOnlyLabel = "Friends only";
-        [SerializeField] private string _sortByNameLabel = "Name";
-        [SerializeField] private string _sortByPlayersLabel = "Players";
-        [SerializeField] private string _sortByPingLabel = "Ping";
-        // {0} is the max players
-        [SerializeField] private string _minLobbySizeFormat = "{0}+ players";
-        [SerializeField] private string _addressLabel = "Address or code";
+        [SerializeField] private LocalizedString _regionLabel = new("UI_Menus", "JoinLobby.Region");
+        [SerializeField] private LocalizedString _mapLabel = new("UI_Menus", "JoinLobby.Map");
+        [SerializeField] private LocalizedString _minLobbySizeLabel = new("UI_Menus", "JoinLobby.LobbySize");
+        [SerializeField] private LocalizedString _visibilityLabel = new("UI_Menus", "HostLobby.Visibility");
+        [SerializeField] private LocalizedString _sortLabel = new("UI_Menus", "JoinLobby.SortBy");
+        [SerializeField] private LocalizedString _hideFullLabel = new("UI_Menus", "JoinLobby.HideFull");
+        [SerializeField] private LocalizedString _hideInProgressLabel = new("UI_Menus", "JoinLobby.HideInProgress");
+        [SerializeField] private LocalizedString _anyLabel = new("UI_Menus", "JoinLobby.Any");
+        [SerializeField] private LocalizedString _publicLabel = new("UI_Menus", "Lobby.Visibility.Public");
+        [SerializeField] private LocalizedString _friendsOnlyLabel = new("UI_Menus", "Lobby.Visibility.FriendsOnly");
+        [SerializeField] private LocalizedString _sortByNameLabel = new("UI_Menus", "JoinLobby.Sort.Name");
+        [SerializeField] private LocalizedString _sortByPlayersLabel = new("UI_Menus", "JoinLobby.Sort.Players");
+        [SerializeField] private LocalizedString _sortByPingLabel = new("UI_Menus", "JoinLobby.Sort.Ping");
+        // smart string, {count} is the max players
+        [SerializeField] private LocalizedString _minLobbySizeFormat = new("UI_Menus", "JoinLobby.MinLobbySizeFormat");
+        [SerializeField] private LocalizedString _addressLabel = new("UI_Menus", "JoinLobby.Address");
+        // the join field's hint in Steam mode; Local mode shows the default address instead
+        [SerializeField] private LocalizedString _lobbyCodeHint = new("UI_Menus", "JoinLobby.LobbyCodeHint");
         // {0} players, {1} max players
         [SerializeField] private string _playersFormat = "{0}/{1}";
-        // {0} is the map name
-        [SerializeField] private string _inProgressMapFormat = "{0} (in progress)";
-        // {0} ping in ms, {1} region
-        [SerializeField] private string _pingFormat = "{0} ms · {1}";
+        // smart string, {map} is the map name
+        [SerializeField] private LocalizedString _inProgressMapFormat = new("UI_Menus", "JoinLobby.InProgressMapFormat");
+        // smart string, {ping} in ms, {region}
+        [SerializeField] private LocalizedString _pingFormat = new("UI_Menus", "JoinLobby.PingFormat");
         // {0} region, for lobbies without a ping
         [SerializeField] private string _unknownPingFormat = "{0}";
-        [SerializeField] private string _searchingText = "Searching for lobbies...";
-        [SerializeField] private string _noLobbiesText = "No lobbies found";
-        // {0} shown lobbies, {1} found lobbies
-        [SerializeField] private string _lobbyCountFormat = "{0} of {1} lobbies shown";
+        [SerializeField] private LocalizedString _searchingText = new("UI_Menus", "JoinLobby.Searching");
+        [SerializeField] private LocalizedString _noLobbiesText = new("UI_Menus", "JoinLobby.NoLobbies");
+        // smart string, {shown} and {found} lobbies
+        [SerializeField] private LocalizedString _lobbyCountFormat = new("UI_Menus", "JoinLobby.LobbyCountFormat");
 
         private readonly List<LobbyListing> _foundLobbies = new();
         private readonly List<LobbyListing> _shownLobbies = new();
@@ -72,6 +83,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private readonly List<string> _mapOptions = new();
         private readonly List<int> _minLobbySizeOptions = new();
         private readonly List<string> _labelBuffer = new();
+        // one per call site: the row formats run inside ShowLobbies, the status and option formats apart from it
+        private readonly Dictionary<string, object> _rowArguments = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private readonly List<List<Selectable>> _navigationRows = new();
         private ChoiceRow _distanceRow;
         private ChoiceRow _regionRow;
@@ -97,7 +111,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _joinButton.onClick.AddListener(JoinByAddress);
             _refreshButton.onClick.AddListener(StartRefreshing);
             _backButton.onClick.AddListener(Back);
-            _addressRow.Setup(_addressLabel, _connectionSettings.JoinFieldHint, _addressCharacterLimit);
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
+            RefreshAddressLabel();
             HandleScreenChanged(_state.CurrentScreen, _state.CurrentScreen);
         }
 
@@ -127,6 +142,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _panel.Hide();
         }
 
+        // the rows' texts come from RefreshLabels, so they follow the language
         private void Build()
         {
             _isBuilt = true;
@@ -135,64 +151,105 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _distance = _defaultDistance;
             if (_lobbyDirectory.HasSearchDistance)
             {
-                _distanceRow = CreateChoiceRow(_distanceLabel, _distanceOptionLabels);
-                _distanceRow.SetIndexWithoutNotify((int)_defaultDistance);
+                _distanceRow = Instantiate(_choiceRowPrefab, _filterContainer);
                 _distanceRow.OnIndexChanged += ChangeDistance;
             }
 
             _regionOptions.Clear();
             _regionOptions.Add(null);
-            _regionRow = CreateChoiceRow(_regionLabel, BuildRegionLabels());
+            _regionRow = Instantiate(_choiceRowPrefab, _filterContainer);
             _regionRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.Region = _regionOptions[index]);
 
             _mapOptions.Clear();
             _mapOptions.Add(null);
             for (int i = 0; i < _mapCatalog.MapCount; i++) _mapOptions.Add(_mapCatalog.GetMapDisplayName(i));
-            _labelBuffer.Clear();
-            foreach (var mapName in _mapOptions) _labelBuffer.Add(mapName ?? _anyLabel);
-            _mapRow = CreateChoiceRow(_mapLabel, _labelBuffer);
+            _mapRow = Instantiate(_choiceRowPrefab, _filterContainer);
             _mapRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.MapName = _mapOptions[index]);
 
             _lobbyConfigData.GetMaxPlayerOptions(_minLobbySizeOptions);
             _minLobbySizeOptions.Insert(0, 0);
-            _labelBuffer.Clear();
-            foreach (var size in _minLobbySizeOptions) _labelBuffer.Add(size > 0 ? string.Format(_minLobbySizeFormat, size) : _anyLabel);
-            _minLobbySizeRow = CreateChoiceRow(_minLobbySizeLabel, _labelBuffer);
+            _minLobbySizeRow = Instantiate(_choiceRowPrefab, _filterContainer);
             _minLobbySizeRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.MinLobbySize = _minLobbySizeOptions[index]);
+
+            _visibilityRow = Instantiate(_choiceRowPrefab, _filterContainer);
+            _visibilityRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.Visibility = (LobbyVisibilityFilter)index);
+
+            _sortRow = Instantiate(_choiceRowPrefab, _filterContainer);
+            _sortRow.OnIndexChanged += ChangeSortOrder;
+
+            _hideFullRow = CreateToggleRow();
+            _hideFullRow.OnToggled += isOn => ChangeFilter((ref LobbyListFilter filter) => filter.IsHidingFull = isOn);
+            _hideInProgressRow = CreateToggleRow();
+            _hideInProgressRow.OnToggled += isOn => ChangeFilter((ref LobbyListFilter filter) => filter.IsHidingInProgress = isOn);
+
+            RefreshLabels();
+            _distanceRow?.SetIndexWithoutNotify((int)_defaultDistance);
+        }
+
+        // ChoiceRow.Setup keeps the picked index, so a language change leaves every filter as it was
+        private void RefreshLabels()
+        {
+            if (_distanceRow != null)
+            {
+                _labelBuffer.Clear();
+                foreach (var label in _distanceOptionLabels) _labelBuffer.Add(label.GetLocalizedString());
+                _distanceRow.Setup(_distanceLabel.GetLocalizedString(), _labelBuffer);
+            }
+
+            _regionRow.Setup(_regionLabel.GetLocalizedString(), BuildRegionLabels());
+
+            var anyLabel = _anyLabel.GetLocalizedString();
+            _labelBuffer.Clear();
+            foreach (var mapName in _mapOptions) _labelBuffer.Add(mapName ?? anyLabel);
+            _mapRow.Setup(_mapLabel.GetLocalizedString(), _labelBuffer);
+
+            _labelBuffer.Clear();
+            foreach (var size in _minLobbySizeOptions) _labelBuffer.Add(size > 0 ? FormatMinLobbySize(size) : anyLabel);
+            _minLobbySizeRow.Setup(_minLobbySizeLabel.GetLocalizedString(), _labelBuffer);
 
             // in LobbyVisibilityFilter order
             _labelBuffer.Clear();
-            _labelBuffer.Add(_anyLabel);
-            _labelBuffer.Add(_publicLabel);
-            _labelBuffer.Add(_friendsOnlyLabel);
-            _visibilityRow = CreateChoiceRow(_visibilityLabel, _labelBuffer);
-            _visibilityRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.Visibility = (LobbyVisibilityFilter)index);
+            _labelBuffer.Add(anyLabel);
+            _labelBuffer.Add(_publicLabel.GetLocalizedString());
+            _labelBuffer.Add(_friendsOnlyLabel.GetLocalizedString());
+            _visibilityRow.Setup(_visibilityLabel.GetLocalizedString(), _labelBuffer);
 
             // in LobbySortOrder order
             _labelBuffer.Clear();
-            _labelBuffer.Add(_sortByNameLabel);
-            _labelBuffer.Add(_sortByPlayersLabel);
-            _labelBuffer.Add(_sortByPingLabel);
-            _sortRow = CreateChoiceRow(_sortLabel, _labelBuffer);
-            _sortRow.OnIndexChanged += ChangeSortOrder;
+            _labelBuffer.Add(_sortByNameLabel.GetLocalizedString());
+            _labelBuffer.Add(_sortByPlayersLabel.GetLocalizedString());
+            _labelBuffer.Add(_sortByPingLabel.GetLocalizedString());
+            _sortRow.Setup(_sortLabel.GetLocalizedString(), _labelBuffer);
 
-            _hideFullRow = CreateToggleRow(_hideFullLabel);
-            _hideFullRow.OnToggled += isOn => ChangeFilter((ref LobbyListFilter filter) => filter.IsHidingFull = isOn);
-            _hideInProgressRow = CreateToggleRow(_hideInProgressLabel);
-            _hideInProgressRow.OnToggled += isOn => ChangeFilter((ref LobbyListFilter filter) => filter.IsHidingInProgress = isOn);
+            _hideFullRow.Setup(_hideFullLabel.GetLocalizedString());
+            _hideInProgressRow.Setup(_hideInProgressLabel.GetLocalizedString());
         }
 
-        private ChoiceRow CreateChoiceRow(string label, IReadOnlyList<string> options)
+        private string FormatMinLobbySize(int size)
         {
-            var row = Instantiate(_choiceRowPrefab, _filterContainer);
-            row.Setup(label, options);
-            return row;
+            _textArguments.Clear();
+            _textArguments["count"] = size;
+            return _minLobbySizeFormat.GetLocalizedString(_textArguments);
         }
 
-        private ToggleRow CreateToggleRow(string label)
+        private void RefreshAddressLabel()
+        {
+            var hint = _connectionSettings.ResolvedMode == ConnectionMode.Steam ? _lobbyCodeHint.GetLocalizedString() : _connectionSettings.Address;
+            _addressRow.Setup(_addressLabel.GetLocalizedString(), hint, _addressCharacterLimit);
+        }
+
+        private void HandleLanguageChanged()
+        {
+            RefreshAddressLabel();
+            if (!_isBuilt) return;
+
+            RefreshLabels();
+            ShowLobbies();
+        }
+
+        private ToggleRow CreateToggleRow()
         {
             var row = Instantiate(_toggleRowPrefab, _filterContainer);
-            row.Setup(label);
             row.SetIsOnWithoutNotify(false);
             return row;
         }
@@ -256,14 +313,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             }
             if (selectedRegion != null && !_regionOptions.Contains(selectedRegion)) _regionOptions.Add(selectedRegion);
 
-            _regionRow.Setup(_regionLabel, BuildRegionLabels());
+            _regionRow.Setup(_regionLabel.GetLocalizedString(), BuildRegionLabels());
             _regionRow.SetIndexWithoutNotify(_regionOptions.IndexOf(selectedRegion));
         }
 
         private List<string> BuildRegionLabels()
         {
+            var anyLabel = _anyLabel.GetLocalizedString();
             _labelBuffer.Clear();
-            foreach (var region in _regionOptions) _labelBuffer.Add(region ?? _anyLabel);
+            foreach (var region in _regionOptions) _labelBuffer.Add(region ?? anyLabel);
             return _labelBuffer;
         }
 
@@ -315,18 +373,37 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // full lobbies stay visible but can't be picked (the host would turn the player away); joining one in progress watches its round
         private void ShowLobby(LobbyListRow row, int index, LobbyListing lobby)
         {
-            var mapName = lobby.IsInProgress ? string.Format(_inProgressMapFormat, lobby.MapName) : lobby.MapName;
-            var ping = lobby.HasPing ? string.Format(_pingFormat, lobby.PingInMilliseconds, lobby.Region) : string.Format(_unknownPingFormat, lobby.Region);
+            var mapName = lobby.IsInProgress ? FormatInProgressMap(lobby.MapName) : lobby.MapName;
+            var ping = lobby.HasPing ? FormatPing(lobby.PingInMilliseconds, lobby.Region) : string.Format(_unknownPingFormat, lobby.Region);
             row.gameObject.SetActive(true);
             row.Setup(index, lobby.Name, lobby.HostName, mapName, string.Format(_playersFormat, lobby.PlayerCount, lobby.MaxPlayers), ping);
             row.ToggleInteractable(!lobby.IsFull);
         }
 
+        private string FormatInProgressMap(string mapName)
+        {
+            _rowArguments.Clear();
+            _rowArguments["map"] = mapName;
+            return _inProgressMapFormat.GetLocalizedString(_rowArguments);
+        }
+
+        private string FormatPing(int pingInMilliseconds, string region)
+        {
+            _rowArguments.Clear();
+            _rowArguments["ping"] = pingInMilliseconds;
+            _rowArguments["region"] = region;
+            return _pingFormat.GetLocalizedString(_rowArguments);
+        }
+
         private string GetListStatus()
         {
-            if (!_hasFetched) return _searchingText;
-            if (_shownLobbies.Count == 0) return _noLobbiesText;
-            return string.Format(_lobbyCountFormat, _shownLobbies.Count, _foundLobbies.Count);
+            if (!_hasFetched) return _searchingText.GetLocalizedString();
+            if (_shownLobbies.Count == 0) return _noLobbiesText.GetLocalizedString();
+
+            _textArguments.Clear();
+            _textArguments["shown"] = _shownLobbies.Count;
+            _textArguments["found"] = _foundLobbies.Count;
+            return _lobbyCountFormat.GetLocalizedString(_textArguments);
         }
 
         // filters, then the lobby list, then the address row, then refresh and back
@@ -358,6 +435,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             StopRefreshing();
             _state.OnScreenChanged -= HandleScreenChanged;
             _state.OnBusyChanged -= HandleBusyChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             _joinButton.onClick.RemoveListener(JoinByAddress);
             _refreshButton.onClick.RemoveListener(StartRefreshing);
             _backButton.onClick.RemoveListener(Back);
