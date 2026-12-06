@@ -72,6 +72,197 @@ MonoBehaviour:
     m_Localized: Mic on
     m_Metadata:
       m_Items: []
+  - m_Id: 4764415045632
+    m_Localized: "Catchers {catchers}  \xB7  Up {up}  \xB7  Knocked {knocked}  \xB7  Out {out}"
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764532486144
+    m_Localized: '{seconds} paused'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764532486145
+    m_Localized: 'You''re a Runner: hide'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764532486146
+    m_Localized: 'You''re the Catcher: wait for the door'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764532486147
+    m_Localized: The hunt begins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764532486148
+    m_Localized: 'Round in progress: you''re watching until the next one'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680448
+    m_Localized: 'You''re the last runner: catchers see you every {seconds:0} s'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680449
+    m_Localized: 'One runner left: you see them every {seconds:0} s'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680450
+    m_Localized: Catchers can see you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680451
+    m_Localized: Hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680452
+    m_Localized: Hunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680453
+    m_Localized: Hold {0} to revive {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680454
+    m_Localized: '{name} was knocked'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680455
+    m_Localized: Stations {completed}/{total}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680456
+    m_Localized: Station done  -{seconds}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680457
+    m_Localized: Station done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680458
+    m_Localized: Hold {0} to activate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680459
+    m_Localized: "{0} swing  \xB7  Hold {0} to lunge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680460
+    m_Localized: Press {0} to ping a catcher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680461
+    m_Localized: '{0} spectate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680462
+    m_Localized: '{0} fly'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680463
+    m_Localized: '{name}: {description}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680464
+    m_Localized: Crawl to cover, a teammate can revive you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680465
+    m_Localized: '{previous} / {next} switch player'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680466
+    m_Localized: Hold {0} emote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680467
+    m_Localized: '{name}
+
+      <size=70%>Release to play</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680468
+    m_Localized: '<size=70%>Aim at an emote
+
+      Release to cancel</size>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680469
+    m_Localized: Back to lobby in {seconds}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182890150985859
+  - m_Id: 4764536680470
+    m_Localized: '{0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680471
+    m_Localized: Catcher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680472
+    m_Localized: Runner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680473
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680474
+    m_Localized: '-'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680475
+    m_Localized: Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680476
+    m_Localized: Knocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680477
+    m_Localized: Out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680478
+    m_Localized: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680479
+    m_Localized: Spectating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680480
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680481
+    m_Localized: Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680482
+    m_Localized: Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680483
+    m_Localized: State
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680484
+    m_Localized: Catches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764536680485
+    m_Localized: Rescues
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -85,3 +276,14 @@ MonoBehaviour:
         - id: 956575750
         - id: 956575751
         - id: 956575753
+        - id: 4764415045632
+        - id: 4764532486144
+        - id: 4764536680448
+        - id: 4764536680449
+        - id: 4764536680454
+        - id: 4764536680455
+        - id: 4764536680456
+        - id: 4764536680463
+        - id: 4764536680465
+        - id: 4764536680467
+        - id: 4764536680469

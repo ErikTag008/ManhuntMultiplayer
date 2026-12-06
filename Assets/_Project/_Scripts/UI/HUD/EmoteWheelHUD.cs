@@ -1,8 +1,10 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -12,21 +14,24 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     public class EmoteWheelHUD : MonoBehaviour
     {
         [Inject] private readonly EmoteWheelState _state;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private RectTransform _sliceArea;
         [SerializeField] private EmoteWheelSlice _sliceTemplate;
         [SerializeField] private float _radiusInPixels = 170f;
         [SerializeField] private TMP_Text _centreText;
-        // {0} is the aimed emote's name
-        [SerializeField] private string _aimedFormat = "{0}\n<size=70%>Release to play</size>";
-        [SerializeField] private string _cancelLabel = "<size=70%>Aim at an emote\nRelease to cancel</size>";
+        // {name} is the aimed emote's name
+        [SerializeField] private LocalizedString _aimedFormat = new("UI_HUD", "Emote.Aimed");
+        [SerializeField] private LocalizedString _cancelLabel = new("UI_HUD", "Emote.Cancel");
 
         private readonly List<EmoteWheelSlice> _slices = new();
+        private readonly Dictionary<string, object> _textArguments = new();
 
         private void Start()
         {
             _state.OnOpenChanged += HandleOpenChanged;
             _state.OnHighlightChanged += HandleHighlightChanged;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             HandleOpenChanged(_state.IsOpen);
         }
 
@@ -71,13 +76,26 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             var options = _state.Options;
             bool isAimed = index >= 0 && index < options.Count;
-            _centreText.text = isAimed ? string.Format(_aimedFormat, options[index].Label) : _cancelLabel;
+            _centreText.text = isAimed ? FormatAimed(options[index].Label) : _cancelLabel.GetLocalizedString();
+        }
+
+        private string FormatAimed(string emoteName)
+        {
+            _textArguments.Clear();
+            _textArguments["name"] = emoteName;
+            return _aimedFormat.GetLocalizedString(_textArguments);
+        }
+
+        private void HandleLanguageChanged()
+        {
+            if (_state.IsOpen) HandleHighlightChanged(_state.HighlightedIndex);
         }
 
         private void OnDestroy()
         {
             _state.OnOpenChanged -= HandleOpenChanged;
             _state.OnHighlightChanged -= HandleHighlightChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
         }
     }
 }

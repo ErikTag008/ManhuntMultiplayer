@@ -1,8 +1,11 @@
 using DG.Tweening;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -13,23 +16,25 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     public class RoundHUD : MonoBehaviour
     {
         [Inject] private readonly GameHUDState _state;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _bannerPanel;
         [SerializeField] private TMP_Text _bannerText;
-        [SerializeField] private string _runnerHideBannerText = "You're a Runner: hide";
-        [SerializeField] private string _catcherHideBannerText = "You're the Catcher: wait for the door";
-        [SerializeField] private string _huntBannerText = "The hunt begins";
-        [SerializeField] private string _sittingOutBannerText = "Round in progress: you're watching until the next one";
-        // {0} is the seconds between reveals
-        [SerializeField] private string _lastRunnerBannerFormat = "You're the last runner: catchers see you every {0:0} s";
-        [SerializeField] private string _huntingLastRunnerBannerFormat = "One runner left: you see them every {0:0} s";
-        [SerializeField] private string _lastRunnerRevealedBannerText = "Catchers can see you";
+        [SerializeField] private LocalizedString _runnerHideBannerText = new("UI_HUD", "Round.Banner.RunnerHide");
+        [SerializeField] private LocalizedString _catcherHideBannerText = new("UI_HUD", "Round.Banner.CatcherHide");
+        [SerializeField] private LocalizedString _huntBannerText = new("UI_HUD", "Round.Banner.Hunt");
+        [SerializeField] private LocalizedString _sittingOutBannerText = new("UI_HUD", "Round.Banner.SittingOut");
+        // {seconds} is the time between reveals
+        [SerializeField] private LocalizedString _lastRunnerBannerFormat = new("UI_HUD", "Round.Banner.LastRunner");
+        [SerializeField] private LocalizedString _huntingLastRunnerBannerFormat = new("UI_HUD", "Round.Banner.HuntingLastRunner");
+        [SerializeField] private LocalizedString _lastRunnerRevealedBannerText = new("UI_HUD", "Round.Banner.LastRunnerRevealed");
         [SerializeField, Min(0f)] private float _bannerShownDurationInSeconds = 3f;
         [SerializeField] private TMP_Text _phaseLabel;
-        [SerializeField] private string _hidePhaseLabel = "Hide";
-        [SerializeField] private string _huntPhaseLabel = "Hunt";
+        [SerializeField] private LocalizedString _hidePhaseLabel = new("UI_HUD", "Round.Phase.Hide");
+        [SerializeField] private LocalizedString _huntPhaseLabel = new("UI_HUD", "Round.Phase.Hunt");
         [SerializeField] private AudioSource _audioSource;
         [SerializeField] private RoundAnnouncementData _announcementData;
 
+        private readonly Dictionary<string, object> _textArguments = new();
         private RoundPhase _shownPhase;
         private Tween _bannerHideTween;
         private LastRunnerView _shownLastRunnerView;
@@ -39,6 +44,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _state.OnRoundPhaseChanged += HandleRoundPhaseChanged;
             _state.OnLastRunnerChanged += HandleLastRunnerChanged;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             // a phase that started before this scene's UI did still gets its banner
             HandleRoundPhaseChanged();
             HandleLastRunnerChanged();
@@ -83,27 +89,37 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             // the first reveal comes with the endgame's own banner
             if (hasViewChanged)
             {
-                if (view == LastRunnerView.Local) ShowBanner(string.Format(_lastRunnerBannerFormat, _state.LastRunnerRevealIntervalInSeconds));
-                else if (view == LastRunnerView.Hunted) ShowBanner(string.Format(_huntingLastRunnerBannerFormat, _state.LastRunnerRevealIntervalInSeconds));
+                if (view == LastRunnerView.Local) ShowBanner(FormatRevealInterval(_lastRunnerBannerFormat));
+                else if (view == LastRunnerView.Hunted) ShowBanner(FormatRevealInterval(_huntingLastRunnerBannerFormat));
                 return;
             }
 
-            if (hasRevealStarted) ShowBanner(_lastRunnerRevealedBannerText);
+            if (hasRevealStarted) ShowBanner(_lastRunnerRevealedBannerText.GetLocalizedString());
+        }
+
+        private string FormatRevealInterval(LocalizedString format)
+        {
+            _textArguments.Clear();
+            _textArguments["seconds"] = _state.LastRunnerRevealIntervalInSeconds;
+            return format.GetLocalizedString(_textArguments);
         }
 
         private string GetBannerText(RoundPhase phase)
         {
-            if (_state.IsLocalSittingOut) return _sittingOutBannerText;
-            if (phase == RoundPhase.Hunt) return _huntBannerText;
-            return _state.IsLocalCatcher ? _catcherHideBannerText : _runnerHideBannerText;
+            if (_state.IsLocalSittingOut) return _sittingOutBannerText.GetLocalizedString();
+            if (phase == RoundPhase.Hunt) return _huntBannerText.GetLocalizedString();
+            return _state.IsLocalCatcher ? _catcherHideBannerText.GetLocalizedString() : _runnerHideBannerText.GetLocalizedString();
         }
 
         private string GetPhaseLabel(RoundPhase phase) => phase switch
         {
-            RoundPhase.Hide => _hidePhaseLabel,
-            RoundPhase.Hunt => _huntPhaseLabel,
+            RoundPhase.Hide => _hidePhaseLabel.GetLocalizedString(),
+            RoundPhase.Hunt => _huntPhaseLabel.GetLocalizedString(),
             _ => string.Empty
         };
+
+        // the phase label is written again; a banner on screen keeps its language until it hides
+        private void HandleLanguageChanged() => _phaseLabel.text = GetPhaseLabel(_state.RoundPhase);
 
         private void ShowBanner(string text)
         {
@@ -130,6 +146,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _state.OnRoundPhaseChanged -= HandleRoundPhaseChanged;
             _state.OnLastRunnerChanged -= HandleLastRunnerChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             _bannerHideTween?.Kill();
         }
     }

@@ -1,10 +1,13 @@
 using DG.Tweening;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -16,23 +19,25 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly KeybindService _keybinds;
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly ControlSchemeState _controlScheme;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _abilityHintPanel;
         [SerializeField] private TMP_Text _abilityHintText;
-        // {0} is the ability's name, {1} its description
-        [SerializeField] private string _abilityHintFormat = "{0}: {1}";
+        // {name} is the ability's name, {description} what it does
+        [SerializeField] private LocalizedString _abilityHintFormat = new("UI_HUD", "Hints.Ability");
         [SerializeField] private FadePanel _knockedHintPanel;
         [SerializeField] private TMP_Text _knockedHintText;
-        [SerializeField] private string _knockedHint = "Crawl to cover, a teammate can revive you";
+        [SerializeField] private LocalizedString _knockedHint = new("UI_HUD", "Hints.Knocked");
         [SerializeField] private FadePanel _spectateHintPanel;
         [SerializeField] private TMP_Text _spectateHintText;
-        // {0} is the previous key, {1} the next key
-        [SerializeField] private string _spectateHintFormat = "{0} / {1} switch player";
+        // {previous} and {next} are the keys
+        [SerializeField] private LocalizedString _spectateHintFormat = new("UI_HUD", "Hints.Spectate");
         [SerializeField] private InputActionReference _spectatePreviousAction;
         [SerializeField] private InputActionReference _spectateNextAction;
         // holds a KeyHintText, so the key follows the live binding
         [SerializeField] private FadePanel _emoteHintPanel;
         [SerializeField, Min(0f)] private float _emoteHintShownDurationInSeconds = 5f;
 
+        private readonly Dictionary<string, object> _textArguments = new();
         private RoundPhase _shownPhase;
         private Tween _emoteHintHideTween;
         private string _shownAbilityName;
@@ -46,8 +51,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnGhostChanged += HideEmoteHintIfUnavailable;
             _settings.OnChanged += HandleSettingsChanged;
             _controlScheme.OnChanged += HandleControlSchemeChanged;
-            _knockedHintText.text = _knockedHint;
-            RefreshSpectateHintText();
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
+            RefreshStaticHintTexts();
             // values set before this scene's UI started; a hunt already running doesn't replay the emote hint
             _shownPhase = _state.RoundPhase;
             RefreshAbilityHint();
@@ -75,7 +80,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (isShown && _shownAbilityName != _state.AbilityName)
             {
                 _shownAbilityName = _state.AbilityName;
-                _abilityHintText.text = string.Format(_abilityHintFormat, _state.AbilityName, _state.AbilityDescription);
+                _textArguments.Clear();
+                _textArguments["name"] = _state.AbilityName;
+                _textArguments["description"] = _state.AbilityDescription;
+                _abilityHintText.text = _abilityHintFormat.GetLocalizedString(_textArguments);
             }
 
             TogglePanel(_abilityHintPanel, isShown);
@@ -121,8 +129,24 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void RefreshSpectateHintText()
         {
             bool isGamepad = _controlScheme.IsGamepad;
-            _spectateHintText.text = string.Format(_spectateHintFormat,
-                _keybinds.GetDisplayText(_spectatePreviousAction, isGamepad), _keybinds.GetDisplayText(_spectateNextAction, isGamepad));
+            _textArguments.Clear();
+            _textArguments["previous"] = _keybinds.GetDisplayText(_spectatePreviousAction, isGamepad);
+            _textArguments["next"] = _keybinds.GetDisplayText(_spectateNextAction, isGamepad);
+            _spectateHintText.text = _spectateHintFormat.GetLocalizedString(_textArguments);
+        }
+
+        private void RefreshStaticHintTexts()
+        {
+            _knockedHintText.text = _knockedHint.GetLocalizedString();
+            RefreshSpectateHintText();
+        }
+
+        // forgets the shown ability so its hint is written again in the new language
+        private void HandleLanguageChanged()
+        {
+            RefreshStaticHintTexts();
+            _shownAbilityName = null;
+            RefreshAbilityHint();
         }
 
         private void HandleSettingsChanged(SettingsCategory category)
@@ -149,6 +173,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnGhostChanged -= HideEmoteHintIfUnavailable;
             _settings.OnChanged -= HandleSettingsChanged;
             _controlScheme.OnChanged -= HandleControlSchemeChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             _emoteHintHideTween?.Kill();
         }
     }

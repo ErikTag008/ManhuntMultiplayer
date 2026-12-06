@@ -1,6 +1,9 @@
+using Project.Assets._Project._Scripts.Languages;
+using Reflex.Attributes;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -11,6 +14,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     {
         private const int NoDistanceShown = -1;
 
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private RectTransform _area;
         [SerializeField] private RectTransform _markerTemplate;
         // markers at or closer than the near distance show at the near scale, at or past the far distance at the far scale
@@ -18,14 +22,22 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private float _farDistanceInMeters = 60f;
         [SerializeField] private float _nearScale = 1f;
         [SerializeField] private float _farScale = 0.5f;
-        // empty leaves the label to the caller's SetLabel; otherwise the label shows the rounded distance in this format
-        [SerializeField] private string _distanceLabelFormat = "";
+        // empty leaves the label to the caller's SetLabel; otherwise the label shows the rounded distance in this format.
+        // {0} is the distance (not a smart string: labels change often while moving, and string.Format is cheaper)
+        [SerializeField] private LocalizedString _distanceLabelFormat;
 
         private readonly List<RectTransform> _markers = new();
         // null for markers whose template has no text
         private readonly List<TMP_Text> _labels = new();
         // formatting allocates, so a label is only rewritten when its rounded distance changes
         private readonly List<int> _shownDistances = new();
+        // the localized format, read once per language
+        private string _distanceFormat = string.Empty;
+
+        // callers may place markers from their own Start, so the format is read before any Start runs
+        private void Awake() => ReadDistanceFormat();
+
+        private void Start() => _languageService.OnLanguageChanged += HandleLanguageChanged;
 
         public void ShowMarkers(IReadOnlyList<Vector3> markerPoints)
         {
@@ -73,13 +85,34 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void ShowDistance(int index, float distanceInMeters)
         {
-            if (string.IsNullOrEmpty(_distanceLabelFormat) || _labels[index] == null) return;
+            if (string.IsNullOrEmpty(_distanceFormat) || _labels[index] == null) return;
 
             int roundedDistance = Mathf.RoundToInt(distanceInMeters);
             if (_shownDistances[index] == roundedDistance) return;
 
             _shownDistances[index] = roundedDistance;
-            _labels[index].text = string.Format(_distanceLabelFormat, roundedDistance);
+            _labels[index].text = string.Format(_distanceFormat, roundedDistance);
+        }
+
+        // callers only place markers when they move, so the shown labels are rewritten in the new format right away
+        private void HandleLanguageChanged()
+        {
+            if (!ReadDistanceFormat()) return;
+
+            for (int i = 0; i < _shownDistances.Count; i++)
+            {
+                if (_shownDistances[i] == NoDistanceShown || _labels[i] == null) continue;
+
+                _labels[i].text = string.Format(_distanceFormat, _shownDistances[i]);
+            }
+        }
+
+        // false when the layer has no distance format and callers set the labels
+        private bool ReadDistanceFormat()
+        {
+            bool hasFormat = _distanceLabelFormat != null && !_distanceLabelFormat.IsEmpty;
+            _distanceFormat = hasFormat ? _distanceLabelFormat.GetLocalizedString() : string.Empty;
+            return hasFormat;
         }
 
         private void AddMarker()
@@ -89,5 +122,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _labels.Add(marker.GetComponentInChildren<TMP_Text>(true));
             _shownDistances.Add(NoDistanceShown);
         }
+
+        private void OnDestroy() => _languageService.OnLanguageChanged -= HandleLanguageChanged;
     }
 }

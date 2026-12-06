@@ -697,6 +697,7 @@ GameObject:
   - component: {fileID: 7985575297818167049}
   - component: {fileID: 5923867018569959201}
   - component: {fileID: 2819159956002459310}
+  - component: {fileID: 876994239853887721}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -845,6 +846,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &876994239853887721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473344936047599456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680481
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5923867018569959201}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &785763247592108872
 GameObject:
   m_ObjectHideFlags: 0
@@ -1230,13 +1271,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.GameHUD
   _runnerCountsText: {fileID: 7580196034454653200}
-  _runnerCountsFormat: "Up {0}  \xB7  Knocked {1}  \xB7  Out {2}"
-  _catcherCountFormat: Catchers {0}
-  _countsSeparator: "  \xB7  "
+  _countsFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764415045632
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _bleedOutPanel: {fileID: 6186663262219968275}
   _bleedOutMeter: {fileID: 3096438735016429746}
   _bleedOutLabelFormat: '{0:0}'
-  _bleedOutPausedLabelFormat: '{0:0} paused'
+  _bleedOutPausedLabelFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764532486144
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _rescuePanel: {fileID: 1148056074953857980}
   _rescueMeter: {fileID: 6311022080798545772}
   _abilityPanel: {fileID: 6435919284002096442}
@@ -1251,6 +1306,9 @@ MonoBehaviour:
   _goodDropColor: {r: 0.45, g: 0.9, b: 0.45, a: 1}
   _badDropColor: {r: 1, g: 0.4, b: 0.35, a: 1}
   _revealMarkers: {fileID: 1764529479978466863}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1290743969154433534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1306,7 +1364,18 @@ MonoBehaviour:
   _farDistanceInMeters: 60
   _nearScale: 1
   _farScale: 0.5
-  _distanceLabelFormat: '{0} m'
+  _distanceLabelFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680470
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1346730361228121725
 GameObject:
   m_ObjectHideFlags: 0
@@ -1566,7 +1635,18 @@ MonoBehaviour:
   _farDistanceInMeters: 60
   _nearScale: 1
   _farScale: 0.5
-  _distanceLabelFormat: '{0} m'
+  _distanceLabelFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680470
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1837161166912581806
 GameObject:
   m_ObjectHideFlags: 0
@@ -2245,17 +2325,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.ControlHintsHUD
   _abilityHintPanel: {fileID: 8965093306980190208}
   _abilityHintText: {fileID: 5038780475623481998}
-  _abilityHintFormat: '{0}: {1}'
+  _abilityHintFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680463
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _knockedHintPanel: {fileID: 2811787543290503830}
   _knockedHintText: {fileID: 5630547435141169487}
-  _knockedHint: Crawl to cover, a teammate can revive you
+  _knockedHint:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680464
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _spectateHintPanel: {fileID: 8559416614112877354}
   _spectateHintText: {fileID: 6415450350299846174}
-  _spectateHintFormat: '{0} / {1} switch player'
+  _spectateHintFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680465
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _spectatePreviousAction: {fileID: -5114984916630544963, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _spectateNextAction: {fileID: -1781542394307448053, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _emoteHintPanel: {fileID: 5992573146800853534}
   _emoteHintShownDurationInSeconds: 5
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2366800536349451464
 GameObject:
   m_ObjectHideFlags: 0
@@ -2723,9 +2830,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 26
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -2955,13 +3062,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.RescueHUD
   _hintPanel: {fileID: 6282675650484714438}
   _hintText: {fileID: 6015597399431232634}
-  _hintFormat: Hold {0} to revive {1}
+  _hintFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680453
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _markers: {fileID: 7803533095019334046}
   _markerLabelFormat: '{0}'
   _knockedPanel: {fileID: 7532954937759960515}
   _knockedText: {fileID: 6231934768110389909}
-  _knockedFormat: '{0} was knocked'
+  _knockedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680454
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _knockedShownDurationInSeconds: 3
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2695311167857041704
 GameObject:
   m_ObjectHideFlags: 0
@@ -3327,6 +3453,18 @@ MonoBehaviour:
   _text: {fileID: 5256142849135524276}
   _action: {fileID: -5548793354506133487, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: Hold {0} to activate
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680458
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2787296943949410039
 GameObject:
   m_ObjectHideFlags: 0
@@ -3531,19 +3669,94 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.RoundHUD
   _bannerPanel: {fileID: 1698238166170068354}
   _bannerText: {fileID: 7903461922811555345}
-  _runnerHideBannerText: 'You''re a Runner: hide'
-  _catcherHideBannerText: 'You''re the Catcher: wait for the door'
-  _huntBannerText: The hunt begins
-  _sittingOutBannerText: 'Round in progress: you''re watching until the next one'
-  _lastRunnerBannerFormat: 'You''re the last runner: catchers see you every {0:0} s'
-  _huntingLastRunnerBannerFormat: 'One runner left: you see them every {0:0} s'
-  _lastRunnerRevealedBannerText: Catchers can see you
+  _runnerHideBannerText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764532486145
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _catcherHideBannerText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764532486146
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _huntBannerText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764532486147
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sittingOutBannerText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764532486148
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _lastRunnerBannerFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680448
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _huntingLastRunnerBannerFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680449
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _lastRunnerRevealedBannerText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680450
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _bannerShownDurationInSeconds: 3
   _phaseLabel: {fileID: 3890998979525108329}
-  _hidePhaseLabel: Hide
-  _huntPhaseLabel: Hunt
+  _hidePhaseLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680451
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _huntPhaseLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680452
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _audioSource: {fileID: 2498095577924051370}
   _announcementData: {fileID: 11400000, guid: 402827977f6d40f4a909875ae15e9357, type: 2}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2935025006905844007
 GameObject:
   m_ObjectHideFlags: 0
@@ -3636,7 +3849,18 @@ MonoBehaviour:
   _highlightsText: {fileID: 260451782166523516}
   _pointsText: {fileID: 5615605482802347161}
   _backToLobbyText: {fileID: 6626967526506262949}
-  _backToLobbyFormat: Back to lobby in {0}
+  _backToLobbyFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680469
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!222 &4976278329956115919
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4164,6 +4388,7 @@ GameObject:
   - component: {fileID: 8477696425851503954}
   - component: {fileID: 1588085261680765845}
   - component: {fileID: 7240043916856345757}
+  - component: {fileID: 6959924262986127370}
   m_Layer: 0
   m_Name: Catches
   m_TagString: Untagged
@@ -4312,6 +4537,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &6959924262986127370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3501401801895741748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680484
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1588085261680765845}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3530423449152260247
 GameObject:
   m_ObjectHideFlags: 0
@@ -4752,6 +5017,18 @@ MonoBehaviour:
   _text: {fileID: 2197978637158814742}
   _action: {fileID: 1903506563957944628, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: "{0} swing  \xB7  Hold {0} to lunge"
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680459
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3902428040847875554
 GameObject:
   m_ObjectHideFlags: 0
@@ -4787,7 +5064,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -40}
-  m_SizeDelta: {x: 900, y: 60}
+  m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6290597160377899535
 CanvasRenderer:
@@ -4847,9 +5124,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 26
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5080,14 +5357,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.UI::Project.Assets._Project._Scripts.UI.HUD.StationHUD
   _countPanel: {fileID: 7521850820609834466}
   _countText: {fileID: 3172454652594836245}
-  _countFormat: Stations {0}/{1}
+  _countFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680455
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _completedPanel: {fileID: 6158157798626681313}
   _completedText: {fileID: 1627049221698279189}
-  _completedFormat: Station done  -{0}
-  _completedWithoutCutText: Station done
+  _completedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680456
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _completedWithoutCutText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680457
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _completedShownDurationInSeconds: 2.5
   _hintPanel: {fileID: 3379721361634012555}
   _markers: {fileID: 6324718247973937355}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4266201544071179201
 GameObject:
   m_ObjectHideFlags: 0
@@ -5309,6 +5613,7 @@ GameObject:
   - component: {fileID: 593568470102654509}
   - component: {fileID: 4320740017584680206}
   - component: {fileID: 3790595987055513631}
+  - component: {fileID: 2703423485950836012}
   m_Layer: 0
   m_Name: TitleText
   m_TagString: Untagged
@@ -5457,6 +5762,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2703423485950836012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4690228607629156787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680480
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4320740017584680206}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4711574115509134644
 GameObject:
   m_ObjectHideFlags: 0
@@ -5823,6 +6168,18 @@ MonoBehaviour:
   _text: {fileID: 581718335499795531}
   _action: {fileID: -5964481217760471043, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: Hold {0} emote
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680466
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4747542274521793655
 GameObject:
   m_ObjectHideFlags: 0
@@ -6132,14 +6489,81 @@ MonoBehaviour:
   _panel: {fileID: 11713496422424736}
   _rowContainer: {fileID: 7900925381101573406}
   _rowPrefab: {fileID: 75530220539127352, guid: 168ee018bc6d13744892214e37a19d0e, type: 3}
-  _catcherTeamText: Catcher
-  _runnerTeamText: Runner
-  _noTeamText: '-'
-  _upText: Up
-  _knockedText: Knocked
-  _outText: Out
-  _ghostText: Ghost
-  _spectatingText: Spectating
+  _catcherTeamText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680471
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _runnerTeamText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680472
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _noTeamText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680474
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _upText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680475
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knockedText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680476
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _outText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680477
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _ghostText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680478
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _spectatingText:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680479
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5117226851252264840
 GameObject:
   m_ObjectHideFlags: 0
@@ -6497,6 +6921,18 @@ MonoBehaviour:
   _text: {fileID: 490953275058006190}
   _action: {fileID: -5548793354506133487, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: Hold {0} to revive
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5517702821465755523
 GameObject:
   m_ObjectHideFlags: 0
@@ -6854,6 +7290,18 @@ MonoBehaviour:
   _text: {fileID: 7989578694188579084}
   _action: {fileID: -5548793354506133487, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: '{0} fly'
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680462
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5727164008169495455
 GameObject:
   m_ObjectHideFlags: 0
@@ -7258,7 +7706,18 @@ MonoBehaviour:
   _farDistanceInMeters: 60
   _nearScale: 1
   _farScale: 0.5
-  _distanceLabelFormat: 
+  _distanceLabelFormat:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6020929795125030913
 GameObject:
   m_ObjectHideFlags: 0
@@ -7547,6 +8006,18 @@ MonoBehaviour:
   _text: {fileID: 5986104327783853873}
   _action: {fileID: -5548793354506133487, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: '{0} spectate'
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680461
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6163015099124882403
 GameObject:
   m_ObjectHideFlags: 0
@@ -7905,6 +8376,7 @@ GameObject:
   - component: {fileID: 2740087795487510287}
   - component: {fileID: 1273839103044569802}
   - component: {fileID: 6203331590794724877}
+  - component: {fileID: 6838338229288016846}
   m_Layer: 0
   m_Name: Team
   m_TagString: Untagged
@@ -8053,6 +8525,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &6838338229288016846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7110207757329035763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680482
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1273839103044569802}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7254531384219565016
 GameObject:
   m_ObjectHideFlags: 0
@@ -8397,6 +8909,7 @@ GameObject:
   - component: {fileID: 537267602185044841}
   - component: {fileID: 459251070316098502}
   - component: {fileID: 7903066209036360079}
+  - component: {fileID: 2592190315126889093}
   m_Layer: 0
   m_Name: State
   m_TagString: Untagged
@@ -8545,6 +9058,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2592190315126889093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509897011246152541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680483
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 459251070316098502}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7634593363513589404
 GameObject:
   m_ObjectHideFlags: 0
@@ -8581,7 +9134,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -100}
-  m_SizeDelta: {x: 900, y: 60}
+  m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!225 &7082162283805739801
 CanvasGroup:
@@ -9121,6 +9674,7 @@ GameObject:
   - component: {fileID: 304733044058666282}
   - component: {fileID: 6130498672955973806}
   - component: {fileID: 2371248115245020490}
+  - component: {fileID: 505266394225459148}
   m_Layer: 0
   m_Name: Rescues
   m_TagString: Untagged
@@ -9269,6 +9823,46 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &505266394225459148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8693736707020937403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680485
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6130498672955973806}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8882321847066098584
 GameObject:
   m_ObjectHideFlags: 0
@@ -9626,6 +10220,18 @@ MonoBehaviour:
   _text: {fileID: 4595460362494705082}
   _action: {fileID: 1903506563957944628, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: Press {0} to ping a catcher
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680460
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &9047666792327012737
 GameObject:
   m_ObjectHideFlags: 0

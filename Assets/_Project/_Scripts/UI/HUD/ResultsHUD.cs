@@ -1,7 +1,9 @@
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -15,8 +17,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private TMP_Text _highlightsText;
         [SerializeField] private TMP_Text _pointsText;
         [SerializeField] private TMP_Text _backToLobbyText;
-        // {0} is the whole seconds left
-        [SerializeField] private string _backToLobbyFormat = "Back to lobby in {0}";
+        // {seconds} is the whole seconds left; the countdown ticks every second, so a new language shows on the next tick
+        [SerializeField] private LocalizedString _backToLobbyFormat = new("UI_HUD", "Results.BackToLobby");
+
+        private readonly Dictionary<string, object> _textArguments = new();
 
         private void Start()
         {
@@ -52,7 +56,11 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             bool isCounting = seconds != IUIManager.NoResultsCountdown;
             _backToLobbyText.gameObject.SetActive(isCounting);
-            if (isCounting) _backToLobbyText.text = string.Format(_backToLobbyFormat, seconds);
+            if (!isCounting) return;
+
+            _textArguments.Clear();
+            _textArguments["seconds"] = seconds;
+            _backToLobbyText.text = _backToLobbyFormat.GetLocalizedString(_textArguments);
         }
 
         private void OnDestroy()

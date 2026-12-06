@@ -1,9 +1,12 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -15,15 +18,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly KeybindService _keybinds;
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly ControlSchemeState _controlScheme;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private TMP_Text _runnerCountsText;
-        [SerializeField] private string _runnerCountsFormat = "Up {0}  ·  Knocked {1}  ·  Out {2}";
-        // shown before the runner counts in the same label
-        [SerializeField] private string _catcherCountFormat = "Catchers {0}";
-        [SerializeField] private string _countsSeparator = "  ·  ";
+        // {catchers}, then the runners {up}, {knocked} and {out}
+        [SerializeField] private LocalizedString _countsFormat = new("UI_HUD", "Counts.Format");
         [SerializeField] private FadePanel _bleedOutPanel;
         [SerializeField] private FillMeter _bleedOutMeter;
         [SerializeField] private string _bleedOutLabelFormat = "{0:0}";
-        [SerializeField] private string _bleedOutPausedLabelFormat = "{0:0} paused";
+        // {seconds} is the whole seconds left
+        [SerializeField] private LocalizedString _bleedOutPausedLabelFormat = new("UI_HUD", "BleedOut.Paused");
         [SerializeField] private FadePanel _rescuePanel;
         [SerializeField] private FillMeter _rescueMeter;
         [SerializeField] private FadePanel _abilityPanel;
@@ -41,6 +44,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private Color _badDropColor = Color.red;
         [SerializeField] private RevealMarkerLayer _revealMarkers;
 
+        private readonly Dictionary<string, object> _textArguments = new();
         private int _shownBleedOutSeconds = -1;
         private bool _isShownBleedOutPaused;
         private int _shownAbilitySeconds = -1;
@@ -56,6 +60,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnRevealMarkersChanged += HandleRevealMarkersChanged;
             _settings.OnChanged += HandleSettingsChanged;
             _controlScheme.OnChanged += HandleControlSchemeChanged;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             // values set before this scene's UI started
             HandleRunnerCountsChanged();
             HandleBleedOutChanged();
@@ -65,9 +70,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             HandleRevealMarkersChanged();
         }
 
-        private void HandleRunnerCountsChanged() =>
-            _runnerCountsText.text = string.Format(_catcherCountFormat, _state.Catchers) + _countsSeparator
-                + string.Format(_runnerCountsFormat, _state.RunnersUp, _state.RunnersKnocked, _state.RunnersOut);
+        private void HandleRunnerCountsChanged()
+        {
+            _textArguments.Clear();
+            _textArguments["catchers"] = _state.Catchers;
+            _textArguments["up"] = _state.RunnersUp;
+            _textArguments["knocked"] = _state.RunnersKnocked;
+            _textArguments["out"] = _state.RunnersOut;
+            _runnerCountsText.text = _countsFormat.GetLocalizedString(_textArguments);
+        }
 
         private void HandleBleedOutChanged()
         {
@@ -82,7 +93,14 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             _shownBleedOutSeconds = seconds;
             _isShownBleedOutPaused = isPaused;
-            _bleedOutMeter.SetLabel(string.Format(isPaused ? _bleedOutPausedLabelFormat : _bleedOutLabelFormat, seconds));
+            _bleedOutMeter.SetLabel(isPaused ? FormatBleedOutPaused(seconds) : string.Format(_bleedOutLabelFormat, seconds));
+        }
+
+        private string FormatBleedOutPaused(int seconds)
+        {
+            _textArguments.Clear();
+            _textArguments["seconds"] = seconds;
+            return _bleedOutPausedLabelFormat.GetLocalizedString(_textArguments);
         }
 
         private void HandleRescueChanged()
@@ -148,6 +166,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             HandleAbilityChanged();
         }
 
+        // forgets the shown seconds so every label is written again in the new language
+        private void HandleLanguageChanged()
+        {
+            _shownBleedOutSeconds = -1;
+            HandleRunnerCountsChanged();
+            HandleBleedOutChanged();
+            RefreshAbilityLabel();
+        }
+
         private static void TogglePanel(FadePanel panel, bool isShown)
         {
             if (panel.IsShown == isShown) return;
@@ -166,6 +193,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnRevealMarkersChanged -= HandleRevealMarkersChanged;
             _settings.OnChanged -= HandleSettingsChanged;
             _controlScheme.OnChanged -= HandleControlSchemeChanged;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
         }
     }
 }

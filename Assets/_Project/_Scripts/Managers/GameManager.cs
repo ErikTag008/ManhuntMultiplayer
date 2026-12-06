@@ -50,6 +50,10 @@ namespace Project.Assets._Project._Scripts.Managers
         [SerializeField] private LocalizedString _practiceOverTitle = new("UI_HUD", "Results.PracticeOver");
         [SerializeField] private LocalizedString _localWinSubtitle = new("UI_HUD", "Results.LocalWin");
         [SerializeField] private LocalizedString _localLossSubtitle = new("UI_HUD", "Results.LocalLoss");
+        // the local player's team on the gameplay HUD
+        [SerializeField] private LocalizedString _catcherTeamName = new("UI_HUD", "Team.Catcher");
+        [SerializeField] private LocalizedString _runnerTeamName = new("UI_HUD", "Team.Runner");
+        [SerializeField] private LocalizedString _noTeamName = new("UI_HUD", "Team.None");
         // {joined}, {max} and {ready} player counts
         [SerializeField] private LocalizedString _playerCountFormat = new("UI_Lobby", "Lobby.PlayerCount");
         // {count} is how many names {names} lists
@@ -71,6 +75,8 @@ namespace Project.Assets._Project._Scripts.Managers
         private readonly List<string> _highlightNameBuffer = new();
         private readonly List<string> _highlightLineBuffer = new();
         private readonly Dictionary<string, object> _textArguments = new();
+        // its own arguments: a language change can re-render the lobby status while its format waits for the new table
+        private readonly Dictionary<string, object> _lobbyStatusArguments = new();
         // new for every session, because round numbers start over with a new host
         private RoundPointsLedger _pointsLedger = new();
 
@@ -122,7 +128,18 @@ namespace Project.Assets._Project._Scripts.Managers
             EUtils.Logger.LogColorized($"[GameManager] Initializing Game UI for Client {NetworkManager.Singleton.LocalClientId}...", "yellow");
             EUtils.Logger.LogColorized($"[GameManager] IsHost = {IsHost}...", "yellow");
             EUtils.Logger.LogColorized($"[GameManager] IsClient = {IsClient}...", "yellow");
-            _uiManager.ChangePlayerTeamText(GetPlayerTeam(NetworkManager.Singleton.LocalClientId).ToString());
+            ShowPlayerTeam();
+        }
+
+        private void ShowPlayerTeam()
+        {
+            var teamName = GetPlayerTeam(NetworkManager.LocalClientId) switch
+            {
+                Team.Catcher => _catcherTeamName,
+                Team.Runner => _runnerTeamName,
+                _ => _noTeamName
+            };
+            _uiManager.ChangePlayerTeamText(teamName.GetLocalizedString());
         }
 
         private Team GetPlayerTeam(ulong clientId)
@@ -230,6 +247,7 @@ namespace Project.Assets._Project._Scripts.Managers
             var state = _gameStateMachine.CurrentState;
             OnStateChanged(state, state);
             ShowPlayerCount();
+            ShowPlayerTeam();
         }
 
         // the stats can arrive after the results state on a client, so the highlights and points follow them
@@ -301,9 +319,9 @@ namespace Project.Assets._Project._Scripts.Managers
                     _uiManager.ChangeLobbyStatusText(_initializingLobbyText.GetLocalizedString());
                     break;
                 case GameState.WaitingForPlayers:
-                    _textArguments.Clear();
-                    _textArguments["required"] = _gameLobbySettings.MinRequiredPlayers;
-                    _uiManager.ChangeLobbyStatusText(_waitingForPlayersFormat.GetLocalizedString(_textArguments));
+                    _lobbyStatusArguments.Clear();
+                    _lobbyStatusArguments["required"] = _gameLobbySettings.MinRequiredPlayers;
+                    _uiManager.ChangeLobbyStatusText(_waitingForPlayersFormat.GetLocalizedString(_lobbyStatusArguments));
                     break;
                 case GameState.Countdown:
                     _uiManager.ChangeLobbyStatusText(_gameStartingText.GetLocalizedString());
@@ -328,18 +346,18 @@ namespace Project.Assets._Project._Scripts.Managers
             int mapIndex = _gameStateMachine.DownloadWaitMapIndex;
             if (mapIndex == GameStateMachine.NoMap) return;
 
-            _textArguments.Clear();
-            _textArguments["map"] = _mapCatalog.GetMapDisplayName(mapIndex);
+            _lobbyStatusArguments.Clear();
+            _lobbyStatusArguments["map"] = _mapCatalog.GetMapDisplayName(mapIndex);
             int fallbackMapIndex = _gameStateMachine.DownloadFallbackMapIndex;
             if (fallbackMapIndex != GameStateMachine.NoMap)
             {
-                _textArguments["fallbackMap"] = _mapCatalog.GetMapDisplayName(fallbackMapIndex);
-                _uiManager.ChangeLobbyStatusText(_downloadFallbackFormat.GetLocalizedString(_textArguments));
+                _lobbyStatusArguments["fallbackMap"] = _mapCatalog.GetMapDisplayName(fallbackMapIndex);
+                _uiManager.ChangeLobbyStatusText(_downloadFallbackFormat.GetLocalizedString(_lobbyStatusArguments));
                 return;
             }
 
-            _textArguments["count"] = _mapDownloadDirectory.CountDownloading(mapIndex, out _);
-            _uiManager.ChangeLobbyStatusText(_downloadingMapFormat.GetLocalizedString(_textArguments));
+            _lobbyStatusArguments["count"] = _mapDownloadDirectory.CountDownloading(mapIndex, out _);
+            _uiManager.ChangeLobbyStatusText(_downloadingMapFormat.GetLocalizedString(_lobbyStatusArguments));
         }
 
         // The state and the result are separate NetworkVariables, so either can arrive first on a client

@@ -1,9 +1,11 @@
 using DG.Tweening;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -12,19 +14,22 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     public class RescueHUD : MonoBehaviour
     {
         [Inject] private readonly GameHUDState _state;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _hintPanel;
         [SerializeField] private KeyHintText _hintText;
-        // {0} is the Interact key, {1} the teammate's name
-        [SerializeField] private string _hintFormat = "Hold {0} to revive {1}";
+        // {0} is the Interact key, {1} the teammate's name (not a smart string: KeyHintText formats it)
+        [SerializeField] private LocalizedString _hintFormat = new("UI_HUD", "Rescue.HoldHint");
         [SerializeField] private RevealMarkerLayer _markers;
         [SerializeField] private string _markerLabelFormat = "{0}";
         [SerializeField] private FadePanel _knockedPanel;
         [SerializeField] private TMP_Text _knockedText;
-        [SerializeField] private string _knockedFormat = "{0} was knocked";
+        // {name} is the knocked teammate
+        [SerializeField] private LocalizedString _knockedFormat = new("UI_HUD", "Rescue.Knocked");
         [SerializeField, Min(0f)] private float _knockedShownDurationInSeconds = 3f;
 
         // the seconds each marker's label shows, so labels are only rewritten when they change
         private readonly List<int> _shownMarkerSeconds = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private Tween _knockedHideTween;
 
         private void Start()
@@ -32,6 +37,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnRescueHintChanged += HandleRescueHintChanged;
             _state.OnKnockedMarkersChanged += HandleKnockedMarkersChanged;
             _state.OnTeammateKnocked += HandleTeammateKnocked;
+            _languageService.OnLanguageChanged += HandleRescueHintChanged;
             // values set before this scene's UI started
             HandleRescueHintChanged();
             HandleKnockedMarkersChanged();
@@ -40,7 +46,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void HandleRescueHintChanged()
         {
             bool isShown = _state.IsRescueHintShown;
-            if (isShown) _hintText.ChangeFormat(_hintFormat.Replace("{1}", EscapeFormat(_state.RescueHintName)));
+            if (isShown) _hintText.ChangeFormat(_hintFormat.GetLocalizedString().Replace("{1}", EscapeFormat(_state.RescueHintName)));
             TogglePanel(_hintPanel, isShown);
         }
 
@@ -60,7 +66,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void HandleTeammateKnocked(string teammateName)
         {
-            _knockedText.text = string.Format(_knockedFormat, teammateName);
+            _textArguments.Clear();
+            _textArguments["name"] = teammateName;
+            _knockedText.text = _knockedFormat.GetLocalizedString(_textArguments);
             _knockedPanel.Show();
             _knockedHideTween?.Kill();
             _knockedHideTween = DOVirtual.DelayedCall(_knockedShownDurationInSeconds, _knockedPanel.Hide);
@@ -82,6 +90,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnRescueHintChanged -= HandleRescueHintChanged;
             _state.OnKnockedMarkersChanged -= HandleKnockedMarkersChanged;
             _state.OnTeammateKnocked -= HandleTeammateKnocked;
+            _languageService.OnLanguageChanged -= HandleRescueHintChanged;
             _knockedHideTween?.Kill();
         }
     }

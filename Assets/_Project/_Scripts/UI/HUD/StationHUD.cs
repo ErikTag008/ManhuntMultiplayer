@@ -1,8 +1,11 @@
 using DG.Tweening;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -12,20 +15,23 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     public class StationHUD : MonoBehaviour
     {
         [Inject] private readonly GameHUDState _state;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _countPanel;
         [SerializeField] private TMP_Text _countText;
-        [SerializeField] private string _countFormat = "Stations {0}/{1}";
+        // {completed} of {total} stations
+        [SerializeField] private LocalizedString _countFormat = new("UI_HUD", "Station.Count");
         [SerializeField] private FadePanel _completedPanel;
         [SerializeField] private TMP_Text _completedText;
-        // {0} is the whole seconds taken off the round
-        [SerializeField] private string _completedFormat = "Station done  -{0}";
+        // {seconds} is the whole seconds taken off the round
+        [SerializeField] private LocalizedString _completedFormat = new("UI_HUD", "Station.Completed");
         // when the round was already at its minimum and nothing was taken off
-        [SerializeField] private string _completedWithoutCutText = "Station done";
+        [SerializeField] private LocalizedString _completedWithoutCutText = new("UI_HUD", "Station.CompletedNoCut");
         [SerializeField, Min(0f)] private float _completedShownDurationInSeconds = 2.5f;
         // holds a KeyHintText, so the key follows the live binding
         [SerializeField] private FadePanel _hintPanel;
         [SerializeField] private RevealMarkerLayer _markers;
 
+        private readonly Dictionary<string, object> _textArguments = new();
         private Tween _completedHideTween;
 
         private void Start()
@@ -34,6 +40,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnStationHintChanged += HandleStationHintChanged;
             _state.OnStationMarkersChanged += HandleStationMarkersChanged;
             _state.OnStationCompleted += HandleStationCompleted;
+            _languageService.OnLanguageChanged += HandleStationCountsChanged;
             // values set before this scene's UI started
             HandleStationCountsChanged();
             HandleStationHintChanged();
@@ -43,7 +50,12 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void HandleStationCountsChanged()
         {
             TogglePanel(_countPanel, _state.IsStationCountShown);
-            if (_state.IsStationCountShown) _countText.text = string.Format(_countFormat, _state.StationsCompleted, _state.StationsTotal);
+            if (!_state.IsStationCountShown) return;
+
+            _textArguments.Clear();
+            _textArguments["completed"] = _state.StationsCompleted;
+            _textArguments["total"] = _state.StationsTotal;
+            _countText.text = _countFormat.GetLocalizedString(_textArguments);
         }
 
         private void HandleStationHintChanged() => TogglePanel(_hintPanel, _state.IsStationHintShown);
@@ -53,11 +65,18 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void HandleStationCompleted(float appliedCutInSeconds)
         {
             int seconds = Mathf.RoundToInt(appliedCutInSeconds);
-            _completedText.text = seconds > 0 ? string.Format(_completedFormat, seconds) : _completedWithoutCutText;
+            _completedText.text = seconds > 0 ? FormatCompleted(seconds) : _completedWithoutCutText.GetLocalizedString();
             _completedPanel.Show();
 
             _completedHideTween?.Kill();
             _completedHideTween = DOVirtual.DelayedCall(_completedShownDurationInSeconds, _completedPanel.Hide);
+        }
+
+        private string FormatCompleted(int seconds)
+        {
+            _textArguments.Clear();
+            _textArguments["seconds"] = seconds;
+            return _completedFormat.GetLocalizedString(_textArguments);
         }
 
         private static void TogglePanel(FadePanel panel, bool isShown)
@@ -74,6 +93,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _state.OnStationHintChanged -= HandleStationHintChanged;
             _state.OnStationMarkersChanged -= HandleStationMarkersChanged;
             _state.OnStationCompleted -= HandleStationCompleted;
+            _languageService.OnLanguageChanged -= HandleStationCountsChanged;
             _completedHideTween?.Kill();
         }
     }

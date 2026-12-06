@@ -4030,6 +4030,18 @@ MonoBehaviour:
   _text: {fileID: 3858291313000317228}
   _action: {fileID: -7658379759906674499, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   _format: '{0}: open the menu to answer'
+  _localizedFormat:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4740769711221208082
 GameObject:
   m_ObjectHideFlags: 0
@@ -5645,12 +5657,27 @@ MonoBehaviour:
   _sliceTemplate: {fileID: 8053139894878233645}
   _radiusInPixels: 170
   _centreText: {fileID: 5522397768722155075}
-  _aimedFormat: '{0}
-
-    <size=70%>Release to play</size>'
-  _cancelLabel: '<size=70%>Aim at an emote
-
-    Release to cancel</size>'
+  _aimedFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680467
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _cancelLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680468
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6324367441041692632
 GameObject:
   m_ObjectHideFlags: 0

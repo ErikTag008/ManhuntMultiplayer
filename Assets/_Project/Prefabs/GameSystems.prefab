@@ -182,6 +182,33 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _catcherTeamName:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680471
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _runnerTeamName:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680472
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _noTeamName:
+    m_TableReference:
+      m_TableCollectionName: GUID:0dbfe6f2087da17409d7a961418eb6df
+    m_TableEntryReference:
+      m_KeyId: 4764536680473
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _playerCountFormat:
     m_TableReference:
       m_TableCollectionName: GUID:1d04cc1b78bb04144a662767fc9a748f
