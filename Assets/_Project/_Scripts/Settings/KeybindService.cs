@@ -127,7 +127,7 @@ namespace Project.Assets._Project._Scripts.Settings
                     if (entry.CanShareKeyWith(otherEntry)) continue;
 
                     control = other.GetBindingDisplayString(i);
-                    actionName = otherEntry != null ? otherEntry.DisplayName : other.name;
+                    actionName = otherEntry != null ? otherEntry.DisplayName.GetLocalizedString() : other.name;
                     return true;
                 }
             }

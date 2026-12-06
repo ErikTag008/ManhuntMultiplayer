@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
@@ -7,6 +8,8 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -16,16 +19,20 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     {
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly KeybindService _keybinds;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private Transform _container;
         [SerializeField] private KeybindRow _keybindRowPrefab;
         [SerializeField] private FadePanel _promptPanel;
         [SerializeField] private TMP_Text _promptText;
-        [SerializeField] private string _keyboardPromptFormat = "Press a key for <b>{0}</b>\n<size=60%>Esc to cancel</size>";
-        [SerializeField] private string _gamepadPromptFormat = "Press a button for <b>{0}</b>\n<size=60%>Wait to cancel</size>";
-        // {0} the key, {1} the action that already uses it; shown above the prompt while listening goes on
-        [SerializeField] private string _conflictFormat = "<b>{0}</b> is already used by <b>{1}</b>\n";
+        // {action} is the row's action, {cancelKey} the key that cancels listening
+        [SerializeField] private LocalizedString _keyboardPromptFormat = new("UI_Menus", "Settings.Controls.KeyboardPrompt");
+        // {action} is the row's action
+        [SerializeField] private LocalizedString _gamepadPromptFormat = new("UI_Menus", "Settings.Controls.GamepadPrompt");
+        // {key} the key, {action} the action that already uses it; shown above the prompt while listening goes on
+        [SerializeField] private LocalizedString _conflictFormat = new("UI_Menus", "Settings.Controls.Conflict");
 
         private readonly List<KeybindRow> _rows = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private CancellationTokenSource _focusCTS = new();
         private bool _isBuilt;
 
@@ -33,20 +40,28 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             if (!_isBuilt) Build();
             _settings.OnChanged += HandleSettingsChanged;
+            _languageService.OnLanguageChanged += RefreshLabels;
+            RefreshLabels();
             Refresh();
         }
 
+        // labels come from RefreshLabels, so they follow the language
         private void Build()
         {
             _isBuilt = true;
             foreach (var entry in _settings.Data.Keybinds)
             {
                 var row = Instantiate(_keybindRowPrefab, _container);
-                row.Setup(entry.DisplayName);
                 row.OnKeyboardClicked += () => StartRebind(entry, row, false);
                 row.OnGamepadClicked += () => StartRebind(entry, row, true);
                 _rows.Add(row);
             }
+        }
+
+        private void RefreshLabels()
+        {
+            var entries = _settings.Data.Keybinds;
+            for (int i = 0; i < _rows.Count; i++) _rows[i].Setup(entries[i].DisplayName.GetLocalizedString());
         }
 
         private void StartRebind(KeybindEntry entry, KeybindRow row, bool isGamepad)
@@ -59,10 +74,21 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
 
-        private void ShowConflict(KeybindEntry entry, bool isGamepad, string control, string actionName) =>
-            _promptText.text = string.Format(_conflictFormat, control, actionName) + GetPrompt(entry, isGamepad);
+        private void ShowConflict(KeybindEntry entry, bool isGamepad, string control, string actionName)
+        {
+            _textArguments.Clear();
+            _textArguments["key"] = control;
+            _textArguments["action"] = actionName;
+            _promptText.text = _conflictFormat.GetLocalizedString(_textArguments) + GetPrompt(entry, isGamepad);
+        }
 
-        private string GetPrompt(KeybindEntry entry, bool isGamepad) => string.Format(isGamepad ? _gamepadPromptFormat : _keyboardPromptFormat, entry.DisplayName);
+        private string GetPrompt(KeybindEntry entry, bool isGamepad)
+        {
+            _textArguments.Clear();
+            _textArguments["action"] = entry.DisplayName.GetLocalizedString();
+            _textArguments["cancelKey"] = InputControlPath.ToHumanReadableString(_settings.Data.RebindCancelPath, InputControlPath.HumanReadableStringOptions.OmitDevice);
+            return (isGamepad ? _gamepadPromptFormat : _keyboardPromptFormat).GetLocalizedString(_textArguments);
+        }
 
         private void FinishRebind(KeybindRow row, bool isGamepad)
         {
@@ -103,6 +129,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void OnDisable()
         {
             _settings.OnChanged -= HandleSettingsChanged;
+            _languageService.OnLanguageChanged -= RefreshLabels;
             _keybinds.CancelRebind();
             _promptPanel.Hide();
         }

@@ -1,6 +1,7 @@
 using Project.Assets._Project._Scripts.Settings;
 using System;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -8,7 +9,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
     [Serializable]
     public class SettingsTab
     {
-        [field: SerializeField] public string Label { get; private set; }
+        [field: SerializeField] public LocalizedString Label { get; private set; }
         [field: SerializeField] public SettingsCategory Category { get; private set; }
         [field: SerializeField] public GameObject Page { get; private set; }
     }

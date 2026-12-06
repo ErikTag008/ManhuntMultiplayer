@@ -20,12 +20,12 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private ChoiceRow _choiceRowPrefab;
         [SerializeField] private SliderRow _sliderRowPrefab;
         [SerializeField] private ToggleRow _toggleRowPrefab;
-        [SerializeField] private string _mouseXLabel = "Mouse sensitivity X";
-        [SerializeField] private string _mouseYLabel = "Mouse sensitivity Y";
-        [SerializeField] private string _gamepadXLabel = "Gamepad sensitivity X";
-        [SerializeField] private string _gamepadYLabel = "Gamepad sensitivity Y";
-        [SerializeField] private string _invertYLabel = "Invert look Y";
-        [SerializeField] private string _crosshairLabel = "Show crosshair";
+        [SerializeField] private LocalizedString _mouseXLabel = new("UI_Menus", "Settings.Game.MouseSensitivityX");
+        [SerializeField] private LocalizedString _mouseYLabel = new("UI_Menus", "Settings.Game.MouseSensitivityY");
+        [SerializeField] private LocalizedString _gamepadXLabel = new("UI_Menus", "Settings.Game.GamepadSensitivityX");
+        [SerializeField] private LocalizedString _gamepadYLabel = new("UI_Menus", "Settings.Game.GamepadSensitivityY");
+        [SerializeField] private LocalizedString _invertYLabel = new("UI_Menus", "Settings.Game.InvertLookY");
+        [SerializeField] private LocalizedString _crosshairLabel = new("UI_Menus", "Settings.Game.ShowCrosshair");
         [SerializeField] private string _sensitivityFormat = "{0:0.00}x";
         [SerializeField] private LocalizedString _languageLabel = new("UI_Menus", "Settings.Language");
         // the first language option: Steam's game language, then the system language
@@ -51,6 +51,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             // both fire once at once with the current text, then again on every language change
             _languageLabel.StringChanged += HandleLanguageLabelChanged;
             _automaticLanguageText.StringChanged += HandleAutomaticLanguageTextChanged;
+            _languageService.OnLanguageChanged += RefreshLabels;
+            RefreshLabels();
             // the locales may have loaded while the page was hidden
             RefreshLanguageOptions();
             Refresh();
@@ -62,30 +64,40 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _languageRow = Instantiate(_choiceRowPrefab, _container);
             _languageRow.OnIndexChanged += HandleLanguageIndexChanged;
 
-            _mouseXRow = CreateSensitivityRow(_mouseXLabel, (values, sensitivity) => values.MouseSensitivityX = sensitivity);
-            _mouseYRow = CreateSensitivityRow(_mouseYLabel, (values, sensitivity) => values.MouseSensitivityY = sensitivity);
-            _gamepadXRow = CreateSensitivityRow(_gamepadXLabel, (values, sensitivity) => values.GamepadSensitivityX = sensitivity);
-            _gamepadYRow = CreateSensitivityRow(_gamepadYLabel, (values, sensitivity) => values.GamepadSensitivityY = sensitivity);
+            _mouseXRow = CreateSensitivityRow((values, sensitivity) => values.MouseSensitivityX = sensitivity);
+            _mouseYRow = CreateSensitivityRow((values, sensitivity) => values.MouseSensitivityY = sensitivity);
+            _gamepadXRow = CreateSensitivityRow((values, sensitivity) => values.GamepadSensitivityX = sensitivity);
+            _gamepadYRow = CreateSensitivityRow((values, sensitivity) => values.GamepadSensitivityY = sensitivity);
 
-            _invertYRow = CreateToggleRow(_invertYLabel, (values, isOn) => values.IsLookYInverted = isOn);
-            _crosshairRow = CreateToggleRow(_crosshairLabel, (values, isOn) => values.IsCrosshairShown = isOn);
+            _invertYRow = CreateToggleRow((values, isOn) => values.IsLookYInverted = isOn);
+            _crosshairRow = CreateToggleRow((values, isOn) => values.IsCrosshairShown = isOn);
         }
 
-        private ToggleRow CreateToggleRow(string label, Action<GameSettingsValues, bool> apply)
+        // labels come from RefreshLabels, so they follow the language
+        private ToggleRow CreateToggleRow(Action<GameSettingsValues, bool> apply)
         {
             var row = Instantiate(_toggleRowPrefab, _container);
-            row.Setup(label);
             row.OnToggled += isOn => _settings.Change(SettingsCategory.Game, values => apply(values, isOn));
             return row;
         }
 
-        private SliderRow CreateSensitivityRow(string label, Action<GameSettingsValues, float> apply)
+        private SliderRow CreateSensitivityRow(Action<GameSettingsValues, float> apply)
         {
             var data = _settings.Data;
             var row = Instantiate(_sliderRowPrefab, _container);
-            row.Setup(label, data.MinSensitivity, data.MaxSensitivity, false, sensitivity => string.Format(_sensitivityFormat, sensitivity));
+            row.Setup(string.Empty, data.MinSensitivity, data.MaxSensitivity, false, sensitivity => string.Format(_sensitivityFormat, sensitivity));
             row.OnValueChanged += sensitivity => _settings.Change(SettingsCategory.Game, values => apply(values, sensitivity));
             return row;
+        }
+
+        private void RefreshLabels()
+        {
+            _mouseXRow.SetLabel(_mouseXLabel.GetLocalizedString());
+            _mouseYRow.SetLabel(_mouseYLabel.GetLocalizedString());
+            _gamepadXRow.SetLabel(_gamepadXLabel.GetLocalizedString());
+            _gamepadYRow.SetLabel(_gamepadYLabel.GetLocalizedString());
+            _invertYRow.Setup(_invertYLabel.GetLocalizedString());
+            _crosshairRow.Setup(_crosshairLabel.GetLocalizedString());
         }
 
         private void RefreshLanguageOptions()
@@ -167,6 +179,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _languageService.OnReady -= HandleLanguagesReady;
             _languageLabel.StringChanged -= HandleLanguageLabelChanged;
             _automaticLanguageText.StringChanged -= HandleAutomaticLanguageTextChanged;
+            _languageService.OnLanguageChanged -= RefreshLabels;
         }
     }
 }

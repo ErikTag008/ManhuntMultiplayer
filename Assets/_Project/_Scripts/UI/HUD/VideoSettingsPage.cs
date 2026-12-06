@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -19,38 +21,47 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly SettingsMenuState _menuState;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private Transform _container;
         [SerializeField] private ChoiceRow _choiceRowPrefab;
         [SerializeField] private ToggleRow _toggleRowPrefab;
         [SerializeField] private SliderRow _sliderRowPrefab;
-        [SerializeField] private string _resolutionLabel = "Resolution";
-        [SerializeField] private string _nativeResolutionFormat = "Native ({0} x {1})";
+        [SerializeField] private LocalizedString _resolutionLabel = new("UI_Menus", "Settings.Video.Resolution");
+        // {width} and {height} of the display's own resolution
+        [SerializeField] private LocalizedString _nativeResolutionFormat = new("UI_Menus", "Settings.Video.NativeResolution");
         [SerializeField] private string _resolutionFormat = "{0} x {1}";
-        [SerializeField] private string _windowModeLabel = "Window mode";
+        [SerializeField] private LocalizedString _windowModeLabel = new("UI_Menus", "Settings.Video.WindowMode");
         [SerializeField] private List<WindowModeOption> _windowModes = new()
         {
-            new(FullScreenMode.ExclusiveFullScreen, "Fullscreen"),
-            new(FullScreenMode.FullScreenWindow, "Borderless"),
-            new(FullScreenMode.Windowed, "Windowed")
+            new(FullScreenMode.ExclusiveFullScreen, new("UI_Menus", "Settings.Video.WindowMode.Fullscreen")),
+            new(FullScreenMode.FullScreenWindow, new("UI_Menus", "Settings.Video.WindowMode.Borderless")),
+            new(FullScreenMode.Windowed, new("UI_Menus", "Settings.Video.WindowMode.Windowed"))
         };
-        [SerializeField] private string _vSyncLabel = "VSync";
-        [SerializeField] private string _qualityLabel = "Quality";
-        [SerializeField] private string _frameCapLabel = "Frame cap";
-        [SerializeField] private string _unlimitedFrameCapText = "Unlimited";
+        [SerializeField] private LocalizedString _vSyncLabel = new("UI_Menus", "Settings.Video.VSync");
+        [SerializeField] private LocalizedString _qualityLabel = new("UI_Menus", "Settings.Video.Quality");
+        // one name per quality level, in the Quality settings' order; a level without one shows its project name
+        [SerializeField] private List<LocalizedString> _qualityLevelNames = new()
+        {
+            new("UI_Menus", "Settings.Video.Quality.Mobile"),
+            new("UI_Menus", "Settings.Video.Quality.PC")
+        };
+        [SerializeField] private LocalizedString _frameCapLabel = new("UI_Menus", "Settings.Video.FrameCap");
+        [SerializeField] private LocalizedString _unlimitedFrameCapText = new("UI_Menus", "Settings.Video.FrameCap.Unlimited");
         [SerializeField] private string _frameCapFormat = "{0} FPS";
-        [SerializeField] private string _fieldOfViewLabel = "Field of view";
+        [SerializeField] private LocalizedString _fieldOfViewLabel = new("UI_Menus", "Settings.Video.FieldOfView");
         [SerializeField] private string _fieldOfViewFormat = "{0:0}°";
         [SerializeField] private ConfirmDialog _confirmDialog;
         // stepping through several sizes applies only the one the arrows stop on
         [SerializeField] private float _displayApplyDelayInSeconds = 0.75f;
         [SerializeField] private float _keepTimeoutInSeconds = 15f;
-        // {0} is the whole seconds left before the old display settings come back
-        [SerializeField] private string _keepMessageFormat = "Keep these display settings?\nReverting in {0}";
-        [SerializeField] private string _keepLabel = "Keep";
-        [SerializeField] private string _revertLabel = "Revert";
+        // {seconds} is the whole seconds left before the old display settings come back
+        [SerializeField] private LocalizedString _keepMessageFormat = new("UI_Menus", "Settings.Video.KeepMessage");
+        [SerializeField] private LocalizedString _keepLabel = new("UI_Menus", "Settings.Video.Keep");
+        [SerializeField] private LocalizedString _revertLabel = new("UI_Menus", "Settings.Video.Revert");
 
         private readonly List<Vector2Int> _resolutions = new();
         private readonly List<string> _optionBuffer = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private ChoiceRow _resolutionRow;
         private ChoiceRow _windowModeRow;
         private ToggleRow _vSyncRow;
@@ -73,45 +84,40 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (!_isBuilt) Build();
             _settings.OnChanged += HandleSettingsChanged;
             _menuState.OnOpenChanged += HandleMenuOpenChanged;
+            _languageService.OnLanguageChanged += RefreshTexts;
+            RefreshTexts();
             Refresh();
         }
 
+        // labels and option texts come from RefreshTexts, so they follow the language
         private void Build()
         {
             _isBuilt = true;
             var data = _settings.Data;
+            CollectResolutions();
 
             _resolutionRow = Instantiate(_choiceRowPrefab, _container);
-            _resolutionRow.Setup(_resolutionLabel, BuildResolutionOptions());
             _resolutionRow.OnIndexChanged += HandleResolutionChanged;
 
             _windowModeRow = Instantiate(_choiceRowPrefab, _container);
-            _optionBuffer.Clear();
-            foreach (var option in _windowModes) _optionBuffer.Add(option.Label);
-            _windowModeRow.Setup(_windowModeLabel, _optionBuffer);
             _windowModeRow.OnIndexChanged += HandleWindowModeChanged;
 
             _vSyncRow = Instantiate(_toggleRowPrefab, _container);
-            _vSyncRow.Setup(_vSyncLabel);
             _vSyncRow.OnToggled += isOn => _settings.Change(SettingsCategory.Video, values => values.IsVSyncOn = isOn);
 
             _qualityRow = Instantiate(_choiceRowPrefab, _container);
-            _qualityRow.Setup(_qualityLabel, QualitySettings.names);
             _qualityRow.OnIndexChanged += index => _settings.Change(SettingsCategory.Video, values => values.QualityLevel = index);
 
             _frameCapRow = Instantiate(_choiceRowPrefab, _container);
-            _optionBuffer.Clear();
-            foreach (int cap in data.FrameCapOptions) _optionBuffer.Add(cap > 0 ? string.Format(_frameCapFormat, cap) : _unlimitedFrameCapText);
-            _frameCapRow.Setup(_frameCapLabel, _optionBuffer);
             _frameCapRow.OnIndexChanged += index => _settings.Change(SettingsCategory.Video, values => values.FrameCap = data.FrameCapOptions[index]);
 
             _fieldOfViewRow = Instantiate(_sliderRowPrefab, _container);
-            _fieldOfViewRow.Setup(_fieldOfViewLabel, data.MinFieldOfView, data.MaxFieldOfView, true, value => string.Format(_fieldOfViewFormat, value));
+            _fieldOfViewRow.Setup(string.Empty, data.MinFieldOfView, data.MaxFieldOfView, true, value => string.Format(_fieldOfViewFormat, value));
             _fieldOfViewRow.OnValueChanged += value => _settings.Change(SettingsCategory.Video, values => values.FieldOfView = value);
         }
 
-        // the first option keeps the display's own resolution; the rest are the distinct sizes the display supports
-        private List<string> BuildResolutionOptions()
+        // the distinct sizes the display supports
+        private void CollectResolutions()
         {
             _resolutions.Clear();
             foreach (var resolution in Screen.resolutions)
@@ -119,11 +125,52 @@ namespace Project.Assets._Project._Scripts.UI.HUD
                 var size = new Vector2Int(resolution.width, resolution.height);
                 if (!_resolutions.Contains(size)) _resolutions.Add(size);
             }
+        }
 
+        // the rows keep their index, since a choice row's Setup only swaps the texts
+        private void RefreshTexts()
+        {
+            _resolutionRow.Setup(_resolutionLabel.GetLocalizedString(), BuildResolutionOptions());
+
+            _optionBuffer.Clear();
+            foreach (var option in _windowModes) _optionBuffer.Add(option.Label.GetLocalizedString());
+            _windowModeRow.Setup(_windowModeLabel.GetLocalizedString(), _optionBuffer);
+
+            _vSyncRow.Setup(_vSyncLabel.GetLocalizedString());
+            _qualityRow.Setup(_qualityLabel.GetLocalizedString(), BuildQualityOptions());
+
+            _optionBuffer.Clear();
+            string unlimitedText = _unlimitedFrameCapText.GetLocalizedString();
+            foreach (int cap in _settings.Data.FrameCapOptions) _optionBuffer.Add(cap > 0 ? string.Format(_frameCapFormat, cap) : unlimitedText);
+            _frameCapRow.Setup(_frameCapLabel.GetLocalizedString(), _optionBuffer);
+
+            _fieldOfViewRow.SetLabel(_fieldOfViewLabel.GetLocalizedString());
+        }
+
+        // the first option keeps the display's own resolution
+        private List<string> BuildResolutionOptions()
+        {
             var native = Screen.currentResolution;
-            var options = new List<string> { string.Format(_nativeResolutionFormat, native.width, native.height) };
-            foreach (var size in _resolutions) options.Add(string.Format(_resolutionFormat, size.x, size.y));
-            return options;
+            _textArguments.Clear();
+            _textArguments["width"] = native.width;
+            _textArguments["height"] = native.height;
+            _optionBuffer.Clear();
+            _optionBuffer.Add(_nativeResolutionFormat.GetLocalizedString(_textArguments));
+            foreach (var size in _resolutions) _optionBuffer.Add(string.Format(_resolutionFormat, size.x, size.y));
+            return _optionBuffer;
+        }
+
+        private List<string> BuildQualityOptions()
+        {
+            var levelNames = QualitySettings.names;
+            _optionBuffer.Clear();
+            for (int i = 0; i < levelNames.Length; i++)
+            {
+                bool hasName = i < _qualityLevelNames.Count && !_qualityLevelNames[i].IsEmpty;
+                _optionBuffer.Add(hasName ? _qualityLevelNames[i].GetLocalizedString() : levelNames[i]);
+            }
+
+            return _optionBuffer;
         }
 
         private void HandleResolutionChanged(int index)
@@ -183,7 +230,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _previousDisplay = current;
             ChangeDisplay(_pendingDisplay);
             _isAskingToKeep = true;
-            _confirmDialog.Open(FormatKeepMessage(_keepTimeoutInSeconds), KeepDisplay, _keepLabel, _revertLabel, RevertDisplay);
+            _confirmDialog.Open(FormatKeepMessage(_keepTimeoutInSeconds), KeepDisplay, _keepLabel.GetLocalizedString(), _revertLabel.GetLocalizedString(), RevertDisplay);
             RestartCTS(ref _keepCTS);
             CountDownToRevertAsync(_keepCTS.Token).Forget();
         }
@@ -207,7 +254,12 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _confirmDialog.Close();
         }
 
-        private string FormatKeepMessage(float seconds) => string.Format(_keepMessageFormat, Mathf.CeilToInt(seconds));
+        private string FormatKeepMessage(float seconds)
+        {
+            _textArguments.Clear();
+            _textArguments["seconds"] = Mathf.CeilToInt(seconds);
+            return _keepMessageFormat.GetLocalizedString(_textArguments);
+        }
 
         private void KeepDisplay() => StopAskingToKeep();
 
@@ -286,6 +338,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _settings.OnChanged -= HandleSettingsChanged;
             _menuState.OnOpenChanged -= HandleMenuOpenChanged;
+            _languageService.OnLanguageChanged -= RefreshTexts;
             CancelPendingDisplay();
             if (_isAskingToKeep && _confirmDialog != null) _confirmDialog.Close();
         }
@@ -300,9 +353,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private class WindowModeOption
         {
             [field: SerializeField] public FullScreenMode Mode { get; private set; }
-            [field: SerializeField] public string Label { get; private set; }
+            [field: SerializeField] public LocalizedString Label { get; private set; }
 
-            public WindowModeOption(FullScreenMode mode, string label)
+            public WindowModeOption(FullScreenMode mode, LocalizedString label)
             {
                 Mode = mode;
                 Label = label;

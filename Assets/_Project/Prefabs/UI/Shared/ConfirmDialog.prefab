@@ -893,3 +893,24 @@ MonoBehaviour:
   _cancelButton: {fileID: 2886912009285966802}
   _confirmLabel: {fileID: 6449371529011316820}
   _cancelLabel: {fileID: 1806766630650527519}
+  _defaultConfirmLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 283188345974835
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _defaultCancelLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 283188345974836
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

@@ -41,92 +41,236 @@ MonoBehaviour:
   <DefaultIsCrosshairShown>k__BackingField: 1
   <InputActions>k__BackingField: {fileID: -944628639613478452, guid: c396ece31d49f4148abf609015547b3f, type: 3}
   <Keybinds>k__BackingField:
-  - <DisplayName>k__BackingField: Move forward
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974806
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -1246895598473198080, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: up
     <HasGamepadBinding>k__BackingField: 0
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Move back
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974807
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -1246895598473198080, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: down
     <HasGamepadBinding>k__BackingField: 0
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Move left
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974808
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -1246895598473198080, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: left
     <HasGamepadBinding>k__BackingField: 0
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Move right
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974809
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -1246895598473198080, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: right
     <HasGamepadBinding>k__BackingField: 0
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Jump
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974810
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: 335763634227698153, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Walk (quiet)
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974811
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: 8374245644581523595, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Crouch / Slide
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974812
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -5781221018525320190, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Interact / Rescue
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974813
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -5548793354506133487, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Catch
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974814
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: 1903506563957944628, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: SpectateNext, SpectatePrevious
-  - <DisplayName>k__BackingField: Ability
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974815
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: 7415530987008885037, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Emote wheel (hold)
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974816
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: 387294884226814714, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Lobby menu
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974817
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -7801919325872487568, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: LobbyMenu
-  - <DisplayName>k__BackingField: Scoreboard (hold)
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974818
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -5740924615315373552, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: LobbyMenu
-  - <DisplayName>k__BackingField: Spectate next
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974819
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -756349785758388124, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: SpectateNext
-  - <DisplayName>k__BackingField: Spectate previous
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974820
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -3242120720471163448, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: SpectatePrevious
-  - <DisplayName>k__BackingField: Pause menu
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974821
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -8338598726356848359, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Start match (host)
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974822
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -665073760888656299, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 0
     <ShareGroup>k__BackingField: 
-  - <DisplayName>k__BackingField: Push to talk
+  - <DisplayName>k__BackingField:
+      m_TableReference:
+        m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+      m_TableEntryReference:
+        m_KeyId: 283188345974823
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     <Action>k__BackingField: {fileID: -332383050745070959, guid: c396ece31d49f4148abf609015547b3f, type: 3}
     <CompositePart>k__BackingField: 
     <HasGamepadBinding>k__BackingField: 1
@@ -148,3 +292,6 @@ MonoBehaviour:
   <MenuBackBinding>k__BackingField: <Gamepad>/buttonEast
   <PreviousTabBinding>k__BackingField: <Gamepad>/leftShoulder
   <NextTabBinding>k__BackingField: <Gamepad>/rightShoulder
+  references:
+    version: 2
+    RefIds: []

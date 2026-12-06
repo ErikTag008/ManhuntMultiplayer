@@ -3,6 +3,7 @@ using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -24,9 +25,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [SerializeField] private Button _returnToLobbyButton;
         [SerializeField] private Button _leaveButton;
         [SerializeField] private ConfirmDialog _confirmDialog;
-        [SerializeField] private string _leaveMessage = "Leave the match and go back to the main menu?";
-        [SerializeField] private string _hostLeaveMessage = "You are the host.\nLeaving ends the match for everyone.";
-        [SerializeField] private string _returnToLobbyMessage = "End this round for everyone and go back to the lobby?\nNobody wins it.";
+        [SerializeField] private LocalizedString _leaveMessage = new("UI_Menus", "Pause.LeaveMessage");
+        [SerializeField] private LocalizedString _hostLeaveMessage = new("UI_Menus", "Pause.HostLeaveMessage");
+        [SerializeField] private LocalizedString _returnToLobbyMessage = new("UI_Menus", "Pause.ReturnToLobbyMessage");
 
         private bool _isAskingToReturnToLobby;
 
@@ -138,11 +139,15 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void AskToReturnToLobby()
         {
-            _confirmDialog.Open(_returnToLobbyMessage, _state.RequestReturnToLobby);
+            _confirmDialog.Open(_returnToLobbyMessage.GetLocalizedString(), _state.RequestReturnToLobby);
             _isAskingToReturnToLobby = true;
         }
 
-        private void AskToLeave() => _confirmDialog.Open(_state.DoesLeavingEndSession ? _hostLeaveMessage : _leaveMessage, _state.RequestLeave);
+        private void AskToLeave()
+        {
+            var message = _state.DoesLeavingEndSession ? _hostLeaveMessage : _leaveMessage;
+            _confirmDialog.Open(message.GetLocalizedString(), _state.RequestLeave);
+        }
 
         private void OnDestroy()
         {

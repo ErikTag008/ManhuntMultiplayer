@@ -1,8 +1,10 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Reflex.Attributes;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
@@ -16,18 +18,20 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly KeybindService _keybinds;
         [Inject] private readonly MenuButtonInput _menuButtons;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private FadePanel _panel;
         [SerializeField] private OptionList _tabList;
         [SerializeField] private Button _resetButton;
         [SerializeField] private Button _backButton;
         [SerializeField] private List<SettingsTab> _tabs = new();
         [SerializeField] private ConfirmDialog _confirmDialog;
-        // {0} is the tab's label
-        [SerializeField] private string _resetMessageFormat = "Reset all {0} settings to their defaults?";
-        [SerializeField] private string _resetConfirmLabel = "Reset";
-        [SerializeField] private string _resetCancelLabel = "Cancel";
+        // {tab} is the tab's label
+        [SerializeField] private LocalizedString _resetMessageFormat = new("UI_Menus", "Settings.ResetMessage");
+        [SerializeField] private LocalizedString _resetConfirmLabel = new("UI_Menus", "Settings.Reset");
+        [SerializeField] private LocalizedString _resetCancelLabel = new("UI_Menus", "Settings.Cancel");
 
         private readonly List<(int id, string label)> _tabBuffer = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private readonly List<List<Selectable>> _navigationRows = new();
         private int _currentTab;
         // the dialog is shared, so this menu only reacts to the questions it asked; the tab is kept in case it changes
@@ -43,9 +47,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _menuButtons.OnTabStepped += HandleTabStepped;
             _resetButton.onClick.AddListener(AskToReset);
             _backButton.onClick.AddListener(Close);
+            _languageService.OnLanguageChanged += RefreshTabLabels;
 
             _tabBuffer.Clear();
-            for (int i = 0; i < _tabs.Count; i++) _tabBuffer.Add((i, _tabs[i].Label));
+            for (int i = 0; i < _tabs.Count; i++) _tabBuffer.Add((i, _tabs[i].Label.GetLocalizedString()));
             _tabList.Build(_tabBuffer);
             ShowTab(_currentTab);
             HandleOpenChanged(_state.IsOpen);
@@ -69,6 +74,11 @@ namespace Project.Assets._Project._Scripts.UI.HUD
                 if (_confirmDialog.IsOpen) _confirmDialog.Close();
                 _settings.Save();
             }
+        }
+
+        private void RefreshTabLabels()
+        {
+            for (int i = 0; i < _tabs.Count; i++) _tabList.ChangeLabel(i, _tabs[i].Label.GetLocalizedString());
         }
 
         private void ShowTab(int index)
@@ -123,7 +133,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _resetTab = _currentTab;
             _isAskingReset = true;
-            _confirmDialog.Open(string.Format(_resetMessageFormat, _tabs[_resetTab].Label), ResetAskedTab, _resetConfirmLabel, _resetCancelLabel);
+            _textArguments.Clear();
+            _textArguments["tab"] = _tabs[_resetTab].Label.GetLocalizedString();
+            string message = _resetMessageFormat.GetLocalizedString(_textArguments);
+            _confirmDialog.Open(message, ResetAskedTab, _resetConfirmLabel.GetLocalizedString(), _resetCancelLabel.GetLocalizedString());
         }
 
         private void HandleConfirmClosed()
@@ -152,6 +165,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _menuButtons.OnTabStepped -= HandleTabStepped;
             _resetButton.onClick.RemoveListener(AskToReset);
             _backButton.onClick.RemoveListener(Close);
+            _languageService.OnLanguageChanged -= RefreshTabLabels;
         }
     }
 }

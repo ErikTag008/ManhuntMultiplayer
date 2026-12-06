@@ -23,6 +23,314 @@ MonoBehaviour:
     m_Key: Settings.Language.Automatic
     m_Metadata:
       m_Items: []
+  - m_Id: 283188186591232
+    m_Key: Settings.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188325003264
+    m_Key: Settings.Tab.Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391872
+    m_Key: Settings.Tab.Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391873
+    m_Key: Settings.Tab.Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391874
+    m_Key: Settings.Tab.Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391875
+    m_Key: Settings.ResetTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391876
+    m_Key: Settings.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391877
+    m_Key: Settings.ResetMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780480
+    m_Key: Settings.Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780481
+    m_Key: Settings.Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780482
+    m_Key: Settings.Video.Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780483
+    m_Key: Settings.Video.NativeResolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780484
+    m_Key: Settings.Video.WindowMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780485
+    m_Key: Settings.Video.WindowMode.Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780486
+    m_Key: Settings.Video.WindowMode.Borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780487
+    m_Key: Settings.Video.WindowMode.Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780488
+    m_Key: Settings.Video.VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780489
+    m_Key: Settings.Video.Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780490
+    m_Key: Settings.Video.Quality.Mobile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780491
+    m_Key: Settings.Video.Quality.PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780492
+    m_Key: Settings.Video.FrameCap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780493
+    m_Key: Settings.Video.FrameCap.Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780494
+    m_Key: Settings.Video.FieldOfView
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780495
+    m_Key: Settings.Video.KeepMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974784
+    m_Key: Settings.Video.Keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974785
+    m_Key: Settings.Video.Revert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974786
+    m_Key: Settings.Audio.Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974787
+    m_Key: Settings.Audio.Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974788
+    m_Key: Settings.Audio.Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974789
+    m_Key: Settings.Audio.Interface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974790
+    m_Key: Settings.Audio.Voice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974791
+    m_Key: Settings.Audio.Microphone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974792
+    m_Key: Settings.Audio.PushToTalk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974793
+    m_Key: Settings.Audio.Mute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974794
+    m_Key: Settings.Game.MouseSensitivityX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974795
+    m_Key: Settings.Game.MouseSensitivityY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974796
+    m_Key: Settings.Game.GamepadSensitivityX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974797
+    m_Key: Settings.Game.GamepadSensitivityY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974798
+    m_Key: Settings.Game.InvertLookY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974799
+    m_Key: Settings.Game.ShowCrosshair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974800
+    m_Key: Settings.Controls.Header.Action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974801
+    m_Key: Settings.Controls.Header.KeyboardMouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974802
+    m_Key: Settings.Controls.Header.Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974803
+    m_Key: Settings.Controls.KeyboardPrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974804
+    m_Key: Settings.Controls.GamepadPrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974805
+    m_Key: Settings.Controls.Conflict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974806
+    m_Key: Keybind.MoveForward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974807
+    m_Key: Keybind.MoveBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974808
+    m_Key: Keybind.MoveLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974809
+    m_Key: Keybind.MoveRight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974810
+    m_Key: Keybind.Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974811
+    m_Key: Keybind.Walk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974812
+    m_Key: Keybind.CrouchSlide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974813
+    m_Key: Keybind.InteractRescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974814
+    m_Key: Keybind.Catch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974815
+    m_Key: Keybind.Ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974816
+    m_Key: Keybind.EmoteWheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974817
+    m_Key: Keybind.LobbyMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974818
+    m_Key: Keybind.Scoreboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974819
+    m_Key: Keybind.SpectateNext
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974820
+    m_Key: Keybind.SpectatePrevious
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974821
+    m_Key: Keybind.PauseMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974822
+    m_Key: Keybind.StartMatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974823
+    m_Key: Keybind.PushToTalk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974824
+    m_Key: Pause.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974825
+    m_Key: Pause.Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974826
+    m_Key: Pause.Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974827
+    m_Key: Pause.Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974828
+    m_Key: Pause.ReturnToLobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974829
+    m_Key: Pause.Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974830
+    m_Key: Pause.LeaveMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974831
+    m_Key: Pause.HostLeaveMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974832
+    m_Key: Pause.ReturnToLobbyMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974833
+    m_Key: Players.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974834
+    m_Key: Players.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974835
+    m_Key: Confirm.Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974836
+    m_Key: Confirm.Stay
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

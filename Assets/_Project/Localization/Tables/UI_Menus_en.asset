@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: b85c4219b0682d14aa5ec63c526449be, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 7685182907567046750
   m_TableData:
   - m_Id: 2160340992
     m_Localized: Language
@@ -26,6 +27,345 @@ MonoBehaviour:
     m_Localized: Automatic
     m_Metadata:
       m_Items: []
+  - m_Id: 283188186591232
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188325003264
+    m_Localized: Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391872
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391873
+    m_Localized: Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391874
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391875
+    m_Localized: Reset tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391876
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188333391877
+    m_Localized: Reset all {tab} settings to their defaults?
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188341780480
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780481
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780482
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780483
+    m_Localized: Native ({width} x {height})
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188341780484
+    m_Localized: Window mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780485
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780486
+    m_Localized: Borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780487
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780488
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780489
+    m_Localized: Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780490
+    m_Localized: Mobile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780491
+    m_Localized: PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780492
+    m_Localized: Frame cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780493
+    m_Localized: Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780494
+    m_Localized: Field of view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188341780495
+    m_Localized: 'Keep these display settings?
+
+      Reverting in {seconds}'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188345974784
+    m_Localized: Keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974785
+    m_Localized: Revert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974786
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974787
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974788
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974789
+    m_Localized: Interface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974790
+    m_Localized: Voice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974791
+    m_Localized: Microphone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974792
+    m_Localized: Push to talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974793
+    m_Localized: Mute {name}
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188345974794
+    m_Localized: Mouse sensitivity X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974795
+    m_Localized: Mouse sensitivity Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974796
+    m_Localized: Gamepad sensitivity X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974797
+    m_Localized: Gamepad sensitivity Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974798
+    m_Localized: Invert look Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974799
+    m_Localized: Show crosshair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974800
+    m_Localized: Action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974801
+    m_Localized: Keyboard / Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974802
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974803
+    m_Localized: 'Press a key for <b>{action}</b>
+
+      <size=60%>{cancelKey} to cancel</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188345974804
+    m_Localized: 'Press a button for <b>{action}</b>
+
+      <size=60%>Wait to cancel</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188345974805
+    m_Localized: '<b>{key}</b> is already used by <b>{action}</b>
+
+'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046750
+  - m_Id: 283188345974806
+    m_Localized: Move forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974807
+    m_Localized: Move back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974808
+    m_Localized: Move left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974809
+    m_Localized: Move right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974810
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974811
+    m_Localized: Walk (quiet)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974812
+    m_Localized: Crouch / Slide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974813
+    m_Localized: Interact / Rescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974814
+    m_Localized: Catch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974815
+    m_Localized: Ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974816
+    m_Localized: Emote wheel (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974817
+    m_Localized: Lobby menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974818
+    m_Localized: Scoreboard (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974819
+    m_Localized: Spectate next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974820
+    m_Localized: Spectate previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974821
+    m_Localized: Pause menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974822
+    m_Localized: Start match (host)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974823
+    m_Localized: Push to talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974824
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974825
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974826
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974827
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974828
+    m_Localized: Return to Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974829
+    m_Localized: Leave match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974830
+    m_Localized: Leave the match and go back to the main menu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974831
+    m_Localized: 'You are the host.
+
+      Leaving ends the match for everyone.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974832
+    m_Localized: 'End this round for everyone and go back to the lobby?
+
+      Nobody wins it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974833
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974834
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974835
+    m_Localized: Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283188345974836
+    m_Localized: Stay
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 7685182907567046750
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 283188333391877
+        - id: 283188341780483
+        - id: 283188341780495
+        - id: 283188345974793
+        - id: 283188345974803
+        - id: 283188345974804
+        - id: 283188345974805

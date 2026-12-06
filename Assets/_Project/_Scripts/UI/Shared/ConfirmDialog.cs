@@ -1,12 +1,13 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace Project.Assets._Project._Scripts.UI.Shared
 {
     // Yes/no question on a fade panel; onConfirmed runs only on confirm, onCanceled on any other close (cancel, back,
-    // a timeout closing it). A question may name its own buttons; otherwise they keep the labels set on the prefab.
+    // a timeout closing it). A question may name its own buttons; otherwise they show the default labels below.
     public class ConfirmDialog : MonoBehaviour
     {
         [SerializeField] private FadePanel _panel;
@@ -15,13 +16,13 @@ namespace Project.Assets._Project._Scripts.UI.Shared
         [SerializeField] private Button _cancelButton;
         [SerializeField] private TMP_Text _confirmLabel;
         [SerializeField] private TMP_Text _cancelLabel;
+        [SerializeField] private LocalizedString _defaultConfirmLabel = new("UI_Menus", "Confirm.Leave");
+        [SerializeField] private LocalizedString _defaultCancelLabel = new("UI_Menus", "Confirm.Stay");
 
         public event Action OnClosed;
 
         private Action _onConfirmed;
         private Action _onCanceled;
-        private string _defaultConfirmLabel;
-        private string _defaultCancelLabel;
 
         public bool IsOpen => _panel.IsShown;
 
@@ -29,16 +30,14 @@ namespace Project.Assets._Project._Scripts.UI.Shared
         {
             _confirmButton.onClick.AddListener(Confirm);
             _cancelButton.onClick.AddListener(Close);
-            _defaultConfirmLabel = _confirmLabel.text;
-            _defaultCancelLabel = _cancelLabel.text;
         }
 
         // focus starts on cancel, so a stray gamepad press doesn't confirm
         public void Open(string message, Action onConfirmed, string confirmLabel = null, string cancelLabel = null, Action onCanceled = null)
         {
             _messageText.text = message;
-            _confirmLabel.text = confirmLabel ?? _defaultConfirmLabel;
-            _cancelLabel.text = cancelLabel ?? _defaultCancelLabel;
+            _confirmLabel.text = confirmLabel ?? _defaultConfirmLabel.GetLocalizedString();
+            _cancelLabel.text = cancelLabel ?? _defaultCancelLabel.GetLocalizedString();
             _onConfirmed = onConfirmed;
             _onCanceled = onCanceled;
             _panel.Show();

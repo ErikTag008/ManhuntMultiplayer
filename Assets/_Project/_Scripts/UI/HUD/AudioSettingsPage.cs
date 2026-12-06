@@ -1,3 +1,4 @@
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Settings;
 using Project.Assets._Project._Scripts.UI.Shared;
 using Project.Assets._Project._Scripts.Voice;
@@ -5,6 +6,7 @@ using Reflex.Attributes;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.UI.HUD
 {
@@ -17,6 +19,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         [Inject] private readonly GameSettingsService _settings;
         [Inject] private readonly VoiceMuteList _muteList;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField] private Transform _container;
         [SerializeField] private SliderRow _sliderRowPrefab;
         [SerializeField] private ToggleRow _toggleRowPrefab;
@@ -24,18 +27,19 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // routed to the SFX and UI mixer groups
         [SerializeField] private AudioSource _effectsPreviewSource;
         [SerializeField] private AudioSource _interfacePreviewSource;
-        [SerializeField] private string _masterLabel = "Master";
-        [SerializeField] private string _musicLabel = "Music";
-        [SerializeField] private string _sfxLabel = "Effects";
-        [SerializeField] private string _uiLabel = "Interface";
-        [SerializeField] private string _voiceLabel = "Voice";
-        [SerializeField] private string _micLabel = "Microphone";
-        [SerializeField] private string _pushToTalkLabel = "Push to talk";
-        // {0} is the player's name
-        [SerializeField] private string _muteLabelFormat = "Mute {0}";
+        [SerializeField] private LocalizedString _masterLabel = new("UI_Menus", "Settings.Audio.Master");
+        [SerializeField] private LocalizedString _musicLabel = new("UI_Menus", "Settings.Audio.Music");
+        [SerializeField] private LocalizedString _sfxLabel = new("UI_Menus", "Settings.Audio.Effects");
+        [SerializeField] private LocalizedString _uiLabel = new("UI_Menus", "Settings.Audio.Interface");
+        [SerializeField] private LocalizedString _voiceLabel = new("UI_Menus", "Settings.Audio.Voice");
+        [SerializeField] private LocalizedString _micLabel = new("UI_Menus", "Settings.Audio.Microphone");
+        [SerializeField] private LocalizedString _pushToTalkLabel = new("UI_Menus", "Settings.Audio.PushToTalk");
+        // {name} is the player's name
+        [SerializeField] private LocalizedString _muteLabelFormat = new("UI_Menus", "Settings.Audio.Mute");
         [SerializeField] private string _percentFormat = "{0:0}%";
 
         private readonly List<ToggleRow> _muteRows = new();
+        private readonly Dictionary<string, object> _textArguments = new();
         private SliderRow _masterRow;
         private SliderRow _musicRow;
         private SliderRow _sfxRow;
@@ -51,6 +55,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             if (!_isBuilt) Build();
             _settings.OnChanged += HandleSettingsChanged;
             _muteList.OnPeersChanged += RebuildMuteRows;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
+            RefreshLabels();
             Refresh();
             RebuildMuteRows();
         }
@@ -58,31 +64,48 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private void Build()
         {
             _isBuilt = true;
-            _masterRow = CreateRow(_masterLabel, (values, volume) => values.MasterVolume = volume);
-            _musicRow = CreateRow(_musicLabel, (values, volume) => values.MusicVolume = volume);
-            _sfxRow = CreateRow(_sfxLabel, (values, volume) => values.SfxVolume = volume);
+            _masterRow = CreateRow((values, volume) => values.MasterVolume = volume);
+            _musicRow = CreateRow((values, volume) => values.MusicVolume = volume);
+            _sfxRow = CreateRow((values, volume) => values.SfxVolume = volume);
             _sfxRow.OnValueChanged += _ => PlayPreview(_effectsPreviewSource, false);
-            _uiRow = CreateRow(_uiLabel, (values, volume) => values.UiVolume = volume);
+            _uiRow = CreateRow((values, volume) => values.UiVolume = volume);
             _uiRow.OnValueChanged += _ => PlayPreview(_interfacePreviewSource, true);
-            _voiceRow = CreateRow(_voiceLabel, (values, volume) => values.VoiceVolume = volume);
-            _micRow = CreateToggleRow(_micLabel, (values, isOn) => values.IsMicOn = isOn);
-            _pushToTalkRow = CreateToggleRow(_pushToTalkLabel, (values, isOn) => values.IsPushToTalk = isOn);
+            _voiceRow = CreateRow((values, volume) => values.VoiceVolume = volume);
+            _micRow = CreateToggleRow((values, isOn) => values.IsMicOn = isOn);
+            _pushToTalkRow = CreateToggleRow((values, isOn) => values.IsPushToTalk = isOn);
         }
 
-        private SliderRow CreateRow(string label, Action<GameSettingsValues, float> apply)
+        // labels come from RefreshLabels, so they follow the language
+        private SliderRow CreateRow(Action<GameSettingsValues, float> apply)
         {
             var row = Instantiate(_sliderRowPrefab, _container);
-            row.Setup(label, 0f, 1f, false, volume => string.Format(_percentFormat, volume * PercentScale));
+            row.Setup(string.Empty, 0f, 1f, false, volume => string.Format(_percentFormat, volume * PercentScale));
             row.OnValueChanged += volume => _settings.Change(SettingsCategory.Audio, values => apply(values, volume));
             return row;
         }
 
-        private ToggleRow CreateToggleRow(string label, Action<GameSettingsValues, bool> apply)
+        private ToggleRow CreateToggleRow(Action<GameSettingsValues, bool> apply)
         {
             var row = Instantiate(_toggleRowPrefab, _container);
-            row.Setup(label);
             row.OnToggled += isOn => _settings.Change(SettingsCategory.Audio, values => apply(values, isOn));
             return row;
+        }
+
+        private void RefreshLabels()
+        {
+            _masterRow.SetLabel(_masterLabel.GetLocalizedString());
+            _musicRow.SetLabel(_musicLabel.GetLocalizedString());
+            _sfxRow.SetLabel(_sfxLabel.GetLocalizedString());
+            _uiRow.SetLabel(_uiLabel.GetLocalizedString());
+            _voiceRow.SetLabel(_voiceLabel.GetLocalizedString());
+            _micRow.Setup(_micLabel.GetLocalizedString());
+            _pushToTalkRow.Setup(_pushToTalkLabel.GetLocalizedString());
+        }
+
+        private void HandleLanguageChanged()
+        {
+            RefreshLabels();
+            RebuildMuteRows();
         }
 
         // after the row's own handler, so the mixer already has the new level; rate-limited so a drag doesn't stack samples
@@ -107,11 +130,18 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             {
                 ulong clientId = peer.ClientId;
                 var row = Instantiate(_toggleRowPrefab, _container);
-                row.Setup(string.Format(_muteLabelFormat, peer.DisplayName));
+                row.Setup(FormatMuteLabel(peer.DisplayName));
                 row.SetIsOnWithoutNotify(_muteList.IsMuted(clientId));
                 row.OnToggled += isMuted => _muteList.SetMuted(clientId, isMuted);
                 _muteRows.Add(row);
             }
+        }
+
+        private string FormatMuteLabel(string playerName)
+        {
+            _textArguments.Clear();
+            _textArguments["name"] = playerName;
+            return _muteLabelFormat.GetLocalizedString(_textArguments);
         }
 
         private void HandleSettingsChanged(SettingsCategory category)
@@ -135,6 +165,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         {
             _settings.OnChanged -= HandleSettingsChanged;
             _muteList.OnPeersChanged -= RebuildMuteRows;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
         }
     }
 }

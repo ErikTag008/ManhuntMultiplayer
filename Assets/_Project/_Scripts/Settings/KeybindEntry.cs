@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Settings
 {
@@ -8,7 +9,7 @@ namespace Project.Assets._Project._Scripts.Settings
     [Serializable]
     public class KeybindEntry
     {
-        [field: SerializeField] public string DisplayName { get; private set; }
+        [field: SerializeField] public LocalizedString DisplayName { get; private set; }
         [field: SerializeField] public InputActionReference Action { get; private set; }
         [field: SerializeField] public string CompositePart { get; private set; }
         [field: SerializeField] public bool HasGamepadBinding { get; private set; } = true;

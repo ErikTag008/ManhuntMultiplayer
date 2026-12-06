@@ -29,6 +29,9 @@ namespace Project.Assets._Project._Scripts.UI.Shared
             _slider.wholeNumbers = isWholeNumbers;
         }
 
+        // for a label that changes after Setup, such as a translated one
+        public void SetLabel(string label) => _label.text = label;
+
         public void SetValueWithoutNotify(float value)
         {
             _slider.SetValueWithoutNotify(value);
