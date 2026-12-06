@@ -8,6 +8,8 @@ namespace Project.Assets._Project._Scripts.Networking
     // Direct UnityTransport connection (localhost / LAN); used for development and Multiplayer Play Mode
     public class LocalConnectionService : ConnectionServiceBase
     {
+        private const string AddressArgumentName = "address";
+
         public LocalConnectionService(ConnectionSettings settings) : base(settings) { }
 
         // Visibility only matters to the lobby directory; a local host is reachable by address either way
@@ -38,7 +40,7 @@ namespace Project.Assets._Project._Scripts.Networking
 
             if (!ConnectionTarget.TryParse(target, _settings.Address, _settings.Port, out var address, out var port))
             {
-                return Fail(string.Format(_settings.InvalidAddressReasonFormat, target));
+                return Fail(_settings.InvalidAddressReasonFormat, AddressArgumentName, target);
             }
             ConfigureTransport(networkManager, address, port);
 

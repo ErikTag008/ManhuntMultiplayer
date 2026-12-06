@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Errors_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 7d8bb2658779b714bb8a774cdb178651, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 7685182907567046754
+  m_TableData:
+  - m_Id: 1636052992
+    m_Localized: Could not create the lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1698967552
+    m_Localized: Could not join the lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1698967553
+    m_Localized: Timed out after {seconds}s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 1703161856
+    m_Localized: '"{address}" is not a valid address'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 1703161857
+    m_Localized: Steam is not running
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1703161858
+    m_Localized: The lobby no longer exists
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1703161859
+    m_Localized: Lobby is full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1703161860
+    m_Localized: You can't join this lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1703161861
+    m_Localized: '"{lobbyId}" is not a valid lobby'
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 1703161862
+    m_Localized: Left the session
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1703161863
+    m_Localized: Connection closed
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182907567046754
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 1698967553
+        - id: 1703161856
+        - id: 1703161861

@@ -21,7 +21,7 @@ namespace Project.Assets._Project._Scripts.Networking
         private bool _isReady;
         private ulong _localSteamId;
         private string _localName;
-        private string _failureReason;
+        private bool _hasFailedToStart;
         private ulong _pendingLobbyId;
         private Lobby? _currentLobby;
 
@@ -36,8 +36,8 @@ namespace Project.Assets._Project._Scripts.Networking
         public bool IsReady => _isReady;
         public ulong LocalSteamId => _localSteamId;
         public string LocalName => _localName;
-        // Why Steam isn't ready, for the menu to show; null when it is (or when not in Steam mode)
-        public string FailureReason => _failureReason;
+        // Why Steam isn't ready, for the menu to show in the current language; null when it is (or when not in Steam mode)
+        public string FailureReason => _hasFailedToStart ? _settings.SteamNotRunningReason.GetLocalizedString() : null;
         // The Steam lobby this player is in, kept by SteamConnectionService; SteamLobbyDirectory updates the hosted one's data
         public Lobby? CurrentLobby => _currentLobby;
 
@@ -72,7 +72,7 @@ namespace Project.Assets._Project._Scripts.Networking
             }
             catch (Exception exception)
             {
-                _failureReason = _settings.SteamNotRunningReason;
+                _hasFailedToStart = true;
                 EUtils.Logger.LogWarning($"[SteamPlatform] Steam could not start: {exception.Message}");
                 return;
             }

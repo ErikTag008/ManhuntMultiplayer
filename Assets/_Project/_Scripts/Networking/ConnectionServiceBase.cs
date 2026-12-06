@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Networking
 {
@@ -11,8 +12,7 @@ namespace Project.Assets._Project._Scripts.Networking
     // Subclasses pick the transport and how Host/Join reach the other side.
     public abstract class ConnectionServiceBase : IConnectionService
     {
-        private const string LeftReason = "Left the session";
-        private const string StoppedReason = "Connection closed";
+        private const string TimeoutArgumentName = "seconds";
 
         protected readonly ConnectionSettings _settings;
         private readonly Action<NetworkManager.ConnectionApprovalRequest, NetworkManager.ConnectionApprovalResponse> _approvalCallback;
@@ -23,6 +23,7 @@ namespace Project.Assets._Project._Scripts.Networking
         // who each connected client is on the platform (GetPlayerKey), so a kick can keep them out of this hosted session
         private readonly Dictionary<ulong, string> _playerKeys = new();
         private readonly HashSet<string> _kickedPlayerKeys = new();
+        private readonly Dictionary<string, object> _reasonArguments = new();
 
         public event Action<string> OnDisconnected;
 
@@ -106,6 +107,12 @@ namespace Project.Assets._Project._Scripts.Networking
             _lastFailureReason = reason;
             return false;
         }
+
+        // Translated now, in the language chosen when the attempt failed
+        protected bool Fail(LocalizedString reason) => Fail(reason.GetLocalizedString());
+
+        protected bool Fail(LocalizedString reasonFormat, string argumentName, object argument) =>
+            Fail(FormatReason(reasonFormat, argumentName, argument));
 
         // Shutdown() only completes on Netcode's next network update, so a Host/Join right after a failed join or Leave() waits for it
         protected async UniTask<NetworkManager> GetIdleNetworkManager(CancellationToken token)
@@ -197,7 +204,7 @@ namespace Project.Assets._Project._Scripts.Networking
                 // a rejected approval (e.g. a full lobby) arrives as the disconnect reason
                 var reason = winnerIndex == 0
                     ? GetDisconnectReason(networkManager)
-                    : string.Format(_settings.JoinTimedOutReasonFormat, _settings.ConnectTimeoutInSeconds);
+                    : FormatReason(_settings.JoinTimedOutReasonFormat, TimeoutArgumentName, _settings.ConnectTimeoutInSeconds);
                 EUtils.Logger.LogWarning($"{LogPrefix} Could not join {target}. {reason}");
                 return Fail(reason);
             }
@@ -279,7 +286,7 @@ namespace Project.Assets._Project._Scripts.Networking
 
         private void HandleSessionStopped(bool wasHost)
         {
-            var reason = _isLeaving ? LeftReason : GetDisconnectReason(_sessionNetworkManager);
+            var reason = _isLeaving ? _settings.LeftReason.GetLocalizedString() : GetDisconnectReason(_sessionNetworkManager);
 
             _sessionNetworkManager.OnClientStopped -= HandleSessionStopped;
             _sessionNetworkManager = null;
@@ -291,10 +298,18 @@ namespace Project.Assets._Project._Scripts.Networking
             OnDisconnected?.Invoke(reason);
         }
 
-        private static string GetDisconnectReason(NetworkManager networkManager)
+        // a reason from the host arrives already written, in the host's language (L10N-3 sends keys instead)
+        private string GetDisconnectReason(NetworkManager networkManager)
         {
             var reason = networkManager.DisconnectReason;
-            return string.IsNullOrEmpty(reason) ? StoppedReason : reason;
+            return string.IsNullOrEmpty(reason) ? _settings.ConnectionClosedReason.GetLocalizedString() : reason;
+        }
+
+        private string FormatReason(LocalizedString reasonFormat, string argumentName, object argument)
+        {
+            _reasonArguments.Clear();
+            _reasonArguments[argumentName] = argument;
+            return reasonFormat.GetLocalizedString(_reasonArguments);
         }
     }
 }

@@ -7,6 +7,7 @@ using System.Globalization;
 using System.Threading;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Networking
 {
@@ -16,6 +17,7 @@ namespace Project.Assets._Project._Scripts.Networking
     {
         // Steam avatars are RGBA, one byte per channel
         private const int SteamAvatarBytesPerPixel = 4;
+        private const string LobbyIdArgumentName = "lobbyId";
 
         private readonly SteamPlatform _steamPlatform;
 
@@ -32,7 +34,7 @@ namespace Project.Assets._Project._Scripts.Networking
         public override async UniTask<bool> Host(LobbyConfig config, CancellationToken token)
         {
             ClearFailure();
-            if (!_steamPlatform.IsReady) return Fail(_steamPlatform.FailureReason ?? _settings.SteamNotRunningReason);
+            if (!_steamPlatform.IsReady) return Fail(_steamPlatform.FailureReason ?? _settings.SteamNotRunningReason.GetLocalizedString());
 
             var networkManager = await GetIdleNetworkManager(token);
             if (networkManager == null) return Fail(_settings.HostFailedReason);
@@ -90,8 +92,8 @@ namespace Project.Assets._Project._Scripts.Networking
         public override async UniTask<bool> Join(string target, CancellationToken token)
         {
             ClearFailure();
-            if (!_steamPlatform.IsReady) return Fail(_steamPlatform.FailureReason ?? _settings.SteamNotRunningReason);
-            if (!SteamLobbyId.TryParse(target, out var lobbyId)) return Fail(string.Format(_settings.InvalidLobbyIdReasonFormat, target));
+            if (!_steamPlatform.IsReady) return Fail(_steamPlatform.FailureReason ?? _settings.SteamNotRunningReason.GetLocalizedString());
+            if (!SteamLobbyId.TryParse(target, out var lobbyId)) return Fail(_settings.InvalidLobbyIdReasonFormat, LobbyIdArgumentName, target);
 
             var networkManager = await GetIdleNetworkManager(token);
             if (networkManager == null) return Fail(_settings.JoinFailedReason);
@@ -249,10 +251,10 @@ namespace Project.Assets._Project._Scripts.Networking
             return false;
         }
 
-        private string GetRoomEnterReason(RoomEnter result) => result switch
+        private LocalizedString GetRoomEnterReason(RoomEnter result) => result switch
         {
             RoomEnter.DoesntExist => _settings.LobbyNotFoundReason,
-            RoomEnter.Full => _settings.LobbyFullReason,
+            RoomEnter.Full => _settings.SteamLobbyFullReason,
             RoomEnter.NotAllowed or RoomEnter.Banned => _settings.JoinDeniedReason,
             _ => _settings.JoinFailedReason
         };

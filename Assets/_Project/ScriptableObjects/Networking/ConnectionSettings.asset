@@ -27,11 +27,108 @@ MonoBehaviour:
   <AdvertStaleAgeInSeconds>k__BackingField: 8
   <LocalRegionLabel>k__BackingField: Local
   <LobbyFullReason>k__BackingField: Lobby is full
-  <HostFailedReason>k__BackingField: Could not create the lobby
-  <JoinFailedReason>k__BackingField: Could not join the lobby
-  <JoinTimedOutReasonFormat>k__BackingField: Timed out after {0}s
-  <InvalidAddressReasonFormat>k__BackingField: '"{0}" is not a valid address'
-  <SteamNotRunningReason>k__BackingField: Steam is not running
-  <LobbyNotFoundReason>k__BackingField: The lobby no longer exists
-  <JoinDeniedReason>k__BackingField: You can't join this lobby
-  <InvalidLobbyIdReasonFormat>k__BackingField: '"{0}" is not a valid lobby'
+  <RoundStartingReason>k__BackingField: The next round is starting, try again in a moment
+  <KickedReason>k__BackingField: You were kicked by the host
+  <KickedRejoinReason>k__BackingField: The host kicked you from this lobby
+  <HostFailedReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1636052992
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <JoinFailedReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1698967552
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <JoinTimedOutReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1698967553
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <InvalidAddressReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161856
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <SteamNotRunningReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161857
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <LobbyNotFoundReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161858
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <SteamLobbyFullReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161859
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <JoinDeniedReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161860
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <InvalidLobbyIdReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161861
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <LeftReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161862
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <ConnectionClosedReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161863
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
