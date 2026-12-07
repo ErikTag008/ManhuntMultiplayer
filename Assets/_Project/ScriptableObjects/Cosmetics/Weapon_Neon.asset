@@ -13,10 +13,22 @@ MonoBehaviour:
   m_Name: Weapon_Neon
   m_EditorClassIdentifier: Project.Core::Project.Assets._Project._Scripts.Cosmetics.CosmeticItem
   <Id>k__BackingField: 3
-  <DisplayName>k__BackingField: Neon
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:c274fdce12738fa4b84d7dd5151cee61
+    m_TableEntryReference:
+      m_KeyId: 1506029575
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Slot>k__BackingField: 0
   <Price>k__BackingField: 250
   <IsDefault>k__BackingField: 0
   <MaterialOverride>k__BackingField: {fileID: 2100000, guid: c17cd4f6f296aa24ab8f43e6c749ec12, type: 2}
   <AttachmentPrefab>k__BackingField: {fileID: 0}
   <Anchor>k__BackingField: 0
+  <Icon>k__BackingField: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

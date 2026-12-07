@@ -583,6 +583,10 @@ MonoBehaviour:
     m_Localized: '{0}: open the menu to answer'
     m_Metadata:
       m_Items: []
+  - m_Id: 662137861320704
+    m_Localized: Manhunt lobby
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

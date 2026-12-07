@@ -59,7 +59,7 @@ namespace Project.Assets._Project.Tests.EditMode
             CollectionAssert.Contains(maxPlayerOptions, config.MaxPlayers);
             CollectionAssert.Contains(hideOptions, config.HideDurationInSeconds);
             CollectionAssert.Contains(roundOptions, config.RoundDurationInSeconds);
-            Assert.AreEqual(_data.DefaultName, config.Name.ToString());
+            Assert.AreEqual(_data.GetDefaultName(), config.Name.ToString());
             Assert.AreEqual(LobbyVisibility.Public, config.Visibility);
             Assert.AreEqual(GameMode.Classic, config.Mode);
         }
@@ -116,7 +116,7 @@ namespace Project.Assets._Project.Tests.EditMode
         [TestCase("   ")]
         public void SanitizeName_UsesTheDefaultForBlankNames(string name)
         {
-            Assert.AreEqual(_data.DefaultName, _data.SanitizeName(name));
+            Assert.AreEqual(_data.GetDefaultName(), _data.SanitizeName(name));
         }
 
         [Test]

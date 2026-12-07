@@ -551,6 +551,10 @@ MonoBehaviour:
     m_Key: Invite.OpenMenuHint
     m_Metadata:
       m_Items: []
+  - m_Id: 662137861320704
+    m_Key: HostLobby.DefaultName
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

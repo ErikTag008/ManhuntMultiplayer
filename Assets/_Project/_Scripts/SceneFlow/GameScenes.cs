@@ -36,9 +36,7 @@ namespace Project.Assets._Project._Scripts.SceneFlow
         public string GetMapDisplayName(int index)
         {
             var map = GetMap(index);
-            if (map == null) return string.Empty;
-
-            return string.IsNullOrEmpty(map.DisplayName) ? map.SceneName : map.DisplayName;
+            return map != null ? map.GetDisplayName() : string.Empty;
         }
 
         // null when the map has no preview

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Cosmetics
 {
@@ -9,7 +10,7 @@ namespace Project.Assets._Project._Scripts.Cosmetics
     public class CosmeticItem : ScriptableObject
     {
         [field: SerializeField] public int Id { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
+        [field: SerializeField] public LocalizedString DisplayName { get; private set; }
         [field: SerializeField] public CosmeticSlot Slot { get; private set; }
         [field: SerializeField, Min(0)] public int Price { get; private set; }
         // always owned, and what a slot falls back to when the saved pick is missing or not owned
@@ -21,6 +22,8 @@ namespace Project.Assets._Project._Scripts.Cosmetics
         [field: SerializeField] public CosmeticAnchor Anchor { get; private set; } = CosmeticAnchor.Head;
         // optional shop tile picture; empty uses one rendered from the item on its model
         [field: SerializeField] public Texture Icon { get; private set; }
+
+        public string GetDisplayName() => DisplayName.IsEmpty ? string.Empty : DisplayName.GetLocalizedString();
     }
 
     // The CharacterRig bone an outfit attachment sits on

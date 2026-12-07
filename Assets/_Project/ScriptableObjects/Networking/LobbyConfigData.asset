@@ -12,9 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ad14e11760b9c04cae060a9a2d71036, type: 3}
   m_Name: LobbyConfigData
   m_EditorClassIdentifier: Project.Networking::Project.Assets._Project._Scripts.Networking.LobbyConfigData
-  <DefaultName>k__BackingField: Manhunt lobby
+  <DefaultName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:b85c4219b0682d14aa5ec63c526449be
+    m_TableEntryReference:
+      m_KeyId: 662137861320704
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <MaxNameLength>k__BackingField: 32
   <DefaultVisibility>k__BackingField: 0
+  <DefaultMode>k__BackingField: 0
   <DefaultMapIndex>k__BackingField: 0
   <MinMaxPlayers>k__BackingField: 4
   <MaxMaxPlayers>k__BackingField: 10
@@ -28,3 +37,6 @@ MonoBehaviour:
   <MaxRoundDurationInSeconds>k__BackingField: 600
   <DefaultRoundDurationInSeconds>k__BackingField: 300
   <RoundDurationStepInSeconds>k__BackingField: 30
+  references:
+    version: 2
+    RefIds: []

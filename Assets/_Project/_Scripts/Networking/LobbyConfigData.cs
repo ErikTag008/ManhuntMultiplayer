@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Project.Assets._Project._Scripts.Networking
 {
@@ -10,7 +11,8 @@ namespace Project.Assets._Project._Scripts.Networking
         // float steps don't add up exactly, so the last value may land just past the max
         private const float RangeTolerance = 0.001f;
 
-        [field: SerializeField] public string DefaultName { get; private set; } = "Manhunt lobby";
+        // the name in the host's language when a lobby is made; once made it's the host's text, like a typed name
+        [field: SerializeField] public LocalizedString DefaultName { get; private set; } = new("UI_Menus", "HostLobby.DefaultName");
         [field: SerializeField, Min(1)] public int MaxNameLength { get; private set; } = 32;
         [field: SerializeField] public LobbyVisibility DefaultVisibility { get; private set; } = LobbyVisibility.Public;
         [field: SerializeField] public GameMode DefaultMode { get; private set; } = GameMode.Classic;
@@ -33,7 +35,7 @@ namespace Project.Assets._Project._Scripts.Networking
 
         public LobbyConfig CreateDefault() => new()
         {
-            Name = LobbyConfig.ToName(DefaultName),
+            Name = LobbyConfig.ToName(GetDefaultName()),
             Visibility = DefaultVisibility,
             Mode = DefaultMode,
             MaxPlayers = DefaultMaxPlayers,
@@ -46,10 +48,12 @@ namespace Project.Assets._Project._Scripts.Networking
         public string SanitizeName(string name)
         {
             var trimmed = name == null ? string.Empty : name.Trim();
-            if (trimmed.Length == 0) return DefaultName;
+            if (trimmed.Length == 0) return GetDefaultName();
 
             return trimmed.Length > MaxNameLength ? trimmed.Substring(0, MaxNameLength).TrimEnd() : trimmed;
         }
+
+        public string GetDefaultName() => DefaultName.IsEmpty ? string.Empty : DefaultName.GetLocalizedString();
 
         public void GetMaxPlayerOptions(List<int> results) => FillRange(MinMaxPlayers, MaxMaxPlayers, MaxPlayersStep, results);
 

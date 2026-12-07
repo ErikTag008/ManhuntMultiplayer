@@ -210,7 +210,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             _pendingPurchase = _pickedItem;
             _textArguments.Clear();
-            _textArguments["item"] = _pickedItem.DisplayName;
+            _textArguments["item"] = _pickedItem.GetDisplayName();
             _textArguments["price"] = _pickedItem.Price;
             _confirmDialog.Open(_buyConfirmFormat.GetLocalizedString(_textArguments), BuyPendingPurchase,
                 _buyConfirmLabel.GetLocalizedString(), _buyCancelLabel.GetLocalizedString());
@@ -260,7 +260,7 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             // the status is worked out first, since a price fills the same arguments
             string status = GetItemStatus(item);
             _textArguments.Clear();
-            _textArguments["name"] = item.DisplayName;
+            _textArguments["name"] = item.GetDisplayName();
             _textArguments["status"] = status;
             return _itemLabelFormat.GetLocalizedString(_textArguments);
         }

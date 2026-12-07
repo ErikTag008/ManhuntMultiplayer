@@ -57,6 +57,8 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private ChoiceRow _roundLengthRow;
         private ChoiceRow _hideTimeRow;
         private bool _isBuilt;
+        // the default name as last shown, so a language change only replaces a name the player hasn't edited
+        private string _shownDefaultName;
 
         private void Start()
         {
@@ -90,7 +92,10 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
         private void HandleLanguageChanged()
         {
-            if (_isBuilt) RefreshLabels();
+            if (!_isBuilt) return;
+
+            FillMapLabels();
+            RefreshLabels();
         }
 
         private void Open()
@@ -121,7 +126,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _hideTimeRow = Instantiate(_choiceRowPrefab, _container);
             RefreshLabels();
 
-            _nameRow.SetTextWithoutNotify(_lobbyConfigData.DefaultName);
+            _nameRow.SetTextWithoutNotify(_shownDefaultName);
+            // the field may cut a long translation, so what it holds is what counts as unedited
+            _shownDefaultName = _nameRow.Text;
             _modeRow.SetIndexWithoutNotify(Mathf.Max(0, _modeOptions.IndexOf(defaults.Mode)));
             _visibilityRow.SetIndexWithoutNotify(_visibilityOptions.IndexOf(defaults.Visibility));
             _maxPlayersRow.SetIndexWithoutNotify(LobbyConfigData.FindClosestIndex(_maxPlayerOptions, defaults.MaxPlayers));
@@ -133,7 +140,14 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // ChoiceRow.Setup keeps the picked index, so a language change leaves every choice as it was
         private void RefreshLabels()
         {
-            _nameRow.Setup(_nameLabel.GetLocalizedString(), _lobbyConfigData.DefaultName, _lobbyConfigData.MaxNameLength);
+            string defaultName = _lobbyConfigData.GetDefaultName();
+            _nameRow.Setup(_nameLabel.GetLocalizedString(), defaultName, _lobbyConfigData.MaxNameLength);
+            if (_shownDefaultName == null) _shownDefaultName = defaultName;
+            else if (_nameRow.Text == _shownDefaultName)
+            {
+                _nameRow.SetTextWithoutNotify(defaultName);
+                _shownDefaultName = _nameRow.Text;
+            }
 
             _labelBuffer.Clear();
             foreach (var mode in _modeOptions) _labelBuffer.Add(GetModeLabel(mode).GetLocalizedString());

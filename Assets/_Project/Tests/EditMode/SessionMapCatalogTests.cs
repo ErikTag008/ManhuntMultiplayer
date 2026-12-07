@@ -104,6 +104,16 @@ namespace Project.Assets._Project.Tests.EditMode
         }
 
         [Test]
+        public void RemoteBuiltIn_NamedInThisPlayersLanguage()
+        {
+            var catalog = new SessionMapCatalog(CreateGameScenes("Default", "Farm"), _emptyLibrary);
+            catalog.SetRemoteListings(new List<MapListing> { MapListing.BuiltIn(0, "Bauernhof"), MapListing.Bundle("dock", "Dock", "abcd") });
+
+            Assert.AreEqual("Farm", catalog.GetMapDisplayName(0));
+            Assert.AreEqual("Dock", catalog.GetMapDisplayName(1));
+        }
+
+        [Test]
         public void ClearRemoteListings_WhenNotMirroring_NoChange()
         {
             var catalog = new SessionMapCatalog(CreateGameScenes("Default"), _emptyLibrary);
@@ -157,12 +167,13 @@ namespace Project.Assets._Project.Tests.EditMode
             return gameScenes;
         }
 
-        private MapDefinition CreateMap(string displayName)
+        // with no table entry the map is named after its scene
+        private MapDefinition CreateMap(string sceneName)
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             _created.Add(map);
             var serializedMap = new SerializedObject(map);
-            serializedMap.FindProperty("<DisplayName>k__BackingField").stringValue = displayName;
+            serializedMap.FindProperty("<Scene>k__BackingField").stringValue = $"Assets/Scenes/{sceneName}.unity";
             serializedMap.ApplyModifiedPropertiesWithoutUndo();
             return map;
         }

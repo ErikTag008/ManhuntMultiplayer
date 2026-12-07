@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English
   m_GUID: 25efcd6c1047e9c43beb7c70eb949550
   m_SerializeEntries:
+  - m_GUID: 10f42c1416fc83a4db33494fbc3de10f
+    m_Address: Cosmetics_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 42fef045ebe79e84eb2ba29b8774fbd3
     m_Address: UI_HUD_en
     m_ReadOnly: 1
@@ -38,6 +45,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c13a88ab3cd58e84592d40460a4d9d2f
     m_Address: UI_Menus_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dafbf3f064d591d439376c989879c9e6
+    m_Address: Maps_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

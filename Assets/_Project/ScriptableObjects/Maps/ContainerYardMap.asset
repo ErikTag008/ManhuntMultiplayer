@@ -12,6 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d7f7be8f9f56442a86f130d4596d7b, type: 3}
   m_Name: ContainerYardMap
   m_EditorClassIdentifier: Project.SceneFlow::Project.Assets._Project._Scripts.SceneFlow.MapDefinition
-  <DisplayName>k__BackingField: Container Yard
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:a2bb342446614a54a84d110e3a3fec52
+    m_TableEntryReference:
+      m_KeyId: 449064960
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Scene>k__BackingField: Assets/_Project/Scenes/4_ContainerYardScene.unity
   <Preview>k__BackingField: {fileID: 2800000, guid: 5e2f9ce894be9664aa6503e2caf77733, type: 3}
+  references:
+    version: 2
+    RefIds: []

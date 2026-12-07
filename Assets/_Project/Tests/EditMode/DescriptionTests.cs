@@ -1,7 +1,10 @@
 using NUnit.Framework;
+using Project.Assets._Project._Scripts.Cosmetics;
+using Project.Assets._Project._Scripts.Networking;
 using Project.Assets._Project._Scripts.Player.Abilities;
 using Project.Assets._Project._Scripts.Player.Drops;
 using Project.Assets._Project._Scripts.Player.Emotes;
+using Project.Assets._Project._Scripts.SceneFlow;
 using Project.Assets._Project._Scripts.UI.HUD;
 using System.Collections.Generic;
 using UnityEditor;
@@ -60,6 +63,14 @@ namespace Project.Assets._Project.Tests.EditMode
                     if (emote != null) AssertHasEnglishText(emote.DisplayName, $"{emote.name} name");
                 }
             }
+        }
+
+        [Test]
+        public void CosmeticsMapsAndDefaultLobbyName_AllHaveEnglishText()
+        {
+            foreach (var item in LoadAll<CosmeticItem>()) AssertHasEnglishText(item.DisplayName, $"{item.name} name");
+            foreach (var map in LoadAll<MapDefinition>()) AssertHasEnglishText(map.DisplayName, $"{map.name} name");
+            foreach (var data in LoadAll<LobbyConfigData>()) AssertHasEnglishText(data.DefaultName, $"{data.name} default name");
         }
 
         [Test]

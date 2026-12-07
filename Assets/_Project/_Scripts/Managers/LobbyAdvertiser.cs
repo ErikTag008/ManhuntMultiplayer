@@ -101,8 +101,9 @@ namespace Project.Assets._Project._Scripts.Managers
         // Assigning teams comes just before the vote's pick, so there the selection may be empty or last round's until loading starts
         private string GetAdvertisedMapName(LobbyConfig config, bool isInProgress)
         {
-            var playedMapName = _mapCatalog.SelectedMap.DisplayName.ToString();
-            return isInProgress && !string.IsNullOrEmpty(playedMapName) ? playedMapName : _mapCatalog.GetMapDisplayName(config.MapIndex);
+            var playedMap = _mapCatalog.SelectedMap;
+            bool hasPlayedMap = playedMap.IsBundle || !playedMap.DisplayName.IsEmpty;
+            return isInProgress && hasPlayedMap ? _mapCatalog.GetDisplayName(playedMap) : _mapCatalog.GetMapDisplayName(config.MapIndex);
         }
 
         public override void OnNetworkDespawn()

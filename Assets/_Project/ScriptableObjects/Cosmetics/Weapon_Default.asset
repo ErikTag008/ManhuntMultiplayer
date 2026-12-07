@@ -13,10 +13,22 @@ MonoBehaviour:
   m_Name: Weapon_Default
   m_EditorClassIdentifier: Project.Core::Project.Assets._Project._Scripts.Cosmetics.CosmeticItem
   <Id>k__BackingField: 1
-  <DisplayName>k__BackingField: Default
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:c274fdce12738fa4b84d7dd5151cee61
+    m_TableEntryReference:
+      m_KeyId: 1506029573
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Slot>k__BackingField: 0
   <Price>k__BackingField: 0
   <IsDefault>k__BackingField: 1
   <MaterialOverride>k__BackingField: {fileID: 0}
   <AttachmentPrefab>k__BackingField: {fileID: 0}
   <Anchor>k__BackingField: 0
+  <Icon>k__BackingField: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

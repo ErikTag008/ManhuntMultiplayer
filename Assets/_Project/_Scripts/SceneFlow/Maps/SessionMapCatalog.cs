@@ -41,7 +41,12 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
         // Server only: the map the current round was started on
         public MapListing SelectedMap => _selectedMap;
 
-        public string GetMapDisplayName(int index) => GetListing(index).DisplayName.ToString();
+        public string GetMapDisplayName(int index) => GetDisplayName(GetListing(index));
+
+        // a built-in map is named in this player's language, not in the one the listing was made or sent in;
+        // a bundle map keeps the title its maker gave it
+        public string GetDisplayName(MapListing listing) =>
+            listing.IsBundle ? listing.DisplayName.ToString() : _gameScenes.GetMapDisplayName(listing.BuiltInIndex);
 
         // null when the map has no preview, or it's a bundle map this machine doesn't have the same file of
         public Texture2D GetMapPreview(int index)
