@@ -8,13 +8,13 @@ namespace Project.Assets._Project.Tests.EditMode
     {
         private readonly List<LobbyListing> _results = new();
 
-        private static LobbyListing CreateListing(string name, string region = "Local", string map = "Woods", int players = 2, int maxPlayers = 10,
+        private static LobbyListing CreateListing(string name, string region = "Local", string mapKey = "builtin:0", int players = 2, int maxPlayers = 10,
             bool isInProgress = false, LobbyVisibility visibility = LobbyVisibility.Public, int ping = LobbyListing.UnknownPing) => new()
         {
             Id = name,
             Name = name,
             Region = region,
-            MapName = map,
+            MapKey = mapKey,
             PlayerCount = players,
             MaxPlayers = maxPlayers,
             IsInProgress = isInProgress,
@@ -47,11 +47,20 @@ namespace Project.Assets._Project.Tests.EditMode
         }
 
         [Test]
-        public void MapName_KeepsOnlyThatMap()
+        public void MapKey_KeepsOnlyThatMap()
         {
-            var source = new[] { CreateListing("A", map: "Woods"), CreateListing("B", map: "Town") };
+            var source = new[] { CreateListing("A", mapKey: "builtin:0"), CreateListing("B", mapKey: "builtin:1"), CreateListing("C", mapKey: "bundle:town") };
 
-            CollectionAssert.AreEqual(new[] { "B" }, ApplyAndGetNames(source, new LobbyListFilter { MapName = "Town" }));
+            CollectionAssert.AreEqual(new[] { "B" }, ApplyAndGetNames(source, new LobbyListFilter { MapKey = "builtin:1" }));
+        }
+
+        [Test]
+        public void MapKey_IgnoresTheHostsMapName()
+        {
+            var host = CreateListing("A", mapKey: "builtin:1");
+            host.MapName = "Stadt";
+
+            CollectionAssert.AreEqual(new[] { "A" }, ApplyAndGetNames(new[] { host }, new LobbyListFilter { MapKey = "builtin:1" }));
         }
 
         [Test]

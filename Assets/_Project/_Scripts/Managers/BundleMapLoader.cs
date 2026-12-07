@@ -33,11 +33,6 @@ namespace Project.Assets._Project._Scripts.Managers
         // network prefabs (in DefaultNetworkPrefabs) that rely on [Inject]
         [SerializeField] private NetworkObject _stationPrefab;
         [SerializeField] private NetworkObject _dropPickupPrefab;
-        // {0} is the map's name
-        [SerializeField] private string _missingMapReasonFormat = "You don't have the map \"{0}\".";
-        [SerializeField] private string _differentMapReasonFormat = "Your copy of the map \"{0}\" doesn't match the host's.";
-        [SerializeField] private string _brokenMapReasonFormat = "The map \"{0}\" failed to load.";
-        [SerializeField] private string _timedOutReasonFormat = "Loading the map \"{0}\" took too long.";
 
         private readonly NetworkVariable<MapListing> _listing = new();
         private readonly MapReadyTracker _readyTracker = new();
@@ -102,7 +97,7 @@ namespace Project.Assets._Project._Scripts.Managers
             await UniTask.WaitUntil(() => _readyTracker.IsComplete || Time.realtimeSinceStartup >= timeoutEndTime, cancellationToken: token);
 
             _readyTracker.CopyMissing(_clientBuffer);
-            foreach (ulong clientId in _clientBuffer) Disconnect(clientId, _timedOutReasonFormat);
+            foreach (ulong clientId in _clientBuffer) Disconnect(clientId, NetworkReason.MapTimedOut);
 
             SpawnAtMarkers<StationMarker>(_stationHandler);
             SpawnAtMarkers<DropPointMarker>(_dropPickupHandler);
@@ -281,7 +276,7 @@ namespace Project.Assets._Project._Scripts.Managers
             // a failure that comes in before the server's own load finished waits for it
             if (result == MapLoadResult.Ready || !_hasLoadedLocally) return;
 
-            Disconnect(clientId, GetReasonFormat(result));
+            Disconnect(clientId, GetReason(result));
         }
 
         // Server only: the failures held back so far now count
@@ -291,21 +286,21 @@ namespace Project.Assets._Project._Scripts.Managers
             _readyTracker.CopyFailed(_clientBuffer);
             foreach (ulong clientId in _clientBuffer)
             {
-                if (_readyTracker.TryGetResult(clientId, out var result)) Disconnect(clientId, GetReasonFormat(result));
+                if (_readyTracker.TryGetResult(clientId, out var result)) Disconnect(clientId, GetReason(result));
             }
         }
 
-        private string GetReasonFormat(MapLoadResult result) => result switch
+        private static NetworkReason GetReason(MapLoadResult result) => result switch
         {
-            MapLoadResult.Missing => _missingMapReasonFormat,
-            MapLoadResult.Different => _differentMapReasonFormat,
-            _ => _brokenMapReasonFormat
+            MapLoadResult.Missing => NetworkReason.MapMissing,
+            MapLoadResult.Different => NetworkReason.MapDifferent,
+            _ => NetworkReason.MapBroken
         };
 
-        // Server only
-        private void Disconnect(ulong clientId, string reasonFormat)
+        // Server only: the client words the reason in its own language; the map's title goes along untranslated
+        private void Disconnect(ulong clientId, NetworkReason networkReason)
         {
-            string reason = string.Format(reasonFormat, _listing.Value.DisplayName);
+            string reason = NetworkReasonCodec.Encode(networkReason, _listing.Value.DisplayName.ToString());
             EUtils.Logger.LogWarning($"[BundleMapLoader] Disconnecting client {clientId}: {reason}");
             NetworkManager.DisconnectClient(clientId, reason);
         }

@@ -39,6 +39,10 @@ namespace Project.Assets._Project._Scripts.SceneFlow
             return map != null ? map.GetDisplayName() : string.Empty;
         }
 
+        public string GetMapKey(int index) => LobbyMapKey.ForBuiltIn(index);
+
+        public string GetBuiltInMapName(int builtInIndex) => GetMapDisplayName(builtInIndex);
+
         // null when the map has no preview
         public Texture2D GetMapPreview(int index)
         {

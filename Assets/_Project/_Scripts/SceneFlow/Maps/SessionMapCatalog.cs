@@ -43,6 +43,10 @@ namespace Project.Assets._Project._Scripts.SceneFlow.Maps
 
         public string GetMapDisplayName(int index) => GetDisplayName(GetListing(index));
 
+        public string GetMapKey(int index) => LobbyMapKey.From(GetListing(index));
+
+        public string GetBuiltInMapName(int builtInIndex) => _gameScenes.GetMapDisplayName(builtInIndex);
+
         // a built-in map is named in this player's language, not in the one the listing was made or sent in;
         // a bundle map keeps the title its maker gave it
         public string GetDisplayName(MapListing listing) =>

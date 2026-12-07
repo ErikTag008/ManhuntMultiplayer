@@ -780,10 +780,6 @@ MonoBehaviour:
   _spawnDistributor: {fileID: 665817778}
   _stationPrefab: {fileID: 1892798232646125146, guid: 092b4c5a1220d8045b210124fbbc4b83, type: 3}
   _dropPickupPrefab: {fileID: 5624666847298072765, guid: c3cd0f45b1bc43b42bb14fd65d126df9, type: 3}
-  _missingMapReasonFormat: You don't have the map "{0}".
-  _differentMapReasonFormat: Your copy of the map "{0}" doesn't match the host's.
-  _brokenMapReasonFormat: The map "{0}" failed to load.
-  _timedOutReasonFormat: Loading the map "{0}" took too long.
 --- !u!1 &1175921809
 GameObject:
   m_ObjectHideFlags: 0

@@ -34,6 +34,7 @@ namespace Project.Assets._Project._Scripts.Networking
 
             SetDataIfChanged(lobby.Value, SteamLobbyData.InProgressKey, listing.IsInProgress ? SteamLobbyData.TrueValue : SteamLobbyData.FalseValue);
             SetDataIfChanged(lobby.Value, SteamLobbyData.MapNameKey, listing.MapName ?? string.Empty);
+            SetDataIfChanged(lobby.Value, SteamLobbyData.MapKeyKey, listing.MapKey ?? string.Empty);
             // only known once Steam has measured its relays, which can take a few seconds after start
             var pingLocation = SteamNetworkingUtils.LocalPingLocation;
             if (pingLocation.HasValue) SetDataIfChanged(lobby.Value, SteamLobbyData.PingLocationKey, pingLocation.Value.ToString());
@@ -135,6 +136,7 @@ namespace Project.Assets._Project._Scripts.Networking
                 Name = lobby.GetData(SteamLobbyData.NameKey),
                 HostName = lobby.GetData(SteamLobbyData.HostNameKey),
                 MapName = lobby.GetData(SteamLobbyData.MapNameKey),
+                MapKey = lobby.GetData(SteamLobbyData.MapKeyKey),
                 PlayerCount = lobby.MemberCount,
                 MaxPlayers = lobby.MaxMembers,
                 IsInProgress = lobby.GetData(SteamLobbyData.InProgressKey) == SteamLobbyData.TrueValue,

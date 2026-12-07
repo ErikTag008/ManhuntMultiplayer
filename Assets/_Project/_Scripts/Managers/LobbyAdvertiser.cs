@@ -85,7 +85,9 @@ namespace Project.Assets._Project._Scripts.Managers
             _listing.Name = config.Name.ToString();
             _listing.HostName = SystemInfo.deviceName;
             bool isInProgress = RoundProgress.IsInProgress(_gameStateMachine.CurrentState);
-            _listing.MapName = GetAdvertisedMapName(config, isInProgress);
+            var advertisedMap = GetAdvertisedMap(config, isInProgress);
+            _listing.MapName = _mapCatalog.GetDisplayName(advertisedMap);
+            _listing.MapKey = LobbyMapKey.From(advertisedMap);
             _listing.PlayerCount = NetworkManager.ConnectedClientsIds.Count;
             _listing.MaxPlayers = config.MaxPlayers;
             _listing.IsInProgress = isInProgress;
@@ -99,11 +101,11 @@ namespace Project.Assets._Project._Scripts.Managers
 
         // in the lobby the vote is still open, so the host's map stands; during a round it's the map being played.
         // Assigning teams comes just before the vote's pick, so there the selection may be empty or last round's until loading starts
-        private string GetAdvertisedMapName(LobbyConfig config, bool isInProgress)
+        private MapListing GetAdvertisedMap(LobbyConfig config, bool isInProgress)
         {
             var playedMap = _mapCatalog.SelectedMap;
             bool hasPlayedMap = playedMap.IsBundle || !playedMap.DisplayName.IsEmpty;
-            return isInProgress && hasPlayedMap ? _mapCatalog.GetDisplayName(playedMap) : _mapCatalog.GetMapDisplayName(config.MapIndex);
+            return isInProgress && hasPlayedMap ? playedMap : _mapCatalog.GetListing(config.MapIndex);
         }
 
         public override void OnNetworkDespawn()

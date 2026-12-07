@@ -66,6 +66,38 @@ MonoBehaviour:
     m_Localized: Connection closed
     m_Metadata:
       m_Items: []
+  - m_Id: 364367757717504
+    m_Localized: The next round is starting, try again in a moment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077632
+    m_Localized: You were kicked by the host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077633
+    m_Localized: The host kicked you from this lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077634
+    m_Localized: You don't have the map "{map}".
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 364367791271936
+    m_Localized: Your copy of the map "{map}" doesn't match the host's.
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 364367791271937
+    m_Localized: The map "{map}" failed to load.
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
+  - m_Id: 364367791271938
+    m_Localized: Loading the map "{map}" took too long.
+    m_Metadata:
+      m_Items:
+      - rid: 7685182907567046754
   references:
     version: 2
     RefIds:
@@ -77,3 +109,7 @@ MonoBehaviour:
         - id: 1698967553
         - id: 1703161856
         - id: 1703161861
+        - id: 364367787077634
+        - id: 364367791271936
+        - id: 364367791271937
+        - id: 364367791271938

@@ -26,10 +26,78 @@ MonoBehaviour:
   <AdvertHeartbeatInSeconds>k__BackingField: 2
   <AdvertStaleAgeInSeconds>k__BackingField: 8
   <LocalRegionLabel>k__BackingField: Local
-  <LobbyFullReason>k__BackingField: Lobby is full
-  <RoundStartingReason>k__BackingField: The next round is starting, try again in a moment
-  <KickedReason>k__BackingField: You were kicked by the host
-  <KickedRejoinReason>k__BackingField: The host kicked you from this lobby
+  <NetworkLobbyFullReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 1703161859
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <NetworkRoundStartingReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367757717504
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <NetworkKickedReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367787077632
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <NetworkKickedRejoinReason>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367787077633
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <MapMissingReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367787077634
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <MapDifferentReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367791271936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <MapBrokenReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367791271937
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <MapTimedOutReasonFormat>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651
+    m_TableEntryReference:
+      m_KeyId: 364367791271938
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <HostFailedReason>k__BackingField:
     m_TableReference:
       m_TableCollectionName: GUID:7d8bb2658779b714bb8a774cdb178651

@@ -8,6 +8,8 @@ namespace Project.Assets._Project._Scripts.Networking
         public const string MapIndexKey = "map_index";
         // the host resolves the name, since a browser's own map list can have other bundle maps at that index
         public const string MapNameKey = "map_name";
+        // LobbyMapKey, so browsers name built-in maps in their own language and filter by map
+        public const string MapKeyKey = "map_key";
         public const string ModeKey = "mode";
         public const string VersionKey = "version";
         public const string InProgressKey = "in_progress";

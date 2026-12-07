@@ -28,12 +28,17 @@ namespace Project.Assets._Project._Scripts.Networking
         [field: SerializeField, Min(0.1f)] public float AdvertStaleAgeInSeconds { get; private set; } = 8f;
         [field: SerializeField] public string LocalRegionLabel { get; private set; } = "Local";
 
-        // LobbyFull/RoundStarting/Kicked/KickedRejoin reasons are sent over the network and stay English until L10N-3
-        [field: SerializeField] public string LobbyFullReason { get; private set; } = "Lobby is full";
-        [field: SerializeField] public string RoundStartingReason { get; private set; } = "The next round is starting, try again in a moment";
+        // Reasons the host sends as a NetworkReason code; each player translates them (GetNetworkReason)
+        [field: SerializeField] public LocalizedString NetworkLobbyFullReason { get; private set; } = new("Errors", "Connection.LobbyFull");
+        [field: SerializeField] public LocalizedString NetworkRoundStartingReason { get; private set; } = new("Errors", "Connection.RoundStarting");
         // shown to a player the host kicks, and again when they try to rejoin the same hosted session
-        [field: SerializeField] public string KickedReason { get; private set; } = "You were kicked by the host";
-        [field: SerializeField] public string KickedRejoinReason { get; private set; } = "The host kicked you from this lobby";
+        [field: SerializeField] public LocalizedString NetworkKickedReason { get; private set; } = new("Errors", "Connection.Kicked");
+        [field: SerializeField] public LocalizedString NetworkKickedRejoinReason { get; private set; } = new("Errors", "Connection.KickedRejoin");
+        // {map} is the bundle map's title, as its maker wrote it
+        [field: SerializeField] public LocalizedString MapMissingReasonFormat { get; private set; } = new("Errors", "Connection.MapMissing");
+        [field: SerializeField] public LocalizedString MapDifferentReasonFormat { get; private set; } = new("Errors", "Connection.MapDifferent");
+        [field: SerializeField] public LocalizedString MapBrokenReasonFormat { get; private set; } = new("Errors", "Connection.MapBroken");
+        [field: SerializeField] public LocalizedString MapTimedOutReasonFormat { get; private set; } = new("Errors", "Connection.MapTimedOut");
         [field: SerializeField] public LocalizedString HostFailedReason { get; private set; } = new("Errors", "Connection.HostFailed");
         [field: SerializeField] public LocalizedString JoinFailedReason { get; private set; } = new("Errors", "Connection.JoinFailed");
         // {seconds} is the timeout
@@ -50,6 +55,19 @@ namespace Project.Assets._Project._Scripts.Networking
         [field: SerializeField] public LocalizedString LeftReason { get; private set; } = new("Errors", "Connection.Left");
         // the session ended without a reason from the host
         [field: SerializeField] public LocalizedString ConnectionClosedReason { get; private set; } = new("Errors", "Connection.Closed");
+
+        public LocalizedString GetNetworkReason(NetworkReason reason) => reason switch
+        {
+            NetworkReason.LobbyFull => NetworkLobbyFullReason,
+            NetworkReason.RoundStarting => NetworkRoundStartingReason,
+            NetworkReason.Kicked => NetworkKickedReason,
+            NetworkReason.KickedRejoin => NetworkKickedRejoinReason,
+            NetworkReason.MapMissing => MapMissingReasonFormat,
+            NetworkReason.MapDifferent => MapDifferentReasonFormat,
+            NetworkReason.MapBroken => MapBrokenReasonFormat,
+            NetworkReason.MapTimedOut => MapTimedOutReasonFormat,
+            _ => ConnectionClosedReason
+        };
 
         public ConnectionMode ResolvedMode => ResolveMode(Mode, Application.isEditor);
         // Local: an empty join field joins the default address, so that is the hint

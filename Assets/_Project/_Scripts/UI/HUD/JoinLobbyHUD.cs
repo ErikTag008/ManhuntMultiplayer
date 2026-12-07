@@ -80,7 +80,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         private readonly List<LobbyListing> _shownLobbies = new();
         private readonly List<LobbyListRow> _rows = new();
         private readonly List<string> _regionOptions = new();
+        // LobbyMapKey per filter option, and each option's name when it was built (a bundle map's title never changes with the language)
         private readonly List<string> _mapOptions = new();
+        private readonly List<string> _mapOptionNames = new();
         private readonly List<int> _minLobbySizeOptions = new();
         private readonly List<string> _labelBuffer = new();
         // one per call site: the row formats run inside ShowLobbies, the status and option formats apart from it
@@ -161,10 +163,16 @@ namespace Project.Assets._Project._Scripts.UI.HUD
             _regionRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.Region = _regionOptions[index]);
 
             _mapOptions.Clear();
+            _mapOptionNames.Clear();
             _mapOptions.Add(null);
-            for (int i = 0; i < _mapCatalog.MapCount; i++) _mapOptions.Add(_mapCatalog.GetMapDisplayName(i));
+            _mapOptionNames.Add(null);
+            for (int i = 0; i < _mapCatalog.MapCount; i++)
+            {
+                _mapOptions.Add(_mapCatalog.GetMapKey(i));
+                _mapOptionNames.Add(_mapCatalog.GetMapDisplayName(i));
+            }
             _mapRow = Instantiate(_choiceRowPrefab, _filterContainer);
-            _mapRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.MapName = _mapOptions[index]);
+            _mapRow.OnIndexChanged += index => ChangeFilter((ref LobbyListFilter filter) => filter.MapKey = _mapOptions[index]);
 
             _lobbyConfigData.GetMaxPlayerOptions(_minLobbySizeOptions);
             _minLobbySizeOptions.Insert(0, 0);
@@ -200,7 +208,9 @@ namespace Project.Assets._Project._Scripts.UI.HUD
 
             var anyLabel = _anyLabel.GetLocalizedString();
             _labelBuffer.Clear();
-            foreach (var mapName in _mapOptions) _labelBuffer.Add(mapName ?? anyLabel);
+            _labelBuffer.Add(anyLabel);
+            // named from each option's own key, since the catalog may have changed since setup
+            for (int i = 1; i < _mapOptions.Count; i++) _labelBuffer.Add(GetMapName(_mapOptions[i], _mapOptionNames[i]));
             _mapRow.Setup(_mapLabel.GetLocalizedString(), _labelBuffer);
 
             _labelBuffer.Clear();
@@ -373,12 +383,19 @@ namespace Project.Assets._Project._Scripts.UI.HUD
         // full lobbies stay visible but can't be picked (the host would turn the player away); joining one in progress watches its round
         private void ShowLobby(LobbyListRow row, int index, LobbyListing lobby)
         {
-            var mapName = lobby.IsInProgress ? FormatInProgressMap(lobby.MapName) : lobby.MapName;
+            var lobbyMapName = GetMapName(lobby);
+            var mapName = lobby.IsInProgress ? FormatInProgressMap(lobbyMapName) : lobbyMapName;
             var ping = lobby.HasPing ? FormatPing(lobby.PingInMilliseconds, lobby.Region) : string.Format(_unknownPingFormat, lobby.Region);
             row.gameObject.SetActive(true);
             row.Setup(index, lobby.Name, lobby.HostName, mapName, string.Format(_playersFormat, lobby.PlayerCount, lobby.MaxPlayers), ping);
             row.ToggleInteractable(!lobby.IsFull);
         }
+
+        // a built-in map in this player's language; a bundle map (or an advert without a key) as the host named it
+        private string GetMapName(LobbyListing lobby) => GetMapName(lobby.MapKey, lobby.MapName);
+
+        private string GetMapName(string mapKey, string fallbackName) =>
+            LobbyMapKey.TryGetBuiltInIndex(mapKey, out int builtInIndex) ? _mapCatalog.GetBuiltInMapName(builtInIndex) : fallbackName;
 
         private string FormatInProgressMap(string mapName)
         {

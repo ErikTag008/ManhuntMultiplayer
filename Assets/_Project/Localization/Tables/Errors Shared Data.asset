@@ -59,6 +59,34 @@ MonoBehaviour:
     m_Key: Connection.Closed
     m_Metadata:
       m_Items: []
+  - m_Id: 364367757717504
+    m_Key: Connection.RoundStarting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077632
+    m_Key: Connection.Kicked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077633
+    m_Key: Connection.KickedRejoin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367787077634
+    m_Key: Connection.MapMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367791271936
+    m_Key: Connection.MapDifferent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367791271937
+    m_Key: Connection.MapBroken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364367791271938
+    m_Key: Connection.MapTimedOut
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

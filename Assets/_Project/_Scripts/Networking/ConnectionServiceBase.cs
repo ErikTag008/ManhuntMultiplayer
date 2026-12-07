@@ -13,6 +13,7 @@ namespace Project.Assets._Project._Scripts.Networking
     public abstract class ConnectionServiceBase : IConnectionService
     {
         private const string TimeoutArgumentName = "seconds";
+        private const string MapArgumentName = "map";
 
         protected readonly ConnectionSettings _settings;
         private readonly Action<NetworkManager.ConnectionApprovalRequest, NetworkManager.ConnectionApprovalResponse> _approvalCallback;
@@ -82,7 +83,7 @@ namespace Project.Assets._Project._Scripts.Networking
 
             if (_playerKeys.TryGetValue(clientId, out var playerKey)) _kickedPlayerKeys.Add(playerKey);
             EUtils.Logger.Log($"{LogPrefix} Kicked client {clientId}.");
-            _approvingNetworkManager.DisconnectClient(clientId, _settings.KickedReason);
+            _approvingNetworkManager.DisconnectClient(clientId, NetworkReasonCodec.Encode(NetworkReason.Kicked));
             return true;
         }
 
@@ -276,11 +277,11 @@ namespace Project.Assets._Project._Scripts.Networking
             response.Pending = false;
         }
 
-        private string GetRejectionReason(JoinRejection rejection) => rejection switch
+        private static string GetRejectionReason(JoinRejection rejection) => rejection switch
         {
-            JoinRejection.LobbyFull => _settings.LobbyFullReason,
-            JoinRejection.RoundStarting => _settings.RoundStartingReason,
-            JoinRejection.Kicked => _settings.KickedRejoinReason,
+            JoinRejection.LobbyFull => NetworkReasonCodec.Encode(NetworkReason.LobbyFull),
+            JoinRejection.RoundStarting => NetworkReasonCodec.Encode(NetworkReason.RoundStarting),
+            JoinRejection.Kicked => NetworkReasonCodec.Encode(NetworkReason.KickedRejoin),
             _ => string.Empty
         };
 
@@ -298,11 +299,15 @@ namespace Project.Assets._Project._Scripts.Networking
             OnDisconnected?.Invoke(reason);
         }
 
-        // a reason from the host arrives already written, in the host's language (L10N-3 sends keys instead)
+        // the host sends a NetworkReason code, translated here in this player's language; other text (e.g. Netcode's own) is shown as it came
         private string GetDisconnectReason(NetworkManager networkManager)
         {
             var reason = networkManager.DisconnectReason;
-            return string.IsNullOrEmpty(reason) ? _settings.ConnectionClosedReason.GetLocalizedString() : reason;
+            if (string.IsNullOrEmpty(reason)) return _settings.ConnectionClosedReason.GetLocalizedString();
+            if (!NetworkReasonCodec.TryDecode(reason, out var networkReason, out var argument)) return reason;
+
+            var text = _settings.GetNetworkReason(networkReason);
+            return argument == null ? text.GetLocalizedString() : FormatReason(text, MapArgumentName, argument);
         }
 
         private string FormatReason(LocalizedString reasonFormat, string argumentName, object argument)

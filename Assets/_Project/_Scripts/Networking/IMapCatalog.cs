@@ -10,5 +10,9 @@ namespace Project.Assets._Project._Scripts.Networking
 
         int MapCount { get; }
         string GetMapDisplayName(int index);
+        // LobbyMapKey of the map at index, for lobby adverts and the browser's map filter
+        string GetMapKey(int index);
+        // a built-in map by its GameScenes index, whatever the list mirrors
+        string GetBuiltInMapName(int builtInIndex);
     }
 }

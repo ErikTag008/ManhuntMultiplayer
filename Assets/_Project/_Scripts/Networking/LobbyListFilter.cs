@@ -3,11 +3,12 @@ using System.Collections.Generic;
 
 namespace Project.Assets._Project._Scripts.Networking
 {
-    // The lobby browser's filters; an empty region or map name and a MinLobbySize of 0 mean "any"
+    // The lobby browser's filters; an empty region or map key and a MinLobbySize of 0 mean "any"
     public struct LobbyListFilter
     {
         public string Region;
-        public string MapName;
+        // LobbyMapKey
+        public string MapKey;
         // lobbies that allow at least this many players
         public int MinLobbySize;
         public bool IsHidingFull;
@@ -32,7 +33,7 @@ namespace Project.Assets._Project._Scripts.Networking
         {
             if (listing == null) return false;
             if (!string.IsNullOrEmpty(Region) && !string.Equals(Region, listing.Region, StringComparison.OrdinalIgnoreCase)) return false;
-            if (!string.IsNullOrEmpty(MapName) && !string.Equals(MapName, listing.MapName, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!string.IsNullOrEmpty(MapKey) && !string.Equals(MapKey, listing.MapKey, StringComparison.Ordinal)) return false;
             if (MinLobbySize > 0 && listing.MaxPlayers < MinLobbySize) return false;
             if (IsHidingFull && listing.IsFull) return false;
             if (IsHidingInProgress && listing.IsInProgress) return false;

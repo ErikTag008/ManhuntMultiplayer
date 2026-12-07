@@ -11,7 +11,10 @@ namespace Project.Assets._Project._Scripts.Networking
         public string Id;
         public string Name;
         public string HostName;
+        // the host's name for the map: a bundle map's title, or a built-in map in the host's language (browsers name those from MapKey)
         public string MapName;
+        // LobbyMapKey; empty in an advert that names no map
+        public string MapKey;
         public int PlayerCount;
         public int MaxPlayers;
         public bool IsInProgress;
