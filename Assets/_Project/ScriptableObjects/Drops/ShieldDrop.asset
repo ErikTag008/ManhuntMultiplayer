@@ -13,10 +13,29 @@ MonoBehaviour:
   m_Name: ShieldDrop
   m_EditorClassIdentifier: Project.Player::Project.Assets._Project._Scripts.Player.Drops.DropEffectData
   <Id>k__BackingField: 4
-  <DisplayName>k__BackingField: Shield
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2386833408
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <IsGood>k__BackingField: 1
   <Weight>k__BackingField: 17.5
   <DurationInSeconds>k__BackingField: 10
   <Modifiers>k__BackingField: []
   <Statuses>k__BackingField: 4
-  <Description>k__BackingField: Blocks the next catch within {0:0} s
+  <Description>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2386833409
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

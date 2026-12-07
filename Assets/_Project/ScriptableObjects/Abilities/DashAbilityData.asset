@@ -13,9 +13,25 @@ MonoBehaviour:
   m_Name: DashAbilityData
   m_EditorClassIdentifier: Project.Player::Project.Assets._Project._Scripts.Player.Abilities.DashAbilityData
   <Id>k__BackingField: 1
-  <DisplayName>k__BackingField: Dash
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2147758080
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CooldownInSeconds>k__BackingField: 15
-  <ReadyHint>k__BackingField: '{0}'
+  <ReadyHint>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2298753024
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <AnimationTrigger>k__BackingField: Dash
   <ActiveDurationInSeconds>k__BackingField: 0
   <UseFeedback>k__BackingField:
@@ -24,6 +40,17 @@ MonoBehaviour:
     <PitchRange>k__BackingField: {x: 0.95, y: 1.05}
     <VfxPrefab>k__BackingField: {fileID: 0}
     <IsVfxShownToOwner>k__BackingField: 0
-  <Description>k__BackingField: Burst forward a short distance
+  <Description>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2302947328
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <DashSpeed>k__BackingField: 64
   <DashDurationInSeconds>k__BackingField: 0.4
+  references:
+    version: 2
+    RefIds: []

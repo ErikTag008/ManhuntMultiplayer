@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Gameplay_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 11fac7bfbfa75f3488d0e8b35b13b429, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 7685182931299467356
+  m_TableData:
+  - m_Id: 2147758080
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2298753024
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2302947328
+    m_Localized: Burst forward a short distance
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2319724544
+    m_Localized: Decoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307456
+    m_Localized: Send a running look-alike ahead to fool catchers
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2344890368
+    m_Localized: Double Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2349084672
+    m_Localized: Air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2349084673
+    m_Localized: Jump once more in mid-air
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2357473280
+    m_Localized: Sixth Sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2361667584
+    m_Localized: See every catcher through walls for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2365861888
+    m_Localized: Trip Trap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2365861889
+    m_Localized: Drop a snare that slows the first catcher to cross it
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2374250496
+    m_Localized: Invisibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2378444800
+    m_Localized: Catchers can't see you for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2382639104
+    m_Localized: Loud Footsteps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639105
+    m_Localized: Your footsteps are louder for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2382639106
+    m_Localized: Revealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639107
+    m_Localized: Catchers see you through walls for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2386833408
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2386833409
+    m_Localized: Blocks the next catch within {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2391027712
+    m_Localized: Slowness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2391027713
+    m_Localized: You run slower for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2395222016
+    m_Localized: Speed Boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395222017
+    m_Localized: Run faster for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2399416320
+    m_Localized: Super Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399416321
+    m_Localized: Jump higher for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2403610624
+    m_Localized: Visible Trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2403610625
+    m_Localized: You leave a trail behind you for {seconds:0} s
+    m_Metadata:
+      m_Items:
+      - rid: 7685182931299467356
+  - m_Id: 2403610626
+    m_Localized: Cheer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2407804928
+    m_Localized: Point
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2416193536
+    m_Localized: Taunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2420387840
+    m_Localized: Wave
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182931299467356
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2302947328
+        - id: 2332307456
+        - id: 2349084673
+        - id: 2361667584
+        - id: 2365861889
+        - id: 2378444800
+        - id: 2382639105
+        - id: 2382639107
+        - id: 2386833409
+        - id: 2391027713
+        - id: 2395222017
+        - id: 2399416321
+        - id: 2403610625

@@ -119,7 +119,7 @@ namespace Project.Assets._Project._Scripts.Player
             _wheelOptions.Clear();
             foreach (var emote in _catalog.Emotes)
             {
-                _wheelOptions.Add(emote != null ? new EmoteWheelOption(emote.DisplayName, emote.Icon) : default);
+                _wheelOptions.Add(emote != null ? new EmoteWheelOption(emote.GetDisplayName(), emote.Icon) : default);
             }
 
             _aim = Vector2.zero;

@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Gameplay Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Gameplay
+  m_TableCollectionNameGuidString: 11fac7bfbfa75f3488d0e8b35b13b429
+  m_Entries:
+  - m_Id: 2147758080
+    m_Key: Ability.Dash.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2298753024
+    m_Key: Ability.ReadyHint.Key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2302947328
+    m_Key: Ability.Dash.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2319724544
+    m_Key: Ability.Decoy.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2332307456
+    m_Key: Ability.Decoy.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2344890368
+    m_Key: Ability.DoubleJump.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2349084672
+    m_Key: Ability.DoubleJump.ReadyHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2349084673
+    m_Key: Ability.DoubleJump.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2357473280
+    m_Key: Ability.SixthSense.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2361667584
+    m_Key: Ability.SixthSense.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2365861888
+    m_Key: Ability.TripTrap.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2365861889
+    m_Key: Ability.TripTrap.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2374250496
+    m_Key: Drop.Invisibility.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2378444800
+    m_Key: Drop.Invisibility.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639104
+    m_Key: Drop.LoudFootsteps.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639105
+    m_Key: Drop.LoudFootsteps.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639106
+    m_Key: Drop.Reveal.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2382639107
+    m_Key: Drop.Reveal.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2386833408
+    m_Key: Drop.Shield.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2386833409
+    m_Key: Drop.Shield.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2391027712
+    m_Key: Drop.Slow.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2391027713
+    m_Key: Drop.Slow.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395222016
+    m_Key: Drop.Speed.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395222017
+    m_Key: Drop.Speed.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399416320
+    m_Key: Drop.SuperJump.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399416321
+    m_Key: Drop.SuperJump.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2403610624
+    m_Key: Drop.VisibleTrail.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2403610625
+    m_Key: Drop.VisibleTrail.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2403610626
+    m_Key: Emote.Cheer.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2407804928
+    m_Key: Emote.Point.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2416193536
+    m_Key: Emote.Taunt.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2420387840
+    m_Key: Emote.Wave.Name
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7685182931299467355
+  references:
+    version: 2
+    RefIds:
+    - rid: 7685182931299467355
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796660277300

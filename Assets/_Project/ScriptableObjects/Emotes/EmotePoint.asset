@@ -12,7 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c5898056523c944fb523e7ee6fa0ebb, type: 3}
   m_Name: EmotePoint
   m_EditorClassIdentifier: Project.Player::Project.Assets._Project._Scripts.Player.Emotes.EmoteData
-  <DisplayName>k__BackingField: Point
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2407804928
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 0}
   <AnimationTrigger>k__BackingField: EmotePoint
   <DurationInSeconds>k__BackingField: 2
+  references:
+    version: 2
+    RefIds: []

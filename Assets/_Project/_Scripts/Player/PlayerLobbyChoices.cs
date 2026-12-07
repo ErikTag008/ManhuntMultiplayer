@@ -72,13 +72,7 @@ namespace Project.Assets._Project._Scripts.Player
             if (!IsOwner) return;
 
             _isInLobby = true;
-            _optionBuffer.Clear();
-            foreach (var ability in _catalog.Abilities)
-            {
-                if (ability != null) _optionBuffer.Add(new LobbyOption(ability.Id, ability.DisplayName, description: ability.FormatDescription()));
-            }
-
-            _lobbyMenuState.SetAbilityOptions(_optionBuffer);
+            RefreshAbilityOptions();
             RefreshMapOptions();
             RefreshChoice();
             RefreshMapVotes();
@@ -139,7 +133,21 @@ namespace Project.Assets._Project._Scripts.Player
 
         private void HandleLanguageChanged()
         {
-            if (_isInLobby) RefreshMapLabels();
+            if (!_isInLobby) return;
+
+            RefreshAbilityOptions();
+            RefreshMapLabels();
+        }
+
+        private void RefreshAbilityOptions()
+        {
+            _optionBuffer.Clear();
+            foreach (var ability in _catalog.Abilities)
+            {
+                if (ability != null) _optionBuffer.Add(new LobbyOption(ability.Id, ability.GetDisplayName(), description: ability.FormatDescription()));
+            }
+
+            _lobbyMenuState.SetAbilityOptions(_optionBuffer);
         }
 
         // a player who leaves takes their vote with them, and may have been the one missing a map

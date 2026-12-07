@@ -1,44 +1,25 @@
 using NUnit.Framework;
 using Project.Assets._Project._Scripts.Player.Abilities;
 using Project.Assets._Project._Scripts.Player.Drops;
+using Project.Assets._Project._Scripts.Player.Emotes;
 using Project.Assets._Project._Scripts.UI.HUD;
+using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Tables;
 
 namespace Project.Assets._Project.Tests.EditMode
 {
     public class DescriptionTests
     {
-        [Test]
-        public void DropEffectData_FormatDescription_FillsInTheDuration()
-        {
-            var effect = ScriptableObject.CreateInstance<DropEffectData>();
-            var serializedEffect = new SerializedObject(effect);
-            serializedEffect.FindProperty("<Description>k__BackingField").stringValue = "Run faster for {0:0} s";
-            serializedEffect.FindProperty("<DurationInSeconds>k__BackingField").floatValue = 7.6f;
-            serializedEffect.ApplyModifiedPropertiesWithoutUndo();
-
-            Assert.AreEqual("Run faster for 8 s", effect.FormatDescription());
-
-            Object.DestroyImmediate(effect);
-        }
+        private const string EnglishCode = "en";
+        private const string SecondsArgument = "seconds";
+        private const string KeyPlaceholder = "E";
 
         [Test]
-        public void AbilityData_FormatDescription_FillsInTheActiveDuration()
-        {
-            var ability = ScriptableObject.CreateInstance<SixthSenseAbilityData>();
-            var serializedAbility = new SerializedObject(ability);
-            serializedAbility.FindProperty("<Description>k__BackingField").stringValue = "See every catcher for {0:0} s";
-            serializedAbility.FindProperty("<ActiveDurationInSeconds>k__BackingField").floatValue = 4f;
-            serializedAbility.ApplyModifiedPropertiesWithoutUndo();
-
-            Assert.AreEqual("See every catcher for 4 s", ability.FormatDescription());
-
-            Object.DestroyImmediate(ability);
-        }
-
-        [Test]
-        public void DropCatalogEffects_AllHaveAFormattableDescription()
+        public void DropCatalogEffects_AllHaveEnglishNameAndFormattableDescription()
         {
             foreach (var catalog in LoadAll<DropCatalog>())
             {
@@ -46,14 +27,14 @@ namespace Project.Assets._Project.Tests.EditMode
                 {
                     if (effect == null) continue;
 
-                    Assert.IsFalse(string.IsNullOrWhiteSpace(effect.Description), $"{effect.name} has no description");
-                    Assert.DoesNotThrow(() => effect.FormatDescription(), effect.name);
+                    AssertHasEnglishText(effect.DisplayName, $"{effect.name} name");
+                    AssertFormatsSeconds(effect.Description, effect.DurationInSeconds, $"{effect.name} description");
                 }
             }
         }
 
         [Test]
-        public void AbilityCatalogAbilities_AllHaveAFormattableDescription()
+        public void AbilityCatalogAbilities_AllHaveEnglishNameReadyHintAndFormattableDescription()
         {
             foreach (var catalog in LoadAll<AbilityCatalog>())
             {
@@ -61,8 +42,22 @@ namespace Project.Assets._Project.Tests.EditMode
                 {
                     if (ability == null) continue;
 
-                    Assert.IsFalse(string.IsNullOrWhiteSpace(ability.Description), $"{ability.name} has no description");
-                    Assert.DoesNotThrow(() => ability.FormatDescription(), ability.name);
+                    AssertHasEnglishText(ability.DisplayName, $"{ability.name} name");
+                    AssertHasEnglishText(ability.ReadyHint, $"{ability.name} ready hint");
+                    Assert.DoesNotThrow(() => string.Format(GetEnglishEntry(ability.ReadyHint).Value, KeyPlaceholder), $"{ability.name} ready hint");
+                    AssertFormatsSeconds(ability.Description, ability.ActiveDurationInSeconds, $"{ability.name} description");
+                }
+            }
+        }
+
+        [Test]
+        public void EmoteCatalogEmotes_AllHaveEnglishName()
+        {
+            foreach (var catalog in LoadAll<EmoteCatalog>())
+            {
+                foreach (var emote in catalog.Emotes)
+                {
+                    if (emote != null) AssertHasEnglishText(emote.DisplayName, $"{emote.name} name");
                 }
             }
         }
@@ -101,6 +96,30 @@ namespace Project.Assets._Project.Tests.EditMode
 
             Assert.AreEqual(2, raisedCount);
             Assert.IsFalse(state.IsSpectating);
+        }
+
+        private static void AssertHasEnglishText(LocalizedString text, string label)
+        {
+            Assert.IsFalse(text.IsEmpty, $"{label} has no table entry");
+            var entry = GetEnglishEntry(text);
+            Assert.IsNotNull(entry, $"{label} is missing from the English table");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(entry.Value), $"{label} is empty in English");
+        }
+
+        private static void AssertFormatsSeconds(LocalizedString text, float seconds, string label)
+        {
+            AssertHasEnglishText(text, label);
+            var arguments = new Dictionary<string, object> { [SecondsArgument] = seconds };
+            string formatted = GetEnglishEntry(text).GetLocalizedString(arguments);
+            Assert.IsFalse(formatted.Contains("{"), $"{label} left a placeholder: {formatted}");
+        }
+
+        private static StringTableEntry GetEnglishEntry(LocalizedString text)
+        {
+            var collection = LocalizationEditorSettings.GetStringTableCollection(text.TableReference);
+            Assert.IsNotNull(collection, $"no table {text.TableReference}");
+            var table = (StringTable)collection.GetTable(new LocaleIdentifier(EnglishCode));
+            return table.GetEntryFromReference(text.TableEntryReference);
         }
 
         private static T[] LoadAll<T>() where T : Object

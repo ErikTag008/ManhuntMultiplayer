@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: SpeedDrop
   m_EditorClassIdentifier: Project.Player::Project.Assets._Project._Scripts.Player.Drops.DropEffectData
   <Id>k__BackingField: 1
-  <DisplayName>k__BackingField: Speed Boost
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2395222016
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <IsGood>k__BackingField: 1
   <Weight>k__BackingField: 17.5
   <DurationInSeconds>k__BackingField: 8
@@ -28,4 +36,15 @@ MonoBehaviour:
     _kind: 1
     _value: 1.4
   <Statuses>k__BackingField: 0
-  <Description>k__BackingField: Run faster for {0:0} s
+  <Description>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2395222017
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

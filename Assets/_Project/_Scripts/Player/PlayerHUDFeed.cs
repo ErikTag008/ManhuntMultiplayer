@@ -1,4 +1,5 @@
 using KBCore.Refs;
+using Project.Assets._Project._Scripts.Languages;
 using Project.Assets._Project._Scripts.Player.Abilities;
 using Project.Assets._Project._Scripts.Player.Drops;
 using Project.Assets._Project._Scripts.Player.Stations;
@@ -30,6 +31,7 @@ namespace Project.Assets._Project._Scripts.Player
         [Inject] private readonly HuntPhase _huntPhase;
         [Inject] private readonly GhostPingDirectory _ghostPings;
         [Inject] private readonly LastRunnerReveal _lastRunnerReveal;
+        [Inject] private readonly LanguageService _languageService;
         [SerializeField, Self] private PlayerLifeState _lifeState;
         [SerializeField, Self] private PlayerRescue _rescue;
         [SerializeField, Self] private PlayerAbility _ability;
@@ -60,9 +62,13 @@ namespace Project.Assets._Project._Scripts.Player
         // FixedString to string allocates, so the rescue hint's name is converted once per target
         private ulong _rescueHintClientId;
         private string _rescueHintName;
-        // formatting the ability's description allocates, so it is done once per ability
+        // reading localized texts allocates, so the ability's and the drop's texts are read once per ability, drop and language
         private AbilityData _describedAbility;
+        private string _abilityName;
+        private string _abilityReadyHint;
         private string _abilityDescription;
+        private DropEffectData _namedDropEffect;
+        private string _dropEffectName;
 
         private void OnValidate() => this.ValidateRefs();
 
@@ -76,6 +82,7 @@ namespace Project.Assets._Project._Scripts.Player
             _stations.OnStationCompleted += HandleStationCompleted;
             _cameraBinder.OnCameraUpdated += RefreshScreenMarkers;
             _dropEffects.OnEffectTaken += HandleEffectTaken;
+            _languageService.OnLanguageChanged += HandleLanguageChanged;
             foreach (var session in _sessionDirectory.Sessions) _lastLifeStates[session.ClientId] = session.LifeState;
             RefreshRunnerCounts();
         }
@@ -135,7 +142,13 @@ namespace Project.Assets._Project._Scripts.Player
         private void HandleLifeStateChanged(LifeState _) => _hasBleedOutStarted = false;
 
         private void HandleEffectTaken(DropEffectData effect) =>
-            _hudState.NotifyDropTaken(effect.DisplayName, effect.FormatDescription(), effect.IsGood);
+            _hudState.NotifyDropTaken(effect.GetDisplayName(), effect.FormatDescription(), effect.IsGood);
+
+        private void HandleLanguageChanged()
+        {
+            _describedAbility = null;
+            _namedDropEffect = null;
+        }
 
         private void HandleStationCompleted(Station _, float appliedCutInSeconds) => _hudState.NotifyStationCompleted(appliedCutInSeconds);
 
@@ -350,10 +363,12 @@ namespace Project.Assets._Project._Scripts.Player
             if (ability != _describedAbility)
             {
                 _describedAbility = ability;
+                _abilityName = ability.GetDisplayName();
+                _abilityReadyHint = ability.GetReadyHint();
                 _abilityDescription = ability.FormatDescription();
             }
 
-            _hudState.SetAbility(true, ability.DisplayName, ability.ReadyHint, _abilityDescription, remaining, progress);
+            _hudState.SetAbility(true, _abilityName, _abilityReadyHint, _abilityDescription, remaining, progress);
         }
 
         // ActiveEffect is already null once the runner isn't Up, so knocked and eliminated runners show no effect
@@ -368,7 +383,13 @@ namespace Project.Assets._Project._Scripts.Player
 
             float remaining = _dropEffects.RemainingInSeconds;
             float progress = effect.DurationInSeconds > 0f ? remaining / effect.DurationInSeconds : 0f;
-            _hudState.SetDropEffect(true, effect.DisplayName, effect.IsGood, remaining, progress);
+            if (effect != _namedDropEffect)
+            {
+                _namedDropEffect = effect;
+                _dropEffectName = effect.GetDisplayName();
+            }
+
+            _hudState.SetDropEffect(true, _dropEffectName, effect.IsGood, remaining, progress);
         }
 
         // Catchers see revealed runners through walls; a runner with Sixth Sense active sees every catcher,
@@ -446,6 +467,7 @@ namespace Project.Assets._Project._Scripts.Player
             _stations.OnStationCompleted -= HandleStationCompleted;
             _cameraBinder.OnCameraUpdated -= RefreshScreenMarkers;
             _dropEffects.OnEffectTaken -= HandleEffectTaken;
+            _languageService.OnLanguageChanged -= HandleLanguageChanged;
             _hudState.SetBleedOut(false, 0f, 0f, false);
             _hudState.SetRescue(false, 0f);
             _hudState.SetAbility(false, null, null, null, 0f, 0f);

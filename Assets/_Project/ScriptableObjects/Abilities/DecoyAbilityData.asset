@@ -13,9 +13,25 @@ MonoBehaviour:
   m_Name: DecoyAbilityData
   m_EditorClassIdentifier: Project.Player::Project.Assets._Project._Scripts.Player.Abilities.SpawnObjectAbilityData
   <Id>k__BackingField: 5
-  <DisplayName>k__BackingField: Decoy
+  <DisplayName>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2319724544
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CooldownInSeconds>k__BackingField: 30
-  <ReadyHint>k__BackingField: '{0}'
+  <ReadyHint>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2298753024
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <AnimationTrigger>k__BackingField: 
   <ActiveDurationInSeconds>k__BackingField: 0
   <UseFeedback>k__BackingField:
@@ -24,5 +40,16 @@ MonoBehaviour:
     <PitchRange>k__BackingField: {x: 0.95, y: 1.05}
     <VfxPrefab>k__BackingField: {fileID: 0}
     <IsVfxShownToOwner>k__BackingField: 0
-  <Description>k__BackingField: Send a running look-alike ahead to fool catchers
+  <Description>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:11fac7bfbfa75f3488d0e8b35b13b429
+    m_TableEntryReference:
+      m_KeyId: 2332307456
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 5547454870068247553, guid: 3f7a365e68faab94886a94660139f004, type: 3}
+  references:
+    version: 2
+    RefIds: []
