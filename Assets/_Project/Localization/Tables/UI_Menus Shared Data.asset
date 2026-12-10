@@ -98,11 +98,13 @@ MonoBehaviour:
   - m_Id: 283188341780490
     m_Key: Settings.Video.Quality.Mobile
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300339
   - m_Id: 283188341780491
     m_Key: Settings.Video.Quality.PC
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300340
   - m_Id: 283188341780492
     m_Key: Settings.Video.FrameCap
     m_Metadata:
@@ -130,7 +132,8 @@ MonoBehaviour:
   - m_Id: 283188345974786
     m_Key: Settings.Audio.Master
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300341
   - m_Id: 283188345974787
     m_Key: Settings.Audio.Music
     m_Metadata:
@@ -198,7 +201,8 @@ MonoBehaviour:
   - m_Id: 283188345974803
     m_Key: Settings.Controls.KeyboardPrompt
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300342
   - m_Id: 283188345974804
     m_Key: Settings.Controls.GamepadPrompt
     m_Metadata:
@@ -242,7 +246,8 @@ MonoBehaviour:
   - m_Id: 283188345974814
     m_Key: Keybind.Catch
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300343
   - m_Id: 283188345974815
     m_Key: Keybind.Ability
     m_Metadata:
@@ -438,7 +443,8 @@ MonoBehaviour:
   - m_Id: 294166836031503
     m_Key: JoinLobby.Distance.Close
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300344
   - m_Id: 294166836031504
     m_Key: JoinLobby.Distance.Nearby
     m_Metadata:
@@ -510,7 +516,8 @@ MonoBehaviour:
   - m_Id: 294166836031521
     m_Key: JoinLobby.PingFormat
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300345
   - m_Id: 294166836031522
     m_Key: JoinLobby.Searching
     m_Metadata:
@@ -566,3 +573,31 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796503532197
+    - rid: 7685183000226300339
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Graphics quality preset name (lower quality).
+    - rid: 7685183000226300340
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Graphics quality preset name (higher quality).
+    - rid: 7685183000226300341
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Overall volume slider.
+    - rid: 7685183000226300342
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{action} is a control name, {cancelKey} a key name.'
+    - rid: 7685183000226300343
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Catcher's attack / swing.
+    - rid: 7685183000226300344
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Lobby search distance filter: very near (not "close the window").'
+    - rid: 7685183000226300345
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{region} is a country code or "Local".'

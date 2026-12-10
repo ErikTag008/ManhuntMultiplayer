@@ -42,15 +42,18 @@ MonoBehaviour:
   - m_Id: 1506029573
     m_Key: Weapon.Default
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300336
   - m_Id: 1506029574
     m_Key: Weapon.Gold
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300337
   - m_Id: 1506029575
     m_Key: Weapon.Neon
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300338
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -62,3 +65,15 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796661397802
+    - rid: 7685183000226300336
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Catcher bat skin: the plain one.'
+    - rid: 7685183000226300337
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Catcher bat skin made of gold.
+    - rid: 7685183000226300338
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Catcher bat skin with neon colours.

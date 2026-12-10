@@ -12,6 +12,7 @@
   <Project Path="Project.Input.csproj" />
   <Project Path="SceneReference.csproj" />
   <Project Path="Project.DI.csproj" />
+  <Project Path="Project.Localization.Editor.csproj" />
   <Project Path="Project.DevTools.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Project.Weapons.csproj" />

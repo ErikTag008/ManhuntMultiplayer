@@ -22,7 +22,8 @@ MonoBehaviour:
   - m_Id: 2298753024
     m_Key: Ability.ReadyHint.Key
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300362
   - m_Id: 2302947328
     m_Key: Ability.Dash.Description
     m_Metadata:
@@ -42,7 +43,8 @@ MonoBehaviour:
   - m_Id: 2349084672
     m_Key: Ability.DoubleJump.ReadyHint
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300363
   - m_Id: 2349084673
     m_Key: Ability.DoubleJump.Description
     m_Metadata:
@@ -82,7 +84,8 @@ MonoBehaviour:
   - m_Id: 2382639106
     m_Key: Drop.Reveal.Name
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300364
   - m_Id: 2382639107
     m_Key: Drop.Reveal.Description
     m_Metadata:
@@ -154,3 +157,15 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796660277300
+    - rid: 7685183000226300362
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Ability slot hint when ready: {0} is the key/button name. Usually left as is.'
+    - rid: 7685183000226300363
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Ability slot hint: double jump only works while in the air. Keep very short.'
+    - rid: 7685183000226300364
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Bad pickup: catchers see you through walls. A state, not an action.'

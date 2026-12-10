@@ -26,7 +26,8 @@ MonoBehaviour:
   - m_Id: 2319724544
     m_Key: Lobby.Status.GameStarting
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300346
   - m_Id: 2323918848
     m_Key: Lobby.Status.AssigningTeams
     m_Metadata:
@@ -50,7 +51,8 @@ MonoBehaviour:
   - m_Id: 2332307459
     m_Key: Lobby.NameSeparator
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300347
   - m_Id: 2332307460
     m_Key: Lobby.StartGame
     m_Metadata:
@@ -90,7 +92,8 @@ MonoBehaviour:
   - m_Id: 2332307469
     m_Key: LobbyMenu.ReadyUp
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300348
   - m_Id: 2332307470
     m_Key: LobbyMenu.CancelReady
     m_Metadata:
@@ -150,7 +153,8 @@ MonoBehaviour:
   - m_Id: 2332307484
     m_Key: LobbySettings.Visibility
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300349
   - m_Id: 2332307485
     m_Key: LobbySettings.Mode.Classic
     m_Metadata:
@@ -178,7 +182,8 @@ MonoBehaviour:
   - m_Id: 2332307491
     m_Key: LobbySettings.Duration
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300350
   - m_Id: 2332307492
     m_Key: Players.Kick
     m_Metadata:
@@ -262,7 +267,8 @@ MonoBehaviour:
   - m_Id: 2332307512
     m_Key: Customize.ItemLabel
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300351
   - m_Id: 2332307513
     m_Key: Customize.Price
     m_Metadata:
@@ -362,3 +368,27 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796504632597
+    - rid: 7685183000226300346
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Followed by a big countdown number on its own line.
+    - rid: 7685183000226300347
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Between player names in a list, e.g. "Ann, Bob".
+    - rid: 7685183000226300348
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Button: mark yourself ready for the next round.'
+    - rid: 7685183000226300349
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Who can find the lobby: public, friends only or private.'
+    - rid: 7685183000226300350
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{duration} is a time like 5:00. Usually left as is.'
+    - rid: 7685183000226300351
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{status} is Owned/Equipped or a price.'

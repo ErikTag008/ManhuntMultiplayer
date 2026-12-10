@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: 7db62fdb2e7e1f94fb212d2c22178b7d
   m_SerializeEntries:
+  - m_GUID: 61327374b566d3248946bc0ab78b23c5
+    m_Address: Russian
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d49923b74af64041b3caa5c9d336818
     m_Address: Pseudo (layout test)
     m_ReadOnly: 1

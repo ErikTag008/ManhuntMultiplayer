@@ -54,7 +54,8 @@ MonoBehaviour:
   - m_Id: 956575752
     m_Key: Results.NameSeparator
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300352
   - m_Id: 956575753
     m_Key: Results.RoundPoints
     m_Metadata:
@@ -66,11 +67,13 @@ MonoBehaviour:
   - m_Id: 4764415045632
     m_Key: Counts.Format
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300353
   - m_Id: 4764532486144
     m_Key: BleedOut.Paused
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300354
   - m_Id: 4764532486145
     m_Key: Round.Banner.RunnerHide
     m_Metadata:
@@ -110,7 +113,8 @@ MonoBehaviour:
   - m_Id: 4764536680453
     m_Key: Rescue.HoldHint
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300355
   - m_Id: 4764536680454
     m_Key: Rescue.Knocked
     m_Metadata:
@@ -122,7 +126,8 @@ MonoBehaviour:
   - m_Id: 4764536680456
     m_Key: Station.Completed
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300356
   - m_Id: 4764536680457
     m_Key: Station.CompletedNoCut
     m_Metadata:
@@ -134,7 +139,8 @@ MonoBehaviour:
   - m_Id: 4764536680459
     m_Key: Lunge.Hint
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300357
   - m_Id: 4764536680460
     m_Key: Ghost.PingHint
     m_Metadata:
@@ -158,7 +164,8 @@ MonoBehaviour:
   - m_Id: 4764536680465
     m_Key: Hints.Spectate
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300358
   - m_Id: 4764536680466
     m_Key: Hints.Emote
     m_Metadata:
@@ -178,7 +185,8 @@ MonoBehaviour:
   - m_Id: 4764536680470
     m_Key: Marker.Distance
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300359
   - m_Id: 4764536680471
     m_Key: Team.Catcher
     m_Metadata:
@@ -194,11 +202,13 @@ MonoBehaviour:
   - m_Id: 4764536680474
     m_Key: Scoreboard.NoTeam
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300360
   - m_Id: 4764536680475
     m_Key: Scoreboard.Status.Up
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 7685183000226300361
   - m_Id: 4764536680476
     m_Key: Scoreboard.Status.Knocked
     m_Metadata:
@@ -250,3 +260,43 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1796504633160
+    - rid: 7685183000226300352
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Between player names in a list, e.g. "Ann, Bob".
+    - rid: 7685183000226300353
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Top of the HUD. Up = runners still standing, Knocked = down and waiting for rescue, Out = eliminated.
+    - rid: 7685183000226300354
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Knocked runner's bleed-out timer is paused; {seconds} is seconds left.
+    - rid: 7685183000226300355
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the key, {1} is the knocked player''s name.'
+    - rid: 7685183000226300356
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: A station was activated and the round got shorter; -{seconds} is the time cut, e.g. "-30".
+    - rid: 7685183000226300357
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Catcher hint: tap {0} to swing, hold the same key to charge a lunge.'
+    - rid: 7685183000226300358
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{previous}/{next} are key names.'
+    - rid: 7685183000226300359
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Distance label under a world marker; {0} is metres.
+    - rid: 7685183000226300360
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Shown when a player has no team yet.
+    - rid: 7685183000226300361
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Runner state: still in the game (not knocked or out).'

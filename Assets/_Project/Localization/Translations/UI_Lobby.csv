@@ -1,0 +1,107 @@
+﻿Key,Id,Context,English,Russian,Russian Notes
+Lobby.Status.Initializing,2248421376,,Initializing Lobby...,Подготовка лобби...,"Machine draft, needs review"
+Lobby.Status.WaitingForPlayers,2311335936,,Waiting for players... ({required} required),Ожидание игроков... (нужно {required}),"Machine draft, needs review"
+Lobby.Status.GameStarting,2319724544,Followed by a big countdown number on its own line.,Game starting in,Игра начнётся через,"Machine draft, needs review"
+Lobby.Status.AssigningTeams,2323918848,,Assigning teams...,Распределение команд...,"Machine draft, needs review"
+Lobby.Status.DownloadingMap,2328113152,,{count} downloading {map}...,{count} {count:plural:игрок загружает|игрока загружают|игроков загружают} {map}...,"Machine draft, needs review"
+Lobby.Status.DownloadFallback,2332307456,,{map} couldn't be downloaded by everyone; playing {fallbackMap}.,Не все смогли загрузить {map}; играем на {fallbackMap}.,"Machine draft, needs review"
+Lobby.PlayerCount,2332307457,,{joined}/{max} players joined  ·  {ready} ready,Игроков: {joined}/{max}  ·  Готовы: {ready},"Machine draft, needs review"
+Lobby.NextCatchers,2332307458,,Next {count:plural:catcher|catchers}: {names},{count:plural:Следующий ловец|Следующие ловцы|Следующие ловцы}: {names},"Machine draft, needs review"
+Lobby.NameSeparator,2332307459,"Between player names in a list, e.g. ""Ann, Bob"".",", ",", ","Machine draft, needs review"
+Lobby.StartGame,2332307460,,Start Game,Начать игру,"Machine draft, needs review"
+LobbyMenu.MapVotes,2332307461,,{votes} {votes:plural:vote|votes},{votes} {votes:plural:голос|голоса|голосов},"Machine draft, needs review"
+LobbyMenu.InviteFriends,2332307462,,Invite friends,Пригласить друзей,"Machine draft, needs review"
+LobbyMenu.InviteUnavailable,2332307463,,"Overlay unavailable
+<size=60%>share the join code</size>","Оверлей недоступен
+<size=60%>поделитесь кодом</size>","Machine draft, needs review"
+LobbyMenu.JoinCode,2332307464,,Code: {code},Код: {code},"Machine draft, needs review"
+LobbyMenu.Copy,2332307465,,Copy,Копировать,"Machine draft, needs review"
+LobbyMenu.Copied,2332307466,,Copied!,Скопировано!,"Machine draft, needs review"
+LobbyMenu.Hint.WalkAround,2332307467,,{0}: walk around,{0}: ходить,"Machine draft, needs review"
+LobbyMenu.Hint.OpenMenu,2332307468,,{0}: open lobby menu,{0}: меню лобби,"Machine draft, needs review"
+LobbyMenu.ReadyUp,2332307469,Button: mark yourself ready for the next round.,Ready up,Готов,"Machine draft, needs review"
+LobbyMenu.CancelReady,2332307470,,"You're ready
+<size=60%>click to cancel</size>","Вы готовы
+<size=60%>нажмите для отмены</size>","Machine draft, needs review"
+LobbyMenu.Ability.Title,2332307471,,Runner ability,Способность беглеца,"Machine draft, needs review"
+LobbyMenu.Ability.Note,2332307472,,Catchers get no ability,У ловцов нет способностей,"Machine draft, needs review"
+LobbyMenu.MapVote.Title,2332307473,,Map vote,Голосование за карту,"Machine draft, needs review"
+LobbyMenu.MapVote.Note,2332307474,,"Most votes wins, ties are random. No votes plays the default map","Побеждает карта с наибольшим числом голосов, при ничьей — случайная. Без голосов — карта по умолчанию","Machine draft, needs review"
+LobbyMenu.Customize,2332307475,,Customize,Внешний вид,"Machine draft, needs review"
+LobbyMenu.HiddenFromFriends,2332307476,,"You're Invisible on Steam, so friends can't see this game. Share the code.","Вы невидимы в Steam, поэтому друзья не видят эту игру. Поделитесь кодом.","Machine draft, needs review"
+LobbyMenu.Settings.Title,2332307477,,Lobby settings,Настройки лобби,"Machine draft, needs review"
+LobbySettings.Mode,2332307478,,Mode,Режим,"Machine draft, needs review"
+LobbySettings.Map,2332307479,,Map,Карта,"Machine draft, needs review"
+LobbySettings.DefaultMap,2332307480,,Default map,Карта по умолчанию,"Machine draft, needs review"
+LobbySettings.MaxPlayers,2332307481,,Max players,Макс. игроков,"Machine draft, needs review"
+LobbySettings.RoundLength,2332307482,,Round length,Длина раунда,"Machine draft, needs review"
+LobbySettings.HideTime,2332307483,,Hide time,Время на прятки,"Machine draft, needs review"
+LobbySettings.Visibility,2332307484,"Who can find the lobby: public, friends only or private.",Visibility,Доступ,"Machine draft, needs review"
+LobbySettings.Mode.Classic,2332307485,,Classic,Классика,"Machine draft, needs review"
+LobbySettings.Mode.Infection,2332307486,,Infection,Заражение,"Machine draft, needs review"
+LobbySettings.Visibility.Public,2332307487,,Public,Открытое,"Machine draft, needs review"
+LobbySettings.Visibility.FriendsOnly,2332307488,,Friends only,Только друзья,"Machine draft, needs review"
+LobbySettings.Visibility.Private,2332307489,,Private,Закрытое,"Machine draft, needs review"
+LobbySettings.MaxPlayersValue,2332307490,,{count} {count:plural:player|players},{count} {count:plural:игрок|игрока|игроков},"Machine draft, needs review"
+LobbySettings.Duration,2332307491,{duration} is a time like 5:00. Usually left as is.,{duration},{duration},"Machine draft, needs review"
+Players.Kick,2332307492,,Kick,Выгнать,"Machine draft, needs review"
+Players.NoPlayers,2332307493,,No other players,Других игроков нет,"Machine draft, needs review"
+Players.KickMessage,2332307494,,"Kick {name}?
+They can't rejoin until you host a new lobby.","Выгнать {name}?
+Этот игрок не сможет вернуться, пока вы не создадите новое лобби.","Machine draft, needs review"
+Players.KickMessageWithoutBlock,2332307495,,"Kick {name}?
+They can join again later.","Выгнать {name}?
+Этот игрок сможет вернуться позже.","Machine draft, needs review"
+Players.KickConfirm,2332307496,,Kick,Выгнать,"Machine draft, needs review"
+Players.KickCancel,2332307497,,Cancel,Отмена,"Machine draft, needs review"
+FriendInvite.Title,2332307498,,Invite friends,Пригласить друзей,"Machine draft, needs review"
+FriendInvite.Note,2332307499,,Online friends get the invite in their Steam chat,Друзья в сети получат приглашение в чате Steam,"Machine draft, needs review"
+FriendInvite.Close,2332307500,,Close,Закрыть,"Machine draft, needs review"
+FriendInvite.Status.PlayingThisGame,2332307501,,In this game,В этой игре,"Machine draft, needs review"
+FriendInvite.Status.Online,2332307502,,Online,В сети,"Machine draft, needs review"
+FriendInvite.Invite,2332307503,,Invite,Пригласить,"Machine draft, needs review"
+FriendInvite.Invited,2332307504,,Invited,Приглашён,"Machine draft, needs review"
+FriendInvite.InviteFailed,2332307505,,"Failed, retry","Ошибка, ещё раз","Machine draft, needs review"
+FriendInvite.NoFriends,2332307506,,No friends online,Нет друзей в сети,"Machine draft, needs review"
+Customize.Title,2332307507,,Customize,Внешний вид,"Machine draft, needs review"
+Customize.Back,2332307508,,Back,Назад,"Machine draft, needs review"
+Customize.Slot.CatcherWeapon,2332307509,,Catcher weapon,Оружие ловца,"Machine draft, needs review"
+Customize.Slot.CatcherOutfit,2332307510,,Catcher outfit,Наряд ловца,"Machine draft, needs review"
+Customize.Slot.RunnerOutfit,2332307511,,Runner outfit,Наряд беглеца,"Machine draft, needs review"
+Customize.ItemLabel,2332307512,{status} is Owned/Equipped or a price.,{name}  <size=70%>{status}</size>,{name}  <size=70%>{status}</size>,"Machine draft, needs review"
+Customize.Price,2332307513,,{points} {points:plural:point|points},{points} {points:plural:очко|очка|очков},"Machine draft, needs review"
+Customize.Owned,2332307514,,Owned,Куплено,"Machine draft, needs review"
+Customize.Equipped,2332307515,,Equipped,Надето,"Machine draft, needs review"
+Customize.Points,2332307516,,{points} {points:plural:point|points},{points} {points:plural:очко|очка|очков},"Machine draft, needs review"
+Customize.Buy,2332307517,,Buy ({price}),Купить ({price}),"Machine draft, needs review"
+Customize.NeedMore,2332307518,,Need {points} more,Нужно ещё {points},"Machine draft, needs review"
+Customize.BuyConfirm,2332307519,,"Buy {item} for {price} {price:plural:point|points}?
+Points can't be refunded.","Купить {item} за {price} {price:plural:очко|очка|очков}?
+Очки не возвращаются.","Machine draft, needs review"
+Customize.BuyConfirm.Confirm,2332307520,,Buy,Купить,"Machine draft, needs review"
+Customize.BuyConfirm.Cancel,2336501760,,Cancel,Отмена,"Machine draft, needs review"
+Customize.Equip,2336501761,,Equip,Надеть,"Machine draft, needs review"
+Customize.EquippedAction,2336501762,,Equipped,Надето,"Machine draft, needs review"
+Customize.NotEnoughPoints,2336501763,,You need {points} more {points:plural:point|points},Нужно ещё {points} {points:plural:очко|очка|очков},"Machine draft, needs review"
+Customize.DragRotate.Pointer,2336501764,,Drag to rotate,"Тяните, чтобы вращать","Machine draft, needs review"
+Customize.DragRotate.Gamepad,2336501765,,{0}: rotate,{0}: вращать,"Machine draft, needs review"
+MapVote.NotInstalled,2336501766,,"{map}
+(not installed)","{map}
+(не установлена)","Machine draft, needs review"
+MapVote.NotEveryoneHas,2336501767,,"{map}
+(not everyone has it)","{map}
+(есть не у всех)","Machine draft, needs review"
+MapVote.Downloading,2336501768,,"{map}
+(downloading {percent}%)","{map}
+(загрузка {percent}%)","Machine draft, needs review"
+MapVote.DownloadFailed,2336501769,,"{map}
+(download failed)","{map}
+(ошибка загрузки)","Machine draft, needs review"
+MapVote.HostOlder,2336501770,,"{map}
+(host has an older version)","{map}
+(у хоста старая версия)","Machine draft, needs review"
+MapVote.OthersDownloading,2336501771,,"{map}
+({count} downloading {percent}%)","{map}
+(загрузка у {count}: {percent}%)","Machine draft, needs review"
+Customize.Hint.Back,289551432298496,,{0}: back,{0}: назад,"Machine draft, needs review"
+Preview.None,289551491018752,,No preview,Нет превью,"Machine draft, needs review"
