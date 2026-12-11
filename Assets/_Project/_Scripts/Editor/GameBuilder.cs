@@ -34,6 +34,7 @@ namespace Project.Assets._Project._Scripts.Editor
         private const string WindowsExecutableExtension = ".exe";
         private const string AssetsFolderPrefix = "Assets/";
         private const string ProjectSettingsFolderPrefix = "ProjectSettings/";
+        private const string BundleSearchPattern = "*.bundle";
         private const int SuccessExitCode = 0;
         private const int FailureExitCode = 1;
         private const int UnixModeShift = 16;
@@ -259,10 +260,23 @@ namespace Project.Assets._Project._Scripts.Editor
                 return false;
             }
 
+            if (!HasContentBundles(platformFolder, target.Target))
+            {
+                lines.Add($"{target.FolderName}: FAILED, the player has no Addressables bundles for {target.Target}, so it would have no translated text");
+                return false;
+            }
+
             string zipPath = Path.Combine(outputFolder, target.ZipName);
             ZipPlatformFolder(platformFolder, target, zipPath, settings);
             lines.Add($"{line}, zip {new FileInfo(zipPath).Length / BytesPerMegabyte} MB");
             return true;
+        }
+
+        // Addressables keeps the player's bundles in a folder named after the build target; a build without them still succeeds
+        private static bool HasContentBundles(string platformFolder, BuildTarget target)
+        {
+            return Directory.EnumerateDirectories(platformFolder, target.ToString(), SearchOption.AllDirectories)
+                .Any(folder => Directory.EnumerateFiles(folder, BundleSearchPattern).Any());
         }
 
         // the zip's top folder is the platform folder; Linux entries carry the executable mode
